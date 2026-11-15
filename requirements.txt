@@ -1,0 +1,9 @@
+# Pipeline de dados (Python >= 3.10). O painel em si não precisa de nada disso.
+numpy>=1.26
+pandas>=2.1
+pyarrow>=14
+openpyxl>=3.1
+pyogrio>=0.7
+geopandas>=0.14
+shapely>=2.0
+rasterio>=1.3

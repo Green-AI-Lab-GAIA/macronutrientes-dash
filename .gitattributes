@@ -1,0 +1,6 @@
+# Dados gerados pelo pipeline: não entram nas estatísticas de linguagem do GitHub
+dashboard/data/** linguist-generated=true
+dados/processados/** linguist-generated=true
+*.parquet binary
+*.xlsx binary
+*.sh text eol=lf

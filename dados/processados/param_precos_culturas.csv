@@ -1,0 +1,6 @@
+cultura,preco_rs_t,periodo,flag,obs
+soja,2095,safra 2024/25 (média),"🏭 agregado de notícia (Aprosoja/MS, CEPEA)","Faixa observada R$2.020-2.170/t (R$121,20-130,13/sc 60kg). Não é média CEPEA anual fechada — pipeline pode substituir por série CEPEA direta (cepea.org.br/br/indicador/soja.aspx) quando disponível."
+milho,866,2024,🏭 agregado de notícia (CEPEA),"Faixa observada R$783-950/t (R$47,02-56,97/sc 60kg), ponto médio usado."
+arroz,1309.2,média out/2024-jun/2025,✅ Conab (via Agência Brasil),"R$65,46/saca 50kg. Pico observado no período: R$1.740/t (R$87/saca)."
+cana,161.46,ATR 2024/25 x teor ATR 2025/26,"🧮 derivado, mistura anos-safra","R$1,19/kg ATR (CONSECANA-SP) x 135,68 kg ATR/t (teor, única fonte localizada) — os dois números são de safras adjacentes, não da mesma safra; usar como ordem de grandeza, não como preço fechado de um ano."
+algodao,4266.71,"2024/25, Mato Grosso",🔬 estimativa derivada (não é cotação direta),"Mercado cota pluma e caroço/semente separadamente, não 'algodão em caroço' bruto (a unidade do PAM/IBGE). Aproximação por rendimento de beneficiamento: 0,39x pluma(R$8.852/t, IMEA-MT) + 0,58x semente(R$1.404,19/t, IMEA-MT) ≈ R$4.266,71/t. Marcado explicitamente como estimativa própria do agente de pesquisa, não fonte primária."

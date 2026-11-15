@@ -1,0 +1,98 @@
+# Estoque do Solo
+
+Painel de cenários do projeto **FGVAgro – Macronutrientes**: o que acontece com a
+produção de soja, milho, arroz, cana e algodão em cada município brasileiro quando
+se corta a adubação de nitrogênio (N), fósforo (P) e potássio (K), ano a ano.
+
+O painel é a ferramenta que gera os cenários. O centro do projeto são as premissas,
+as contas e as fontes por trás dos números, documentadas em [`docs/`](docs/).
+
+## Abrir o painel
+
+Precisa só de `python3` e internet (D3, TopoJSON e fontes vêm de CDN).
+
+```bash
+git clone <url-do-repo> estoque-do-solo
+cd estoque-do-solo
+bash servir.sh         # ou: make servir
+```
+
+Abre em <http://localhost:8765>. O painel lê os dados de `dashboard/data/`, por isso
+não funciona com duplo-clique no `index.html` (o navegador bloqueia `file://`).
+
+Para ter um arquivo único que abre com duplo-clique e pode ser enviado por e-mail:
+
+```bash
+make pacote            # gera dist/estoque-do-solo.html (~9 MB, só biblioteca padrão do Python)
+```
+
+## Estrutura
+
+```
+estoque-do-solo/
+├── dashboard/                 painel (HTML/CSS/JS puro, sem build)
+│   ├── index.html
+│   ├── css/estoque-do-solo.css
+│   ├── js/
+│   │   ├── carregar-dados.js  lê dashboard/data/*.json e inicia o app
+│   │   ├── infill-regional.js preenchimento regional por vizinhança (aplicado no boot)
+│   │   ├── motor_npk.js       motor agronômico NPK (paridade com lib_motor_npk.py)
+│   │   └── app.js             mapas, controles, estatísticas, score de confiança
+│   └── data/                  dados consumidos pelo painel (saída do pipeline)
+├── pipeline/
+│   ├── README.md              ordem das fases e o que cada script faz
+│   └── scripts/               00 a 07 + gerar_param_* + config.py
+├── dados/
+│   ├── README.md              fontes, licenças e como baixar os brutos
+│   ├── brutos/                insumos originais (shapefiles grandes ficam fora do git)
+│   └── processados/           tabelas intermediárias auditáveis (CSV/Parquet)
+├── docs/                      METODOLOGIA, NOTA_METODOLOGICA, PLANO, fichas por cultura
+├── servir.sh
+├── Makefile
+└── requirements.txt
+```
+
+## Dados do painel
+
+| Arquivo em `dashboard/data/` | O que é | Gerado por |
+|---|---|---|
+| `brasil_municipios_completo.topojson` | malha dos 5.573 municípios (IBGE 2025, simplificada) | `00_geometria_municipios.py` |
+| `parametros_dashboard.json` | baseline PAM 2024 + solo + parâmetros agronômicos por município × cultura | `05_montar_parametros_dashboard.py` |
+| `infill_regiao.json` | região herdada por vizinhança onde o recorte deixou a linha genérica | `03b_infill_regiao.py` |
+| `investimento_municipio.json` | índice de investimento agrícola (degradê do corte) | `06_investimento_municipio.py` |
+| `investimento_meta.json` | fontes e contagens do índice acima | `06_investimento_municipio.py` |
+
+Não edite esses arquivos à mão: mude o script e rode o pipeline.
+
+## Regenerar os dados
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+# baixar os shapefiles do IBGE para dados/brutos/ (ver dados/README.md)
+make pipeline-offline   # tudo menos malha e índice de investimento
+make pipeline           # tudo (precisa de mapshaper e de internet para SIDRA/BCB)
+make validar            # teste de aceite do motor
+```
+
+Se os shapefiles já estiverem em outra pasta, aponte para ela em vez de copiar:
+
+```bash
+export ESTOQUE_DADOS_BRUTOS=/caminho/para/dados
+```
+
+Detalhes em [`pipeline/README.md`](pipeline/README.md).
+
+## Documentação
+
+- [`docs/METODOLOGIA.md`](docs/METODOLOGIA.md): método completo, fontes, limitações
+- [`docs/NOTA_METODOLOGICA.md`](docs/NOTA_METODOLOGICA.md): resumo do pipeline e lacunas abertas
+- [`docs/PLANO.md`](docs/PLANO.md): plano e decisões do projeto
+- [`docs/informacoes/`](docs/informacoes/): fichas por cultura e por tipo de solo
+- [`docs/GEOMETRIA.md`](docs/GEOMETRIA.md): histórico da malha do mapa
+
+## Aviso
+
+É uma ferramenta de simulação, não medição de campo. Cada número traz a marcação de
+origem (✅ oficial, 🔬 pesquisa, 🧪 estimativa do projeto) e o painel mostra um score
+de confiança por município. Ver `docs/METODOLOGIA.md` §12.

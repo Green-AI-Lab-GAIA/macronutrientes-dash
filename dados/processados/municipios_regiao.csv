@@ -1,0 +1,2761 @@
+regiao,CD_MUN,NM_MUN,SIGLA_UF,culturas
+MATOPIBA,1700251,Abreulândia,TO,milho;soja
+MATOPIBA,1700350,Aliança do Tocantins,TO,milho;soja
+MATOPIBA,1700400,Almas,TO,milho;soja
+MATOPIBA,1700707,Alvorada,TO,milho;soja
+MATOPIBA,1701002,Ananás,TO,soja
+MATOPIBA,1701051,Angico,TO,milho;soja
+MATOPIBA,1701101,Aparecida do Rio Negro,TO,milho;soja
+MATOPIBA,1701309,Aragominas,TO,milho;soja
+MATOPIBA,1701903,Araguacema,TO,milho;soja
+MATOPIBA,1702000,Araguaçu,TO,milho;soja
+MATOPIBA,1702109,Araguaína,TO,milho;soja
+MATOPIBA,1702158,Araguanã,TO,milho;soja
+MATOPIBA,1702208,Araguatins,TO,milho
+MATOPIBA,1702307,Arapoema,TO,milho;soja
+MATOPIBA,1703008,Babaçulândia,TO,milho;soja
+MATOPIBA,1703073,Barra do Ouro,TO,milho;soja
+MATOPIBA,1703107,Barrolândia,TO,milho;soja
+MATOPIBA,1703206,Bernardo Sayão,TO,milho;soja
+MATOPIBA,1703305,Bom Jesus do Tocantins,TO,milho;soja
+MATOPIBA,1703602,Brasilândia do Tocantins,TO,milho;soja
+MATOPIBA,1703701,Brejinho de Nazaré,TO,milho;soja
+MATOPIBA,1703842,Campos Lindos,TO,algodao;milho;soja
+MATOPIBA,1703867,Cariri do Tocantins,TO,milho;soja
+MATOPIBA,1703909,Caseara,TO,milho;soja
+MATOPIBA,1704105,Centenário,TO,milho;soja
+MATOPIBA,1704600,Chapada de Areia,TO,milho;soja
+MATOPIBA,1705102,Chapada da Natividade,TO,milho;soja
+MATOPIBA,1706001,Couto Magalhães,TO,milho;soja
+MATOPIBA,1706100,Cristalândia,TO,milho;soja
+MATOPIBA,1706258,Crixás do Tocantins,TO,milho;soja
+MATOPIBA,1706506,Darcinópolis,TO,milho;soja
+MATOPIBA,1707009,Dianópolis,TO,algodao;milho;soja
+MATOPIBA,1707108,Divinópolis do Tocantins,TO,milho;soja
+MATOPIBA,1707207,Dois Irmãos do Tocantins,TO,milho;soja
+MATOPIBA,1707306,Dueré,TO,soja
+MATOPIBA,1707553,Fátima,TO,milho;soja
+MATOPIBA,1707652,Figueirópolis,TO,milho;soja
+MATOPIBA,1708205,Formoso do Araguaia,TO,milho;soja
+MATOPIBA,1708254,Tabocão,TO,milho;soja
+MATOPIBA,1708304,Goianorte,TO,milho;soja
+MATOPIBA,1709005,Goiatins,TO,milho;soja
+MATOPIBA,1709302,Guaraí,TO,milho;soja
+MATOPIBA,1709500,Gurupi,TO,milho;soja
+MATOPIBA,1709807,Ipueiras,TO,milho;soja
+MATOPIBA,1710508,Itacajá,TO,milho;soja
+MATOPIBA,1710904,Itapiratins,TO,milho;soja
+MATOPIBA,1711506,Jaú do Tocantins,TO,milho;soja
+MATOPIBA,1711803,Juarina,TO,soja
+MATOPIBA,1711902,Lagoa da Confusão,TO,milho;soja
+MATOPIBA,1711951,Lagoa do Tocantins,TO,soja
+MATOPIBA,1712405,Lizarda,TO,milho;soja
+MATOPIBA,1712454,Luzinópolis,TO,milho;soja
+MATOPIBA,1712504,Marianópolis do Tocantins,TO,milho;soja
+MATOPIBA,1712702,Mateiros,TO,milho;soja
+MATOPIBA,1713205,Miracema do Tocantins,TO,milho;soja
+MATOPIBA,1713304,Miranorte,TO,milho;soja
+MATOPIBA,1713601,Monte do Carmo,TO,milho;soja
+MATOPIBA,1713700,Monte Santo do Tocantins,TO,milho;soja
+MATOPIBA,1713809,Palmeiras do Tocantins,TO,milho;soja
+MATOPIBA,1713957,Muricilândia,TO,milho;soja
+MATOPIBA,1714203,Natividade,TO,milho;soja
+MATOPIBA,1714302,Nazaré,TO,milho;soja
+MATOPIBA,1714880,Nova Olinda,TO,soja
+MATOPIBA,1715002,Nova Rosalândia,TO,algodao;milho;soja
+MATOPIBA,1715101,Novo Acordo,TO,milho;soja
+MATOPIBA,1715259,Novo Jardim,TO,soja
+MATOPIBA,1715507,Oliveira de Fátima,TO,milho;soja
+MATOPIBA,1715705,Palmeirante,TO,milho;soja
+MATOPIBA,1715754,Palmeirópolis,TO,milho;soja
+MATOPIBA,1716109,Paraíso do Tocantins,TO,milho;soja
+MATOPIBA,1716307,Pau D'Arco,TO,milho;soja
+MATOPIBA,1716505,Pedro Afonso,TO,milho;soja
+MATOPIBA,1716604,Peixe,TO,milho;soja
+MATOPIBA,1716653,Pequizeiro,TO,milho;soja
+MATOPIBA,1717008,Pindorama do Tocantins,TO,soja
+MATOPIBA,1717206,Piraquê,TO,milho;soja
+MATOPIBA,1717503,Pium,TO,milho;soja
+MATOPIBA,1717909,Ponte Alta do Tocantins,TO,milho;soja
+MATOPIBA,1718006,Porto Alegre do Tocantins,TO,milho;soja
+MATOPIBA,1718204,Porto Nacional,TO,milho;soja
+MATOPIBA,1718451,Pugmil,TO,milho;soja
+MATOPIBA,1718550,Riachinho,TO,milho;soja
+MATOPIBA,1718659,Rio da Conceição,TO,milho;soja
+MATOPIBA,1718709,Rio dos Bois,TO,milho;soja
+MATOPIBA,1718758,Rio Sono,TO,milho;soja
+MATOPIBA,1718840,Sandolândia,TO,milho;soja
+MATOPIBA,1718865,Santa Fé do Araguaia,TO,milho;soja
+MATOPIBA,1718881,Santa Maria do Tocantins,TO,milho;soja
+MATOPIBA,1718899,Santa Rita do Tocantins,TO,algodao;milho;soja
+MATOPIBA,1718907,Santa Rosa do Tocantins,TO,milho;soja
+MATOPIBA,1719004,Santa Tereza do Tocantins,TO,milho;soja
+MATOPIBA,1720101,São Bento do Tocantins,TO,milho;soja
+MATOPIBA,1720499,São Valério,TO,milho;soja
+MATOPIBA,1720655,Silvanópolis,TO,milho;soja
+MATOPIBA,1720853,Sucupira,TO,milho;soja
+MATOPIBA,1720978,Talismã,TO,milho;soja
+MATOPIBA,1721000,Palmas,TO,milho;soja
+MATOPIBA,1721109,Tocantínia,TO,algodao;milho;soja
+MATOPIBA,1721257,Tupirama,TO,milho;soja
+MATOPIBA,1721307,Tupiratins,TO,soja
+MATOPIBA,1722081,Wanderlândia,TO,milho;soja
+MATOPIBA,1722107,Xambioá,TO,milho;soja
+MATOPIBA,2100055,Açailândia,MA,milho;soja
+MATOPIBA,2100105,Afonso Cunha,MA,soja
+MATOPIBA,2100303,Aldeias Altas,MA,milho;soja
+MATOPIBA,2100477,Alto Alegre do Pindaré,MA,milho;soja
+MATOPIBA,2100501,Alto Parnaíba,MA,milho;soja
+MATOPIBA,2100600,Amarante do Maranhão,MA,milho;soja
+MATOPIBA,2100808,Anapurus,MA,milho;soja
+MATOPIBA,2100956,Arame,MA,milho
+MATOPIBA,2101400,Balsas,MA,algodao;milho;soja
+MATOPIBA,2101608,Barra do Corda,MA,milho;soja
+MATOPIBA,2101806,Benedito Leite,MA,soja
+MATOPIBA,2102002,Bom Jardim,MA,milho;soja
+MATOPIBA,2102036,Bom Jesus das Selvas,MA,milho;soja
+MATOPIBA,2102101,Brejo,MA,soja
+MATOPIBA,2102200,Buriti,MA,milho;soja
+MATOPIBA,2102309,Buriti Bravo,MA,milho;soja
+MATOPIBA,2102325,Buriticupu,MA,milho;soja
+MATOPIBA,2102804,Carolina,MA,milho;soja
+MATOPIBA,2103000,Caxias,MA,milho;soja
+MATOPIBA,2103208,Chapadinha,MA,soja
+MATOPIBA,2103257,Cidelândia,MA,milho;soja
+MATOPIBA,2103307,Codó,MA,milho;soja
+MATOPIBA,2103505,Colinas,MA,milho;soja
+MATOPIBA,2103802,Dom Pedro,MA,milho
+MATOPIBA,2104057,Estreito,MA,milho;soja
+MATOPIBA,2104073,Feira Nova do Maranhão,MA,milho;soja
+MATOPIBA,2104081,Fernando Falcão,MA,milho;soja
+MATOPIBA,2104099,Formosa da Serra Negra,MA,milho
+MATOPIBA,2104107,Fortaleza dos Nogueiras,MA,milho;soja
+MATOPIBA,2104206,Fortuna,MA,milho;soja
+MATOPIBA,2104404,Gonçalves Dias,MA,milho
+MATOPIBA,2104602,Governador Eugênio Barros,MA,milho;soja
+MATOPIBA,2104628,Governador Luiz Rocha,MA,milho;soja
+MATOPIBA,2104800,Grajaú,MA,milho;soja
+MATOPIBA,2105427,Itinga do Maranhão,MA,milho;soja
+MATOPIBA,2105450,Jatobá,MA,milho;soja
+MATOPIBA,2105476,Jenipapo dos Vieiras,MA,milho
+MATOPIBA,2105500,João Lisboa,MA,milho;soja
+MATOPIBA,2105708,Lago da Pedra,MA,soja
+MATOPIBA,2105807,Lago do Junco,MA,milho
+MATOPIBA,2105922,Lagoa do Mato,MA,milho;soja
+MATOPIBA,2105989,Lajeado Novo,MA,milho;soja
+MATOPIBA,2106102,Loreto,MA,milho;soja
+MATOPIBA,2106300,Magalhães de Almeida,MA,milho;soja
+MATOPIBA,2106359,Marajá do Sena,MA,milho;soja
+MATOPIBA,2106409,Mata Roma,MA,soja
+MATOPIBA,2106607,Matões,MA,milho;soja
+MATOPIBA,2106672,Milagres do Maranhão,MA,soja
+MATOPIBA,2106706,Mirador,MA,milho;soja
+MATOPIBA,2107258,Nova Colinas,MA,milho;soja
+MATOPIBA,2107308,Nova Iorque,MA,soja
+MATOPIBA,2107704,Paraibano,MA,soja
+MATOPIBA,2107803,Parnarama,MA,milho;soja
+MATOPIBA,2107902,Passagem Franca,MA,soja
+MATOPIBA,2108009,Pastos Bons,MA,milho;soja
+MATOPIBA,2108108,Paulo Ramos,MA,soja
+MATOPIBA,2109007,Porto Franco,MA,milho;soja
+MATOPIBA,2109106,Presidente Dutra,MA,milho
+MATOPIBA,2109502,Riachão,MA,milho;soja
+MATOPIBA,2109700,Sambaíba,MA,milho;soja
+MATOPIBA,2110005,Santa Luzia,MA,milho;soja
+MATOPIBA,2110104,Santa Quitéria do Maranhão,MA,milho;soja
+MATOPIBA,2110401,São Benedito do Rio Preto,MA,soja
+MATOPIBA,2110609,São Bernardo,MA,milho;soja
+MATOPIBA,2110658,São Domingos do Azeitão,MA,milho;soja
+MATOPIBA,2110708,São Domingos do Maranhão,MA,milho;soja
+MATOPIBA,2110807,São Félix de Balsas,MA,milho;soja
+MATOPIBA,2110906,São Francisco do Maranhão,MA,soja
+MATOPIBA,2111052,São João do Paraíso,MA,soja
+MATOPIBA,2111078,São João do Soter,MA,milho;soja
+MATOPIBA,2111102,São João dos Patos,MA,milho;soja
+MATOPIBA,2111250,São José dos Basílios,MA,milho
+MATOPIBA,2111532,São Pedro da Água Branca,MA,milho;soja
+MATOPIBA,2111573,São Pedro dos Crentes,MA,milho;soja
+MATOPIBA,2111607,São Raimundo das Mangabeiras,MA,milho;soja
+MATOPIBA,2111748,Senador Alexandre Costa,MA,milho;soja
+MATOPIBA,2111763,Senador La Rocque,MA,milho
+MATOPIBA,2111805,Sítio Novo,MA,milho;soja
+MATOPIBA,2111904,Sucupira do Norte,MA,milho;soja
+MATOPIBA,2111953,Sucupira do Riachão,MA,milho;soja
+MATOPIBA,2112001,Tasso Fragoso,MA,algodao;milho;soja
+MATOPIBA,2112209,Timon,MA,milho;soja
+MATOPIBA,2112308,Tuntum,MA,milho;soja
+MATOPIBA,2112605,Urbano Santos,MA,soja
+MATOPIBA,2112852,Vila Nova dos Martírios,MA,milho;soja
+MATOPIBA,2200103,Agricolândia,PI,milho;soja
+MATOPIBA,2200251,Alagoinha do Piauí,PI,milho
+MATOPIBA,2200277,Alegrete do Piauí,PI,milho
+MATOPIBA,2200459,Alvorada do Gurguéia,PI,milho;soja
+MATOPIBA,2200509,Amarante,PI,milho
+MATOPIBA,2200707,Anísio de Abreu,PI,milho
+MATOPIBA,2200806,Antônio Almeida,PI,milho;soja
+MATOPIBA,2200954,Aroeiras do Itaim,PI,milho
+MATOPIBA,2201101,Avelino Lopes,PI,milho
+MATOPIBA,2201150,Baixa Grande do Ribeiro,PI,algodao;milho;soja
+MATOPIBA,2201200,Barras,PI,milho
+MATOPIBA,2201309,Barreiras do Piauí,PI,algodao;milho;soja
+MATOPIBA,2201556,Bela Vista do Piauí,PI,milho
+MATOPIBA,2201705,Bertolínia,PI,milho
+MATOPIBA,2201770,Boa Hora,PI,soja
+MATOPIBA,2201903,Bom Jesus,PI,milho;soja
+MATOPIBA,2201919,Bom Princípio do Piauí,PI,milho
+MATOPIBA,2202000,Buriti dos Lopes,PI,milho
+MATOPIBA,2202026,Buriti dos Montes,PI,milho
+MATOPIBA,2202091,Caldeirão Grande do Piauí,PI,milho
+MATOPIBA,2202208,Campo Maior,PI,milho
+MATOPIBA,2202251,Canavieira,PI,milho
+MATOPIBA,2202307,Canto do Buriti,PI,milho
+MATOPIBA,2202406,Capitão de Campos,PI,milho
+MATOPIBA,2202505,Caracol,PI,milho
+MATOPIBA,2202604,Castelo do Piauí,PI,milho
+MATOPIBA,2202703,Cocal,PI,milho;soja
+MATOPIBA,2202901,Corrente,PI,milho;soja
+MATOPIBA,2203008,Cristalândia do Piauí,PI,soja
+MATOPIBA,2203206,Curimatá,PI,milho
+MATOPIBA,2203230,Currais,PI,milho;soja
+MATOPIBA,2203255,Curralinhos,PI,soja
+MATOPIBA,2203503,Elesbão Veloso,PI,milho
+MATOPIBA,2203602,Eliseu Martins,PI,milho
+MATOPIBA,2203701,Esperantina,PI,milho
+MATOPIBA,2203800,Flores do Piauí,PI,milho
+MATOPIBA,2203909,Floriano,PI,milho
+MATOPIBA,2204105,Francisco Ayres,PI,milho
+MATOPIBA,2204303,Fronteiras,PI,milho
+MATOPIBA,2204352,Geminiano,PI,milho
+MATOPIBA,2204402,Gilbués,PI,algodao;milho;soja
+MATOPIBA,2204501,Guadalupe,PI,soja
+MATOPIBA,2204550,Guaribas,PI,milho
+MATOPIBA,2204709,Inhuma,PI,milho
+MATOPIBA,2204907,Isaías Coelho,PI,milho
+MATOPIBA,2205003,Itainópolis,PI,milho
+MATOPIBA,2205102,Itaueira,PI,milho
+MATOPIBA,2205276,Jatobá do Piauí,PI,milho
+MATOPIBA,2205508,José de Freitas,PI,milho
+MATOPIBA,2205532,Jurema,PI,milho
+MATOPIBA,2205599,Lagoa do Sítio,PI,milho
+MATOPIBA,2205607,Landri Sales,PI,soja
+MATOPIBA,2205706,Luís Correia,PI,milho
+MATOPIBA,2205953,Marcolândia,PI,milho
+MATOPIBA,2206209,Miguel Alves,PI,milho
+MATOPIBA,2206357,Milton Brandão,PI,milho
+MATOPIBA,2206605,Monte Alegre do Piauí,PI,milho;soja
+MATOPIBA,2206902,Novo Oriente do Piauí,PI,milho
+MATOPIBA,2207009,Oeiras,PI,milho
+MATOPIBA,2207207,Padre Marcos,PI,milho
+MATOPIBA,2207405,Palmeira do Piauí,PI,milho;soja
+MATOPIBA,2207504,Palmeirais,PI,milho;soja
+MATOPIBA,2207553,Paquetá,PI,milho
+MATOPIBA,2207603,Parnaguá,PI,soja
+MATOPIBA,2207751,Passagem Franca do Piauí,PI,soja
+MATOPIBA,2207850,Pavussu,PI,milho
+MATOPIBA,2207900,Pedro II,PI,milho
+MATOPIBA,2208007,Picos,PI,milho
+MATOPIBA,2208106,Pimenteiras,PI,milho
+MATOPIBA,2208205,Pio IX,PI,milho
+MATOPIBA,2208304,Piracuruca,PI,milho;soja
+MATOPIBA,2208403,Piripiri,PI,milho
+MATOPIBA,2208551,Porto Alegre do Piauí,PI,milho;soja
+MATOPIBA,2208700,Redenção do Gurguéia,PI,soja
+MATOPIBA,2208809,Regeneração,PI,milho;soja
+MATOPIBA,2208908,Ribeiro Gonçalves,PI,milho;soja
+MATOPIBA,2209203,Santa Filomena,PI,milho;soja
+MATOPIBA,2209302,Santa Luz,PI,milho
+MATOPIBA,2209377,Santa Rosa do Piauí,PI,milho
+MATOPIBA,2209708,São Francisco do Piauí,PI,milho
+MATOPIBA,2209757,São Gonçalo do Gurguéia,PI,soja
+MATOPIBA,2209807,São Gonçalo do Piauí,PI,milho;soja
+MATOPIBA,2209856,São João da Canabrava,PI,milho
+MATOPIBA,2210201,São José do Piauí,PI,milho
+MATOPIBA,2210375,São Luis do Piauí,PI,milho
+MATOPIBA,2210383,São Miguel da Baixa Grande,PI,milho
+MATOPIBA,2210623,Sebastião Barros,PI,soja
+MATOPIBA,2210631,Sebastião Leal,PI,algodao;milho;soja
+MATOPIBA,2210656,Sigefredo Pacheco,PI,milho
+MATOPIBA,2210706,Simões,PI,milho
+MATOPIBA,2210953,Tamboril do Piauí,PI,milho
+MATOPIBA,2210979,Tanque do Piauí,PI,soja
+MATOPIBA,2211001,Teresina,PI,milho
+MATOPIBA,2211100,União,PI,milho
+MATOPIBA,2211209,Uruçuí,PI,algodao;milho;soja
+MATOPIBA,2211605,Vila Nova do Piauí,PI,milho
+MATOPIBA,2900355,Adustina,BA,milho
+MATOPIBA,2901155,América Dourada,BA,milho
+MATOPIBA,2901304,Andaraí,BA,milho
+MATOPIBA,2901403,Angical,BA,milho
+MATOPIBA,2901601,Antas,BA,milho
+MATOPIBA,2901908,Aporá,BA,milho
+MATOPIBA,2902500,Baianópolis,BA,algodao;milho;soja
+MATOPIBA,2902906,Barra do Choça,BA,milho
+MATOPIBA,2903201,Barreiras,BA,algodao;milho;soja
+MATOPIBA,2903235,Barro Alto,BA,milho
+MATOPIBA,2905305,Cafarnaum,BA,milho
+MATOPIBA,2906204,Canarana,BA,milho
+MATOPIBA,2907004,Cardeal da Silva,BA,milho
+MATOPIBA,2907103,Carinhanha,BA,milho
+MATOPIBA,2907806,Cícero Dantas,BA,milho
+MATOPIBA,2908101,Cocos,BA,algodao;milho;soja
+MATOPIBA,2909208,Coronel João Sá,BA,milho
+MATOPIBA,2909307,Correntina,BA,algodao;milho;soja
+MATOPIBA,2909406,Cotegipe,BA,milho
+MATOPIBA,2909604,Crisópolis,BA,milho
+MATOPIBA,2909703,Cristópolis,BA,milho
+MATOPIBA,2910503,Entre Rios,BA,milho
+MATOPIBA,2910602,Esplanada,BA,milho
+MATOPIBA,2910701,Euclides da Cunha,BA,milho
+MATOPIBA,2910750,Fátima,BA,milho
+MATOPIBA,2911105,Formosa do Rio Preto,BA,algodao;milho;soja
+MATOPIBA,2911857,Heliópolis,BA,milho
+MATOPIBA,2912202,Ibicoara,BA,milho;soja
+MATOPIBA,2912400,Ibipeba,BA,milho
+MATOPIBA,2913101,Ibititá,BA,milho
+MATOPIBA,2913705,Inhambupe,BA,milho
+MATOPIBA,2915353,Itaguaçu da Bahia,BA,milho
+MATOPIBA,2916500,Itapicuru,BA,milho
+MATOPIBA,2917334,Iuiu,BA,algodao;milho
+MATOPIBA,2917359,Jaborandi,BA,algodao;milho;soja
+MATOPIBA,2918100,Jeremoabo,BA,milho
+MATOPIBA,2919157,Lapão,BA,milho
+MATOPIBA,2919553,Luís Eduardo Magalhães,BA,algodao;milho;soja
+MATOPIBA,2920205,Malhada,BA,algodao;milho;soja
+MATOPIBA,2921500,Monte Santo,BA,milho
+MATOPIBA,2921906,Mucugê,BA,milho;soja
+MATOPIBA,2922854,Nova Redenção,BA,milho
+MATOPIBA,2923050,Novo Triunfo,BA,milho
+MATOPIBA,2923100,Olindina,BA,milho
+MATOPIBA,2923407,Palmas de Monte Alto,BA,algodao
+MATOPIBA,2923803,Paripiranga,BA,milho
+MATOPIBA,2924207,Pedro Alexandre,BA,milho
+MATOPIBA,2924504,Pindaí,BA,milho
+MATOPIBA,2926202,Riachão das Neves,BA,algodao;milho;soja
+MATOPIBA,2926509,Ribeira do Amparo,BA,milho
+MATOPIBA,2926608,Ribeira do Pombal,BA,milho
+MATOPIBA,2927002,Rio Real,BA,milho
+MATOPIBA,2927606,Santa Brígida,BA,milho
+MATOPIBA,2928109,Santa Maria da Vitória,BA,milho;soja
+MATOPIBA,2928208,Santana,BA,algodao;milho;soja
+MATOPIBA,2928406,Santa Rita de Cássia,BA,milho;soja
+MATOPIBA,2928901,São Desidério,BA,algodao;milho;soja
+MATOPIBA,2929057,São Félix do Coribe,BA,milho
+MATOPIBA,2929701,Sátiro Dias,BA,milho
+MATOPIBA,2930154,Serra do Ramalho,BA,algodao;milho;soja
+MATOPIBA,2930766,Sítio do Quinto,BA,milho
+MATOPIBA,2930808,Souto Soares,BA,milho
+MATOPIBA,2930907,Tabocas do Brejo Velho,BA,soja
+MATOPIBA,2931905,Tucano,BA,milho
+MATOPIBA,2932002,Uauá,BA,milho
+MATOPIBA,2932408,Uibaí,BA,milho
+MATOPIBA,2933455,Wanderley,BA,algodao;milho
+Cerrado Consolidado,3100104,Abadia dos Dourados,MG,milho;soja
+Cerrado Consolidado,3100203,Abaeté,MG,cana;milho
+Cerrado Consolidado,3100302,Abre Campo,MG,cana
+Cerrado Consolidado,3100708,Água Comprida,MG,cana;milho;soja
+Cerrado Consolidado,3100807,Aguanil,MG,milho
+Cerrado Consolidado,3101201,Aiuruoca,MG,milho
+Cerrado Consolidado,3101607,Alfenas,MG,cana;milho;soja
+Cerrado Consolidado,3101904,Alpinópolis,MG,cana;milho;soja
+Cerrado Consolidado,3102001,Alterosa,MG,cana;milho;soja
+Cerrado Consolidado,3102100,Alto Rio Doce,MG,cana;milho
+Cerrado Consolidado,3102803,Andrelândia,MG,cana;milho;soja
+Cerrado Consolidado,3103405,Araçuaí,MG,cana
+Cerrado Consolidado,3103504,Araguari,MG,milho;soja
+Cerrado Consolidado,3103751,Araporã,MG,cana;soja
+Cerrado Consolidado,3104007,Araxá,MG,cana;milho;soja
+Cerrado Consolidado,3104106,Arceburgo,MG,cana
+Cerrado Consolidado,3104205,Arcos,MG,cana;milho;soja
+Cerrado Consolidado,3104304,Areado,MG,cana;milho
+Cerrado Consolidado,3104502,Arinos,MG,cana;milho;soja
+Cerrado Consolidado,3104809,Augusto de Lima,MG,cana
+Cerrado Consolidado,3104908,Baependi,MG,milho
+Cerrado Consolidado,3105103,Bambuí,MG,cana;milho;soja
+Cerrado Consolidado,3105608,Barbacena,MG,milho
+Cerrado Consolidado,3105707,Barra Longa,MG,cana
+Cerrado Consolidado,3107109,Boa Esperança,MG,milho;soja
+Cerrado Consolidado,3107307,Bocaiúva,MG,cana
+Cerrado Consolidado,3107406,Bom Despacho,MG,cana;milho;soja
+Cerrado Consolidado,3107604,Bom Jesus da Penha,MG,milho;soja
+Cerrado Consolidado,3107802,Bom Jesus do Galho,MG,cana
+Cerrado Consolidado,3108008,Bom Sucesso,MG,milho
+Cerrado Consolidado,3108206,Bonfinópolis de Minas,MG,milho;soja
+Cerrado Consolidado,3108255,Bonito de Minas,MG,cana
+Cerrado Consolidado,3108404,Botelhos,MG,milho
+Cerrado Consolidado,3108552,Brasilândia de Minas,MG,algodao;cana;milho;soja
+Cerrado Consolidado,3108602,Brasília de Minas,MG,cana
+Cerrado Consolidado,3109006,Brumadinho,MG,cana
+Cerrado Consolidado,3109204,Buenópolis,MG,cana
+Cerrado Consolidado,3109303,Buritis,MG,milho;soja
+Cerrado Consolidado,3109402,Buritizeiro,MG,milho;soja
+Cerrado Consolidado,3109451,Cabeceira Grande,MG,milho;soja
+Cerrado Consolidado,3109501,Cabo Verde,MG,cana;milho
+Cerrado Consolidado,3109808,Cachoeira Dourada,MG,milho;soja
+Cerrado Consolidado,3110301,Caldas,MG,milho
+Cerrado Consolidado,3110707,Cambuquira,MG,milho
+Cerrado Consolidado,3110905,Campanha,MG,milho;soja
+Cerrado Consolidado,3111002,Campestre,MG,cana;milho
+Cerrado Consolidado,3111101,Campina Verde,MG,cana;milho;soja
+Cerrado Consolidado,3111200,Campo Belo,MG,milho;soja
+Cerrado Consolidado,3111309,Campo do Meio,MG,milho;soja
+Cerrado Consolidado,3111408,Campo Florido,MG,cana;milho;soja
+Cerrado Consolidado,3111507,Campos Altos,MG,milho;soja
+Cerrado Consolidado,3111606,Campos Gerais,MG,milho;soja
+Cerrado Consolidado,3111804,Canápolis,MG,cana;milho;soja
+Cerrado Consolidado,3112000,Candeias,MG,milho;soja
+Cerrado Consolidado,3112307,Capelinha,MG,cana
+Cerrado Consolidado,3112406,Capetinga,MG,milho;soja
+Cerrado Consolidado,3112604,Capinópolis,MG,cana;milho;soja
+Cerrado Consolidado,3112802,Capitólio,MG,milho
+Cerrado Consolidado,3113206,Carandaí,MG,milho
+Cerrado Consolidado,3113404,Caratinga,MG,cana
+Cerrado Consolidado,3113909,Carmo da Cachoeira,MG,milho;soja
+Cerrado Consolidado,3114006,Carmo da Mata,MG,cana
+Cerrado Consolidado,3114105,Carmo de Minas,MG,milho;soja
+Cerrado Consolidado,3114303,Carmo do Paranaíba,MG,milho;soja
+Cerrado Consolidado,3114402,Carmo do Rio Claro,MG,cana;milho;soja
+Cerrado Consolidado,3114550,Carneirinho,MG,cana
+Cerrado Consolidado,3114600,Carrancas,MG,milho;soja
+Cerrado Consolidado,3114907,Casa Grande,MG,milho
+Cerrado Consolidado,3115102,Cássia,MG,milho;soja
+Cerrado Consolidado,3115201,Conceição da Barra de Minas,MG,milho
+Cerrado Consolidado,3115805,Centralina,MG,cana;milho;soja
+Cerrado Consolidado,3116159,Chapada Gaúcha,MG,soja
+Cerrado Consolidado,3116605,Cláudio,MG,soja
+Cerrado Consolidado,3116803,Coluna,MG,cana
+Cerrado Consolidado,3116902,Comendador Gomes,MG,cana
+Cerrado Consolidado,3117108,Conceição da Aparecida,MG,milho
+Cerrado Consolidado,3117306,Conceição das Alagoas,MG,cana;milho;soja
+Cerrado Consolidado,3117504,Conceição do Mato Dentro,MG,cana
+Cerrado Consolidado,3117702,Conceição do Rio Verde,MG,milho;soja
+Cerrado Consolidado,3117836,Cônego Marinho,MG,cana
+Cerrado Consolidado,3118205,Conquista,MG,cana;milho;soja
+Cerrado Consolidado,3118304,Conselheiro Lafaiete,MG,milho
+Cerrado Consolidado,3118700,Coqueiral,MG,milho;soja
+Cerrado Consolidado,3118809,Coração de Jesus,MG,cana;milho
+Cerrado Consolidado,3119005,Cordislândia,MG,milho;soja
+Cerrado Consolidado,3119302,Coromandel,MG,algodao;milho;soja
+Cerrado Consolidado,3119955,Córrego Fundo,MG,cana
+Cerrado Consolidado,3120201,Cristais,MG,cana;milho;soja
+Cerrado Consolidado,3120607,Crucilândia,MG,cana
+Cerrado Consolidado,3120706,Cruzeiro da Fortaleza,MG,milho;soja
+Cerrado Consolidado,3120805,Cruzília,MG,milho
+Cerrado Consolidado,3120839,Cuparaque,MG,cana
+Cerrado Consolidado,3120904,Curvelo,MG,cana
+Cerrado Consolidado,3121209,Delfinópolis,MG,cana;milho;soja
+Cerrado Consolidado,3121258,Delta,MG,cana
+Cerrado Consolidado,3121407,Desterro de Entre Rios,MG,cana;milho
+Cerrado Consolidado,3122405,Divisa Nova,MG,cana;milho
+Cerrado Consolidado,3122470,Dom Bosco,MG,milho;soja
+Cerrado Consolidado,3123205,Dores do Indaiá,MG,soja
+Cerrado Consolidado,3123304,Dores do Turvo,MG,cana
+Cerrado Consolidado,3123403,Doresópolis,MG,cana
+Cerrado Consolidado,3123601,Elói Mendes,MG,milho;soja
+Cerrado Consolidado,3123809,Engenheiro Navarro,MG,cana
+Cerrado Consolidado,3123908,Entre Rios de Minas,MG,milho
+Cerrado Consolidado,3124005,Ervália,MG,milho
+Cerrado Consolidado,3124708,Estrela do Indaiá,MG,cana;soja
+Cerrado Consolidado,3124807,Estrela do Sul,MG,milho;soja
+Cerrado Consolidado,3125507,São Gonçalo do Rio Preto,MG,cana
+Cerrado Consolidado,3125705,Felixlândia,MG,cana;soja
+Cerrado Consolidado,3125903,Ferros,MG,cana
+Cerrado Consolidado,3126109,Formiga,MG,milho;soja
+Cerrado Consolidado,3126208,Formoso,MG,milho;soja
+Cerrado Consolidado,3127008,Fronteira,MG,cana
+Cerrado Consolidado,3127107,Frutal,MG,cana;milho;soja
+Cerrado Consolidado,3127909,Grupiara,MG,soja
+Cerrado Consolidado,3128105,Guapé,MG,milho;soja
+Cerrado Consolidado,3128204,Guaraciaba,MG,cana
+Cerrado Consolidado,3128303,Guaranésia,MG,cana
+Cerrado Consolidado,3128600,Guarda-Mor,MG,milho;soja
+Cerrado Consolidado,3128709,Guaxupé,MG,cana;milho
+Cerrado Consolidado,3128907,Guimarânia,MG,milho;soja
+Cerrado Consolidado,3129103,Gurinhatã,MG,cana;soja
+Cerrado Consolidado,3129400,Ibertioga,MG,milho
+Cerrado Consolidado,3129509,Ibiá,MG,milho;soja
+Cerrado Consolidado,3129608,Ibiaí,MG,milho
+Cerrado Consolidado,3130051,Icaraí de Minas,MG,cana
+Cerrado Consolidado,3130309,Iguatama,MG,cana;milho;soja
+Cerrado Consolidado,3130507,Ilicínea,MG,milho
+Cerrado Consolidado,3130655,Indaiabira,MG,cana
+Cerrado Consolidado,3130705,Indianópolis,MG,milho;soja
+Cerrado Consolidado,3130804,Ingaí,MG,milho;soja
+Cerrado Consolidado,3131406,Ipiaçu,MG,cana;soja
+Cerrado Consolidado,3131505,Ipuiúna,MG,milho
+Cerrado Consolidado,3131604,Iraí de Minas,MG,milho;soja
+Cerrado Consolidado,3132107,Itacarambi,MG,milho
+Cerrado Consolidado,3132206,Itaguara,MG,cana
+Cerrado Consolidado,3132503,Itamarandiba,MG,cana
+Cerrado Consolidado,3133402,Itapagipe,MG,cana;soja
+Cerrado Consolidado,3133501,Itapecerica,MG,soja
+Cerrado Consolidado,3133758,Itaú de Minas,MG,milho
+Cerrado Consolidado,3133907,Itaverava,MG,cana
+Cerrado Consolidado,3134202,Ituiutaba,MG,cana;milho;soja
+Cerrado Consolidado,3134301,Itumirim,MG,milho
+Cerrado Consolidado,3134400,Iturama,MG,cana;soja
+Cerrado Consolidado,3134509,Itutinga,MG,milho;soja
+Cerrado Consolidado,3134608,Jaboticatubas,MG,cana
+Cerrado Consolidado,3134806,Jacuí,MG,milho;soja
+Cerrado Consolidado,3134905,Jacutinga,MG,cana
+Cerrado Consolidado,3135050,Jaíba,MG,cana
+Cerrado Consolidado,3135209,Januária,MG,cana
+Cerrado Consolidado,3135308,Japaraíba,MG,cana
+Cerrado Consolidado,3135506,Jequeri,MG,cana
+Cerrado Consolidado,3135704,Jequitibá,MG,cana
+Cerrado Consolidado,3136306,João Pinheiro,MG,cana;milho;soja
+Cerrado Consolidado,3136405,Joaquim Felício,MG,cana
+Cerrado Consolidado,3136900,Juruaia,MG,cana
+Cerrado Consolidado,3136959,Juvenília,MG,milho
+Cerrado Consolidado,3137106,Lagamar,MG,milho;soja
+Cerrado Consolidado,3137205,Lagoa da Prata,MG,cana
+Cerrado Consolidado,3137403,Lagoa Dourada,MG,milho;soja
+Cerrado Consolidado,3137502,Lagoa Formosa,MG,milho;soja
+Cerrado Consolidado,3137536,Lagoa Grande,MG,algodao;milho;soja
+Cerrado Consolidado,3137908,Lamim,MG,cana
+Cerrado Consolidado,3138203,Lavras,MG,milho;soja
+Cerrado Consolidado,3138625,Limeira do Oeste,MG,cana
+Cerrado Consolidado,3138708,Luminárias,MG,milho;soja
+Cerrado Consolidado,3138807,Luz,MG,cana;milho;soja
+Cerrado Consolidado,3139003,Machado,MG,cana;milho;soja
+Cerrado Consolidado,3139102,Madre de Deus de Minas,MG,milho;soja
+Cerrado Consolidado,3139409,Manhuaçu,MG,milho
+Cerrado Consolidado,3139607,Mantena,MG,cana
+Cerrado Consolidado,3140506,Martinho Campos,MG,soja
+Cerrado Consolidado,3140852,Matias Cardoso,MG,cana
+Cerrado Consolidado,3141306,Medeiros,MG,cana;milho;soja
+Cerrado Consolidado,3141801,Minas Novas,MG,cana
+Cerrado Consolidado,3141900,Minduri,MG,milho;soja
+Cerrado Consolidado,3142403,Moema,MG,cana
+Cerrado Consolidado,3142601,Monsenhor Paulo,MG,milho
+Cerrado Consolidado,3142809,Monte Alegre de Minas,MG,cana;milho;soja
+Cerrado Consolidado,3143005,Monte Belo,MG,cana;milho
+Cerrado Consolidado,3143104,Monte Carmelo,MG,milho;soja
+Cerrado Consolidado,3143203,Monte Santo de Minas,MG,cana;milho
+Cerrado Consolidado,3143302,Montes Claros,MG,cana
+Cerrado Consolidado,3143450,Montezuma,MG,cana
+Cerrado Consolidado,3143500,Morada Nova de Minas,MG,milho;soja
+Cerrado Consolidado,3143807,Munhoz,MG,milho
+Cerrado Consolidado,3144102,Muzambinho,MG,milho
+Cerrado Consolidado,3144300,Nanuque,MG,cana
+Cerrado Consolidado,3144508,Nazareno,MG,milho;soja
+Cerrado Consolidado,3144607,Nepomuceno,MG,milho
+Cerrado Consolidado,3145000,Nova Ponte,MG,cana;milho;soja
+Cerrado Consolidado,3145109,Nova Resende,MG,milho
+Cerrado Consolidado,3145307,Novo Cruzeiro,MG,cana
+Cerrado Consolidado,3145372,Novorizonte,MG,cana
+Cerrado Consolidado,3145604,Oliveira,MG,milho
+Cerrado Consolidado,3145851,Oratórios,MG,cana
+Cerrado Consolidado,3146008,Ouro Fino,MG,cana;milho
+Cerrado Consolidado,3146503,Pains,MG,milho;soja
+Cerrado Consolidado,3146909,Papagaios,MG,milho
+Cerrado Consolidado,3147006,Paracatu,MG,algodao;cana;milho;soja
+Cerrado Consolidado,3147204,Paraguaçu,MG,milho;soja
+Cerrado Consolidado,3147303,Paraisópolis,MG,cana
+Cerrado Consolidado,3147907,Passos,MG,cana;milho;soja
+Cerrado Consolidado,3148004,Patos de Minas,MG,algodao;cana;milho;soja
+Cerrado Consolidado,3148103,Patrocínio,MG,milho;soja
+Cerrado Consolidado,3149200,Pedrinópolis,MG,cana;milho;soja
+Cerrado Consolidado,3149804,Perdizes,MG,cana;milho;soja
+Cerrado Consolidado,3149903,Perdões,MG,cana;milho
+Cerrado Consolidado,3150208,Piedade de Ponte Nova,MG,cana
+Cerrado Consolidado,3150307,Piedade do Rio Grande,MG,milho;soja
+Cerrado Consolidado,3150505,Pimenta,MG,milho;soja
+Cerrado Consolidado,3150604,Piracema,MG,cana
+Cerrado Consolidado,3150703,Pirajuba,MG,cana;milho;soja
+Cerrado Consolidado,3150802,Piranga,MG,milho
+Cerrado Consolidado,3151404,Pitangui,MG,cana;milho
+Cerrado Consolidado,3151503,Piumhi,MG,milho;soja
+Cerrado Consolidado,3151602,Planura,MG,cana;milho;soja
+Cerrado Consolidado,3151701,Poço Fundo,MG,milho
+Cerrado Consolidado,3151800,Poços de Caldas,MG,milho
+Cerrado Consolidado,3152006,Pompéu,MG,cana;milho
+Cerrado Consolidado,3152105,Ponte Nova,MG,cana
+Cerrado Consolidado,3152303,Porto Firme,MG,milho
+Cerrado Consolidado,3152402,Poté,MG,cana
+Cerrado Consolidado,3152501,Pouso Alegre,MG,milho
+Cerrado Consolidado,3152709,Prados,MG,milho
+Cerrado Consolidado,3152808,Prata,MG,cana;milho;soja
+Cerrado Consolidado,3152907,Pratápolis,MG,milho;soja
+Cerrado Consolidado,3153004,Pratinha,MG,milho
+Cerrado Consolidado,3153103,Presidente Bernardes,MG,milho
+Cerrado Consolidado,3153400,Presidente Olegário,MG,algodao;cana;milho;soja
+Cerrado Consolidado,3154002,Raul Soares,MG,cana
+Cerrado Consolidado,3154457,Riachinho,MG,milho;soja
+Cerrado Consolidado,3154903,Rio Casca,MG,cana;milho
+Cerrado Consolidado,3155207,Rio Espera,MG,cana
+Cerrado Consolidado,3155504,Rio Paranaíba,MG,milho;soja
+Cerrado Consolidado,3155603,Rio Pardo de Minas,MG,cana
+Cerrado Consolidado,3156403,Romaria,MG,milho;soja
+Cerrado Consolidado,3156809,Sabinópolis,MG,cana
+Cerrado Consolidado,3156908,Sacramento,MG,cana;milho;soja
+Cerrado Consolidado,3157005,Salinas,MG,cana
+Cerrado Consolidado,3157401,Santa Cruz do Escalvado,MG,cana
+Cerrado Consolidado,3157708,Santa Juliana,MG,cana;milho;soja
+Cerrado Consolidado,3159209,Santa Rita de Caldas,MG,milho;soja
+Cerrado Consolidado,3159803,Santa Vitória,MG,cana;milho;soja
+Cerrado Consolidado,3160108,Santo Antônio do Grama,MG,cana
+Cerrado Consolidado,3160405,Santo Antônio do Monte,MG,cana
+Cerrado Consolidado,3160454,Santo Antônio do Retiro,MG,cana
+Cerrado Consolidado,3160603,Santo Hipólito,MG,soja
+Cerrado Consolidado,3160801,São Bento Abade,MG,milho
+Cerrado Consolidado,3161007,São Domingos do Prata,MG,cana
+Cerrado Consolidado,3161106,São Francisco,MG,cana
+Cerrado Consolidado,3161205,São Francisco de Paula,MG,milho
+Cerrado Consolidado,3161304,São Francisco de Sales,MG,cana;soja
+Cerrado Consolidado,3161700,São Gonçalo do Abaeté,MG,algodao;cana;milho;soja
+Cerrado Consolidado,3161908,São Gonçalo do Rio Abaixo,MG,cana
+Cerrado Consolidado,3162005,São Gonçalo do Sapucaí,MG,milho;soja
+Cerrado Consolidado,3162104,São Gotardo,MG,cana;milho
+Cerrado Consolidado,3162203,São João Batista do Glória,MG,cana;milho;soja
+Cerrado Consolidado,3162401,São João da Ponte,MG,cana
+Cerrado Consolidado,3162500,São João del Rei,MG,milho;soja
+Cerrado Consolidado,3162708,São João do Paraíso,MG,cana
+Cerrado Consolidado,3162807,São João Evangelista,MG,cana
+Cerrado Consolidado,3162948,São José da Barra,MG,cana;milho;soja
+Cerrado Consolidado,3163300,São José do Divino,MG,cana
+Cerrado Consolidado,3163409,São José do Goiabal,MG,cana
+Cerrado Consolidado,3163904,São Pedro da União,MG,milho;soja
+Cerrado Consolidado,3164001,São Pedro dos Ferros,MG,cana
+Cerrado Consolidado,3164209,São Romão,MG,algodao;milho;soja
+Cerrado Consolidado,3164308,São Roque de Minas,MG,milho;soja
+Cerrado Consolidado,3164506,São Sebastião do Maranhão,MG,cana
+Cerrado Consolidado,3164704,São Sebastião do Paraíso,MG,cana;milho
+Cerrado Consolidado,3165008,São Tiago,MG,milho
+Cerrado Consolidado,3165107,São Tomás de Aquino,MG,cana
+Cerrado Consolidado,3165206,São Tomé das Letras,MG,milho
+Cerrado Consolidado,3165305,São Vicente de Minas,MG,milho;soja
+Cerrado Consolidado,3165560,Sem-Peixe,MG,cana
+Cerrado Consolidado,3165909,Senador Modestino Gonçalves,MG,cana
+Cerrado Consolidado,3166204,Senhora dos Remédios,MG,cana;milho
+Cerrado Consolidado,3166709,Serra dos Aimorés,MG,cana
+Cerrado Consolidado,3166808,Serra do Salitre,MG,milho;soja
+Cerrado Consolidado,3166907,Serrania,MG,cana;milho
+Cerrado Consolidado,3167103,Serro,MG,cana
+Cerrado Consolidado,3167400,Silvianópolis,MG,milho;soja
+Cerrado Consolidado,3168101,Tapira,MG,milho;soja
+Cerrado Consolidado,3168606,Teófilo Otoni,MG,cana
+Cerrado Consolidado,3168903,Tiros,MG,milho
+Cerrado Consolidado,3169307,Três Corações,MG,milho;soja
+Cerrado Consolidado,3169356,Três Marias,MG,milho;soja
+Cerrado Consolidado,3169406,Três Pontas,MG,milho;soja
+Cerrado Consolidado,3169604,Tupaciguara,MG,cana;milho;soja
+Cerrado Consolidado,3169703,Turmalina,MG,cana
+Cerrado Consolidado,3169802,Turvolândia,MG,milho
+Cerrado Consolidado,3170008,Ubaí,MG,cana
+Cerrado Consolidado,3170107,Uberaba,MG,cana;milho;soja
+Cerrado Consolidado,3170206,Uberlândia,MG,cana;milho;soja
+Cerrado Consolidado,3170404,Unaí,MG,cana;milho;soja
+Cerrado Consolidado,3170438,União de Minas,MG,cana;milho
+Cerrado Consolidado,3170479,Uruana de Minas,MG,milho;soja
+Cerrado Consolidado,3170503,Urucânia,MG,cana
+Cerrado Consolidado,3170529,Urucuia,MG,soja
+Cerrado Consolidado,3170750,Varjão de Minas,MG,cana;milho;soja
+Cerrado Consolidado,3170800,Várzea da Palma,MG,milho;soja
+Cerrado Consolidado,3171006,Vazante,MG,algodao;milho;soja
+Cerrado Consolidado,3171105,Veríssimo,MG,cana;soja
+Cerrado Consolidado,3172004,Visconde do Rio Branco,MG,cana
+Cerrado Consolidado,5000203,Água Clara,MS,soja
+Cerrado Consolidado,5000252,Alcinópolis,MS,algodao;milho;soja
+Cerrado Consolidado,5000609,Amambai,MS,cana;milho;soja
+Cerrado Consolidado,5000708,Anastácio,MS,milho;soja
+Cerrado Consolidado,5000807,Anaurilândia,MS,cana;milho;soja
+Cerrado Consolidado,5000856,Angélica,MS,cana;milho;soja
+Cerrado Consolidado,5000906,Antônio João,MS,milho;soja
+Cerrado Consolidado,5001003,Aparecida do Taboado,MS,cana;soja
+Cerrado Consolidado,5001102,Aquidauana,MS,soja
+Cerrado Consolidado,5001243,Aral Moreira,MS,milho;soja
+Cerrado Consolidado,5001508,Bandeirantes,MS,milho;soja
+Cerrado Consolidado,5001904,Bataguassu,MS,milho;soja
+Cerrado Consolidado,5002001,Batayporã,MS,cana;milho;soja
+Cerrado Consolidado,5002100,Bela Vista,MS,milho;soja
+Cerrado Consolidado,5002159,Bodoquena,MS,milho;soja
+Cerrado Consolidado,5002209,Bonito,MS,milho;soja
+Cerrado Consolidado,5002308,Brasilândia,MS,cana;soja
+Cerrado Consolidado,5002407,Caarapó,MS,cana;milho;soja
+Cerrado Consolidado,5002605,Camapuã,MS,milho;soja
+Cerrado Consolidado,5002704,Campo Grande,MS,algodao;cana;milho;soja
+Cerrado Consolidado,5002803,Caracol,MS,milho;soja
+Cerrado Consolidado,5002902,Cassilândia,MS,algodao;cana;milho;soja
+Cerrado Consolidado,5002951,Chapadão do Sul,MS,algodao;cana;milho;soja
+Cerrado Consolidado,5003157,Coronel Sapucaia,MS,milho;soja
+Cerrado Consolidado,5003207,Corumbá,MS,milho;soja
+Cerrado Consolidado,5003256,Costa Rica,MS,algodao;cana;milho;soja
+Cerrado Consolidado,5003306,Coxim,MS,milho;soja
+Cerrado Consolidado,5003454,Deodápolis,MS,cana;milho;soja
+Cerrado Consolidado,5003488,Dois Irmãos do Buriti,MS,milho;soja
+Cerrado Consolidado,5003504,Douradina,MS,cana;milho;soja
+Cerrado Consolidado,5003702,Dourados,MS,cana;milho;soja
+Cerrado Consolidado,5003751,Eldorado,MS,cana;milho;soja
+Cerrado Consolidado,5003801,Fátima do Sul,MS,cana;milho;soja
+Cerrado Consolidado,5003900,Figueirão,MS,soja
+Cerrado Consolidado,5004007,Glória de Dourados,MS,cana;milho;soja
+Cerrado Consolidado,5004106,Guia Lopes da Laguna,MS,milho;soja
+Cerrado Consolidado,5004304,Iguatemi,MS,cana;milho;soja
+Cerrado Consolidado,5004403,Inocência,MS,soja
+Cerrado Consolidado,5004502,Itaporã,MS,cana;milho;soja
+Cerrado Consolidado,5004601,Itaquiraí,MS,cana;milho;soja
+Cerrado Consolidado,5004700,Ivinhema,MS,cana;milho;soja
+Cerrado Consolidado,5004809,Japorã,MS,soja
+Cerrado Consolidado,5004908,Jaraguari,MS,milho;soja
+Cerrado Consolidado,5005004,Jardim,MS,milho;soja
+Cerrado Consolidado,5005103,Jateí,MS,cana;milho;soja
+Cerrado Consolidado,5005152,Juti,MS,cana;milho;soja
+Cerrado Consolidado,5005251,Laguna Carapã,MS,cana;milho;soja
+Cerrado Consolidado,5005400,Maracaju,MS,cana;milho;soja
+Cerrado Consolidado,5005608,Miranda,MS,soja
+Cerrado Consolidado,5005681,Mundo Novo,MS,soja
+Cerrado Consolidado,5005707,Naviraí,MS,cana;milho;soja
+Cerrado Consolidado,5005806,Nioaque,MS,milho;soja
+Cerrado Consolidado,5006002,Nova Alvorada do Sul,MS,cana;milho;soja
+Cerrado Consolidado,5006200,Nova Andradina,MS,cana;milho;soja
+Cerrado Consolidado,5006259,Novo Horizonte do Sul,MS,cana;milho;soja
+Cerrado Consolidado,5006275,Paraíso das Águas,MS,cana;milho;soja
+Cerrado Consolidado,5006309,Paranaíba,MS,cana;soja
+Cerrado Consolidado,5006358,Paranhos,MS,milho;soja
+Cerrado Consolidado,5006408,Pedro Gomes,MS,milho;soja
+Cerrado Consolidado,5006606,Ponta Porã,MS,cana;milho;soja
+Cerrado Consolidado,5006903,Porto Murtinho,MS,milho;soja
+Cerrado Consolidado,5007109,Ribas do Rio Pardo,MS,milho;soja
+Cerrado Consolidado,5007208,Rio Brilhante,MS,cana;milho;soja
+Cerrado Consolidado,5007307,Rio Negro,MS,soja
+Cerrado Consolidado,5007406,Rio Verde de Mato Grosso,MS,milho;soja
+Cerrado Consolidado,5007505,Rochedo,MS,milho;soja
+Cerrado Consolidado,5007554,Santa Rita do Pardo,MS,milho;soja
+Cerrado Consolidado,5007695,São Gabriel do Oeste,MS,milho;soja
+Cerrado Consolidado,5007703,Sete Quedas,MS,milho;soja
+Cerrado Consolidado,5007802,Selvíria,MS,milho;soja
+Cerrado Consolidado,5007901,Sidrolândia,MS,cana;milho;soja
+Cerrado Consolidado,5007935,Sonora,MS,cana;milho;soja
+Cerrado Consolidado,5007950,Tacuru,MS,milho;soja
+Cerrado Consolidado,5007976,Taquarussu,MS,cana;milho;soja
+Cerrado Consolidado,5008008,Terenos,MS,milho;soja
+Cerrado Consolidado,5008305,Três Lagoas,MS,cana
+Cerrado Consolidado,5008404,Vicentina,MS,cana;milho;soja
+Cerrado Consolidado,5100201,Água Boa,MT,milho;soja
+Cerrado Consolidado,5100250,Alta Floresta,MT,milho;soja
+Cerrado Consolidado,5100300,Alto Araguaia,MT,algodao;cana;milho;soja
+Cerrado Consolidado,5100359,Alto Boa Vista,MT,milho;soja
+Cerrado Consolidado,5100409,Alto Garças,MT,algodao;milho;soja
+Cerrado Consolidado,5100508,Alto Paraguai,MT,milho;soja
+Cerrado Consolidado,5100607,Alto Taquari,MT,algodao;cana;milho;soja
+Cerrado Consolidado,5100805,Apiacás,MT,milho;soja
+Cerrado Consolidado,5101001,Araguaiana,MT,milho;soja
+Cerrado Consolidado,5101209,Araguainha,MT,soja
+Cerrado Consolidado,5101258,Araputanga,MT,milho
+Cerrado Consolidado,5101308,Arenápolis,MT,cana;milho;soja
+Cerrado Consolidado,5101407,Aripuanã,MT,cana;milho;soja
+Cerrado Consolidado,5101704,Barra do Bugres,MT,cana;milho
+Cerrado Consolidado,5101803,Barra do Garças,MT,milho;soja
+Cerrado Consolidado,5101852,Bom Jesus do Araguaia,MT,algodao;milho;soja
+Cerrado Consolidado,5101902,Brasnorte,MT,algodao;milho;soja
+Cerrado Consolidado,5102504,Cáceres,MT,cana;milho;soja
+Cerrado Consolidado,5102603,Campinápolis,MT,milho;soja
+Cerrado Consolidado,5102637,Campo Novo do Parecis,MT,algodao;cana;milho;soja
+Cerrado Consolidado,5102678,Campo Verde,MT,algodao;milho;soja
+Cerrado Consolidado,5102686,Campos de Júlio,MT,algodao;cana;milho;soja
+Cerrado Consolidado,5102694,Canabrava do Norte,MT,milho;soja
+Cerrado Consolidado,5102702,Canarana,MT,algodao;milho;soja
+Cerrado Consolidado,5102793,Carlinda,MT,algodao;milho;soja
+Cerrado Consolidado,5102850,Castanheira,MT,soja
+Cerrado Consolidado,5103007,Chapada dos Guimarães,MT,algodao;milho;soja
+Cerrado Consolidado,5103056,Cláudia,MT,milho;soja
+Cerrado Consolidado,5103106,Cocalinho,MT,milho;soja
+Cerrado Consolidado,5103205,Colíder,MT,milho;soja
+Cerrado Consolidado,5103254,Colniza,MT,cana;milho
+Cerrado Consolidado,5103304,Comodoro,MT,algodao;milho;soja
+Cerrado Consolidado,5103353,Confresa,MT,milho;soja
+Cerrado Consolidado,5103361,Conquista D'Oeste,MT,milho;soja
+Cerrado Consolidado,5103379,Cotriguaçu,MT,cana;milho;soja
+Cerrado Consolidado,5103437,Curvelândia,MT,cana
+Cerrado Consolidado,5103452,Denise,MT,cana;milho;soja
+Cerrado Consolidado,5103502,Diamantino,MT,algodao;cana;milho;soja
+Cerrado Consolidado,5103601,Dom Aquino,MT,algodao;milho;soja
+Cerrado Consolidado,5103700,Feliz Natal,MT,milho;soja
+Cerrado Consolidado,5103858,Gaúcha do Norte,MT,milho;soja
+Cerrado Consolidado,5103908,General Carneiro,MT,algodao;milho;soja
+Cerrado Consolidado,5103957,Glória D'Oeste,MT,cana
+Cerrado Consolidado,5104104,Guarantã do Norte,MT,milho;soja
+Cerrado Consolidado,5104203,Guiratinga,MT,algodao;milho;soja
+Cerrado Consolidado,5104526,Ipiranga do Norte,MT,algodao;milho;soja
+Cerrado Consolidado,5104542,Itanhangá,MT,algodao;milho;soja
+Cerrado Consolidado,5104559,Itaúba,MT,algodao;milho;soja
+Cerrado Consolidado,5104609,Itiquira,MT,algodao;cana;milho;soja
+Cerrado Consolidado,5104807,Jaciara,MT,algodao;milho;soja
+Cerrado Consolidado,5104906,Jangada,MT,cana;soja
+Cerrado Consolidado,5105101,Juara,MT,algodao;milho;soja
+Cerrado Consolidado,5105150,Juína,MT,cana;milho;soja
+Cerrado Consolidado,5105176,Juruena,MT,milho;soja
+Cerrado Consolidado,5105200,Juscimeira,MT,algodao;milho;soja
+Cerrado Consolidado,5105234,Lambari D'Oeste,MT,cana
+Cerrado Consolidado,5105259,Lucas do Rio Verde,MT,algodao;milho;soja
+Cerrado Consolidado,5105309,Luciara,MT,soja
+Cerrado Consolidado,5105507,Vila Bela da Santíssima Trindade,MT,milho;soja
+Cerrado Consolidado,5105580,Marcelândia,MT,algodao;milho;soja
+Cerrado Consolidado,5105606,Matupá,MT,milho;soja
+Cerrado Consolidado,5105622,Mirassol d'Oeste,MT,cana
+Cerrado Consolidado,5105903,Nobres,MT,milho;soja
+Cerrado Consolidado,5106000,Nortelândia,MT,algodao;milho;soja
+Cerrado Consolidado,5106109,Nossa Senhora do Livramento,MT,soja
+Cerrado Consolidado,5106158,Nova Bandeirantes,MT,milho;soja
+Cerrado Consolidado,5106174,Nova Nazaré,MT,milho;soja
+Cerrado Consolidado,5106182,Nova Lacerda,MT,milho;soja
+Cerrado Consolidado,5106190,Nova Santa Helena,MT,milho;soja
+Cerrado Consolidado,5106208,Nova Brasilândia,MT,milho;soja
+Cerrado Consolidado,5106216,Nova Canaã do Norte,MT,algodao;milho;soja
+Cerrado Consolidado,5106224,Nova Mutum,MT,algodao;milho;soja
+Cerrado Consolidado,5106232,Nova Olímpia,MT,cana
+Cerrado Consolidado,5106240,Nova Ubiratã,MT,algodao;milho;soja
+Cerrado Consolidado,5106257,Nova Xavantina,MT,algodao;milho;soja
+Cerrado Consolidado,5106265,Novo Mundo,MT,milho;soja
+Cerrado Consolidado,5106273,Novo Horizonte do Norte,MT,milho;soja
+Cerrado Consolidado,5106281,Novo São Joaquim,MT,algodao;milho;soja
+Cerrado Consolidado,5106299,Paranaíta,MT,milho;soja
+Cerrado Consolidado,5106307,Paranatinga,MT,algodao;milho;soja
+Cerrado Consolidado,5106315,Novo Santo Antônio,MT,soja
+Cerrado Consolidado,5106372,Pedra Preta,MT,algodao;cana;milho;soja
+Cerrado Consolidado,5106422,Peixoto de Azevedo,MT,milho;soja
+Cerrado Consolidado,5106455,Planalto da Serra,MT,milho;soja
+Cerrado Consolidado,5106505,Poconé,MT,cana;soja
+Cerrado Consolidado,5106653,Pontal do Araguaia,MT,milho;soja
+Cerrado Consolidado,5106752,Pontes e Lacerda,MT,milho;soja
+Cerrado Consolidado,5106778,Porto Alegre do Norte,MT,milho;soja
+Cerrado Consolidado,5106802,Porto dos Gaúchos,MT,algodao;milho;soja
+Cerrado Consolidado,5106828,Porto Esperidião,MT,soja
+Cerrado Consolidado,5106851,Porto Estrela,MT,cana
+Cerrado Consolidado,5107008,Poxoréu,MT,algodao;milho;soja
+Cerrado Consolidado,5107040,Primavera do Leste,MT,algodao;milho;soja
+Cerrado Consolidado,5107065,Querência,MT,algodao;milho;soja
+Cerrado Consolidado,5107107,São José dos Quatro Marcos,MT,cana
+Cerrado Consolidado,5107180,Ribeirão Cascalheira,MT,algodao;milho;soja
+Cerrado Consolidado,5107198,Ribeirãozinho,MT,milho;soja
+Cerrado Consolidado,5107248,Santa Carmem,MT,milho;soja
+Cerrado Consolidado,5107263,Santo Afonso,MT,algodao;cana;milho;soja
+Cerrado Consolidado,5107305,São José do Rio Claro,MT,algodao;cana;milho;soja
+Cerrado Consolidado,5107354,São José do Xingu,MT,milho;soja
+Cerrado Consolidado,5107404,São Pedro da Cipa,MT,milho;soja
+Cerrado Consolidado,5107602,Rondonópolis,MT,algodao;milho;soja
+Cerrado Consolidado,5107701,Rosário Oeste,MT,milho;soja
+Cerrado Consolidado,5107743,Santa Cruz do Xingu,MT,milho;soja
+Cerrado Consolidado,5107750,Salto do Céu,MT,soja
+Cerrado Consolidado,5107768,Santa Rita do Trivelato,MT,algodao;milho;soja
+Cerrado Consolidado,5107776,Santa Terezinha,MT,milho;soja
+Cerrado Consolidado,5107792,Santo Antônio do Leste,MT,algodao;milho;soja
+Cerrado Consolidado,5107800,Santo Antônio de Leverger,MT,algodao;cana;milho;soja
+Cerrado Consolidado,5107859,São Félix do Araguaia,MT,algodao;milho;soja
+Cerrado Consolidado,5107875,Sapezal,MT,algodao;milho;soja
+Cerrado Consolidado,5107883,Serra Nova Dourada,MT,milho;soja
+Cerrado Consolidado,5107909,Sinop,MT,algodao;milho;soja
+Cerrado Consolidado,5107925,Sorriso,MT,algodao;cana;milho;soja
+Cerrado Consolidado,5107941,Tabaporã,MT,algodao;milho;soja
+Cerrado Consolidado,5107958,Tangará da Serra,MT,algodao;cana;milho;soja
+Cerrado Consolidado,5108006,Tapurah,MT,algodao;milho;soja
+Cerrado Consolidado,5108055,Terra Nova do Norte,MT,milho;soja
+Cerrado Consolidado,5108105,Tesouro,MT,milho;soja
+Cerrado Consolidado,5108204,Torixoréu,MT,milho;soja
+Cerrado Consolidado,5108303,União do Sul,MT,algodao;milho;soja
+Cerrado Consolidado,5108501,Vera,MT,algodao;milho;soja
+Cerrado Consolidado,5108600,Vila Rica,MT,milho;soja
+Cerrado Consolidado,5108808,Nova Guarita,MT,milho;soja
+Cerrado Consolidado,5108857,Nova Marilândia,MT,milho;soja
+Cerrado Consolidado,5108907,Nova Maringá,MT,algodao;milho;soja
+Cerrado Consolidado,5108956,Nova Monte Verde,MT,milho;soja
+Cerrado Consolidado,5200100,Abadiânia,GO,milho;soja
+Cerrado Consolidado,5200134,Acreúna,GO,cana;milho;soja
+Cerrado Consolidado,5200175,Água Fria de Goiás,GO,milho;soja
+Cerrado Consolidado,5200308,Alexânia,GO,milho;soja
+Cerrado Consolidado,5200506,Aloândia,GO,milho;soja
+Cerrado Consolidado,5200605,Alto Paraíso de Goiás,GO,milho;soja
+Cerrado Consolidado,5200803,Alvorada do Norte,GO,milho;soja
+Cerrado Consolidado,5200829,Amaralina,GO,soja
+Cerrado Consolidado,5200902,Amorinópolis,GO,milho;soja
+Cerrado Consolidado,5201108,Anápolis,GO,milho;soja
+Cerrado Consolidado,5201306,Anicuns,GO,cana;milho;soja
+Cerrado Consolidado,5201454,Aparecida do Rio Doce,GO,soja
+Cerrado Consolidado,5201504,Aporé,GO,cana;milho;soja
+Cerrado Consolidado,5201603,Araçu,GO,cana
+Cerrado Consolidado,5201702,Aragarças,GO,cana
+Cerrado Consolidado,5201801,Aragoiânia,GO,soja
+Cerrado Consolidado,5202155,Araguapaz,GO,soja
+Cerrado Consolidado,5202353,Arenópolis,GO,soja
+Cerrado Consolidado,5202502,Aruanã,GO,cana;soja
+Cerrado Consolidado,5202809,Avelinópolis,GO,cana;soja
+Cerrado Consolidado,5203104,Baliza,GO,milho;soja
+Cerrado Consolidado,5203203,Barro Alto,GO,cana;soja
+Cerrado Consolidado,5203302,Bela Vista de Goiás,GO,milho;soja
+Cerrado Consolidado,5203401,Bom Jardim de Goiás,GO,soja
+Cerrado Consolidado,5203500,Bom Jesus de Goiás,GO,cana;milho;soja
+Cerrado Consolidado,5203575,Bonópolis,GO,soja
+Cerrado Consolidado,5203609,Brazabrantes,GO,cana
+Cerrado Consolidado,5203807,Britânia,GO,soja
+Cerrado Consolidado,5203906,Buriti Alegre,GO,cana;milho;soja
+Cerrado Consolidado,5204003,Cabeceiras,GO,milho;soja
+Cerrado Consolidado,5204102,Cachoeira Alta,GO,cana
+Cerrado Consolidado,5204201,Cachoeira de Goiás,GO,soja
+Cerrado Consolidado,5204250,Cachoeira Dourada,GO,cana;milho;soja
+Cerrado Consolidado,5204300,Caçu,GO,cana;soja
+Cerrado Consolidado,5204409,Caiapônia,GO,milho;soja
+Cerrado Consolidado,5204508,Caldas Novas,GO,milho;soja
+Cerrado Consolidado,5204656,Campinaçu,GO,soja
+Cerrado Consolidado,5204706,Campinorte,GO,cana;milho;soja
+Cerrado Consolidado,5204805,Campo Alegre de Goiás,GO,cana;milho;soja
+Cerrado Consolidado,5205000,Carmo do Rio Verde,GO,cana
+Cerrado Consolidado,5205059,Castelândia,GO,cana;milho;soja
+Cerrado Consolidado,5205109,Catalão,GO,milho;soja
+Cerrado Consolidado,5205208,Caturaí,GO,milho;soja
+Cerrado Consolidado,5205455,Cezarina,GO,milho;soja
+Cerrado Consolidado,5205471,Chapadão do Céu,GO,algodao;cana;milho;soja
+Cerrado Consolidado,5205497,Cidade Ocidental,GO,milho;soja
+Cerrado Consolidado,5205513,Cocalzinho de Goiás,GO,milho;soja
+Cerrado Consolidado,5205802,Corumbá de Goiás,GO,milho;soja
+Cerrado Consolidado,5205901,Corumbaíba,GO,soja
+Cerrado Consolidado,5206206,Cristalina,GO,algodao;milho;soja
+Cerrado Consolidado,5206305,Cristianópolis,GO,milho;soja
+Cerrado Consolidado,5206503,Cromínia,GO,milho;soja
+Cerrado Consolidado,5206602,Cumari,GO,soja
+Cerrado Consolidado,5206909,Davinópolis,GO,soja
+Cerrado Consolidado,5207105,Diorama,GO,milho;soja
+Cerrado Consolidado,5207253,Doverlândia,GO,milho;soja
+Cerrado Consolidado,5207352,Edealina,GO,cana;milho;soja
+Cerrado Consolidado,5207402,Edéia,GO,cana;milho;soja
+Cerrado Consolidado,5207600,Fazenda Nova,GO,soja
+Cerrado Consolidado,5207808,Firminópolis,GO,milho;soja
+Cerrado Consolidado,5207907,Flores de Goiás,GO,milho;soja
+Cerrado Consolidado,5208004,Formosa,GO,cana;milho;soja
+Cerrado Consolidado,5208152,Gameleira de Goiás,GO,milho;soja
+Cerrado Consolidado,5208400,Goianápolis,GO,soja
+Cerrado Consolidado,5208509,Goiandira,GO,soja
+Cerrado Consolidado,5208608,Goianésia,GO,cana;milho;soja
+Cerrado Consolidado,5208707,Goiânia,GO,milho;soja
+Cerrado Consolidado,5208806,Goianira,GO,cana;milho;soja
+Cerrado Consolidado,5208905,Goiás,GO,milho;soja
+Cerrado Consolidado,5209101,Goiatuba,GO,cana;milho;soja
+Cerrado Consolidado,5209150,Gouvelândia,GO,cana;soja
+Cerrado Consolidado,5209200,Guapó,GO,soja
+Cerrado Consolidado,5209606,Heitoraí,GO,soja
+Cerrado Consolidado,5209705,Hidrolândia,GO,milho;soja
+Cerrado Consolidado,5209804,Hidrolina,GO,cana;soja
+Cerrado Consolidado,5209903,Iaciara,GO,soja
+Cerrado Consolidado,5209937,Inaciolândia,GO,cana;milho;soja
+Cerrado Consolidado,5209952,Indiara,GO,cana;milho;soja
+Cerrado Consolidado,5210000,Inhumas,GO,cana;milho;soja
+Cerrado Consolidado,5210109,Ipameri,GO,cana;milho;soja
+Cerrado Consolidado,5210158,Ipiranga de Goiás,GO,cana
+Cerrado Consolidado,5210208,Iporá,GO,milho;soja
+Cerrado Consolidado,5210307,Israelândia,GO,soja
+Cerrado Consolidado,5210406,Itaberaí,GO,cana;milho;soja
+Cerrado Consolidado,5210562,Itaguari,GO,milho;soja
+Cerrado Consolidado,5210802,Itajá,GO,cana;soja
+Cerrado Consolidado,5210901,Itapaci,GO,cana;soja
+Cerrado Consolidado,5211008,Itapirapuã,GO,soja
+Cerrado Consolidado,5211206,Itapuranga,GO,cana
+Cerrado Consolidado,5211305,Itarumã,GO,cana;soja
+Cerrado Consolidado,5211404,Itauçu,GO,milho;soja
+Cerrado Consolidado,5211503,Itumbiara,GO,cana;milho;soja
+Cerrado Consolidado,5211602,Ivolândia,GO,soja
+Cerrado Consolidado,5211701,Jandaia,GO,cana;milho;soja
+Cerrado Consolidado,5211800,Jaraguá,GO,cana;soja
+Cerrado Consolidado,5211909,Jataí,GO,cana;milho;soja
+Cerrado Consolidado,5212006,Jaupaci,GO,soja
+Cerrado Consolidado,5212105,Joviânia,GO,cana;milho;soja
+Cerrado Consolidado,5212204,Jussara,GO,milho;soja
+Cerrado Consolidado,5212303,Leopoldo de Bulhões,GO,milho;soja
+Cerrado Consolidado,5212501,Luziânia,GO,algodao;milho;soja
+Cerrado Consolidado,5212600,Mairipotaba,GO,soja
+Cerrado Consolidado,5212808,Mara Rosa,GO,soja
+Cerrado Consolidado,5212907,Marzagão,GO,soja
+Cerrado Consolidado,5212956,Matrinchã,GO,milho;soja
+Cerrado Consolidado,5213004,Maurilândia,GO,cana;milho;soja
+Cerrado Consolidado,5213053,Mimoso de Goiás,GO,milho;soja
+Cerrado Consolidado,5213103,Mineiros,GO,cana;milho;soja
+Cerrado Consolidado,5213400,Moiporá,GO,soja
+Cerrado Consolidado,5213509,Monte Alegre de Goiás,GO,soja
+Cerrado Consolidado,5213707,Montes Claros de Goiás,GO,cana;milho;soja
+Cerrado Consolidado,5213756,Montividiu,GO,algodao;cana;milho;soja
+Cerrado Consolidado,5213772,Montividiu do Norte,GO,soja
+Cerrado Consolidado,5213806,Morrinhos,GO,cana;milho;soja
+Cerrado Consolidado,5213905,Mossâmedes,GO,cana;milho;soja
+Cerrado Consolidado,5214002,Mozarlândia,GO,soja
+Cerrado Consolidado,5214051,Mundo Novo,GO,milho;soja
+Cerrado Consolidado,5214408,Nazário,GO,cana;milho;soja
+Cerrado Consolidado,5214606,Niquelândia,GO,cana;milho;soja
+Cerrado Consolidado,5214705,Nova América,GO,cana
+Cerrado Consolidado,5214838,Nova Crixás,GO,milho;soja
+Cerrado Consolidado,5214861,Nova Glória,GO,cana
+Cerrado Consolidado,5215256,Novo Planalto,GO,soja
+Cerrado Consolidado,5215306,Orizona,GO,milho;soja
+Cerrado Consolidado,5215504,Ouvidor,GO,soja
+Cerrado Consolidado,5215603,Padre Bernardo,GO,milho;soja
+Cerrado Consolidado,5215652,Palestina de Goiás,GO,milho;soja
+Cerrado Consolidado,5215702,Palmeiras de Goiás,GO,milho;soja
+Cerrado Consolidado,5215900,Palminópolis,GO,milho;soja
+Cerrado Consolidado,5216007,Panamá,GO,cana;milho;soja
+Cerrado Consolidado,5216304,Paranaiguara,GO,cana;milho;soja
+Cerrado Consolidado,5216403,Paraúna,GO,cana;milho;soja
+Cerrado Consolidado,5216452,Perolândia,GO,cana;milho;soja
+Cerrado Consolidado,5216809,Petrolina de Goiás,GO,soja
+Cerrado Consolidado,5217104,Piracanjuba,GO,milho;soja
+Cerrado Consolidado,5217203,Piranhas,GO,soja
+Cerrado Consolidado,5217302,Pirenópolis,GO,milho;soja
+Cerrado Consolidado,5217401,Pires do Rio,GO,milho;soja
+Cerrado Consolidado,5217609,Planaltina,GO,milho;soja
+Cerrado Consolidado,5217708,Pontalina,GO,cana;milho;soja
+Cerrado Consolidado,5218003,Porangatu,GO,soja
+Cerrado Consolidado,5218052,Porteirão,GO,cana;milho;soja
+Cerrado Consolidado,5218102,Portelândia,GO,cana;milho;soja
+Cerrado Consolidado,5218391,Professor Jamil,GO,soja
+Cerrado Consolidado,5218508,Quirinópolis,GO,cana;milho;soja
+Cerrado Consolidado,5218607,Rialma,GO,cana;soja
+Cerrado Consolidado,5218706,Rianápolis,GO,cana
+Cerrado Consolidado,5218805,Rio Verde,GO,algodao;cana;milho;soja
+Cerrado Consolidado,5218904,Rubiataba,GO,cana
+Cerrado Consolidado,5219100,Santa Bárbara de Goiás,GO,milho;soja
+Cerrado Consolidado,5219209,Santa Cruz de Goiás,GO,milho;soja
+Cerrado Consolidado,5219258,Santa Fé de Goiás,GO,soja
+Cerrado Consolidado,5219308,Santa Helena de Goiás,GO,cana;milho;soja
+Cerrado Consolidado,5219357,Santa Isabel,GO,cana
+Cerrado Consolidado,5219407,Santa Rita do Araguaia,GO,milho;soja
+Cerrado Consolidado,5219456,Santa Rita do Novo Destino,GO,cana;soja
+Cerrado Consolidado,5219506,Santa Rosa de Goiás,GO,milho;soja
+Cerrado Consolidado,5219605,Santa Tereza de Goiás,GO,soja
+Cerrado Consolidado,5219712,Santo Antônio da Barra,GO,cana;milho;soja
+Cerrado Consolidado,5219753,Santo Antônio do Descoberto,GO,soja
+Cerrado Consolidado,5219803,São Domingos,GO,milho;soja
+Cerrado Consolidado,5219902,São Francisco de Goiás,GO,soja
+Cerrado Consolidado,5220009,São João d'Aliança,GO,milho;soja
+Cerrado Consolidado,5220058,São João da Paraúna,GO,milho;soja
+Cerrado Consolidado,5220108,São Luís de Montes Belos,GO,soja
+Cerrado Consolidado,5220157,São Luiz do Norte,GO,cana;soja
+Cerrado Consolidado,5220207,São Miguel do Araguaia,GO,soja
+Cerrado Consolidado,5220264,São Miguel do Passa Quatro,GO,milho;soja
+Cerrado Consolidado,5220280,São Patrício,GO,cana
+Cerrado Consolidado,5220405,São Simão,GO,cana
+Cerrado Consolidado,5220504,Serranópolis,GO,cana;milho;soja
+Cerrado Consolidado,5220603,Silvânia,GO,cana;milho;soja
+Cerrado Consolidado,5220702,Sítio d'Abadia,GO,milho;soja
+Cerrado Consolidado,5221403,Trindade,GO,milho;soja
+Cerrado Consolidado,5221502,Turvânia,GO,cana;milho;soja
+Cerrado Consolidado,5221551,Turvelândia,GO,cana;milho;soja
+Cerrado Consolidado,5221577,Uirapuru,GO,soja
+Cerrado Consolidado,5221601,Uruaçu,GO,cana;milho;soja
+Cerrado Consolidado,5221700,Uruana,GO,cana;milho;soja
+Cerrado Consolidado,5221809,Urutaí,GO,milho;soja
+Cerrado Consolidado,5221908,Varjão,GO,milho;soja
+Cerrado Consolidado,5222005,Vianópolis,GO,milho;soja
+Cerrado Consolidado,5222054,Vicentinópolis,GO,cana;milho;soja
+Cerrado Consolidado,5222203,Vila Boa,GO,cana
+Cerrado Consolidado,5222302,Vila Propício,GO,cana;milho;soja
+Sul,4100103,Abatiá,PR,milho;soja
+Sul,4100301,Agudos do Sul,PR,milho;soja
+Sul,4100400,Almirante Tamandaré,PR,milho;soja
+Sul,4100459,Altamira do Paraná,PR,milho;soja
+Sul,4100509,Altônia,PR,milho;soja
+Sul,4100608,Alto Paraná,PR,soja
+Sul,4100707,Alto Piquiri,PR,milho;soja
+Sul,4100806,Alvorada do Sul,PR,milho;soja
+Sul,4100905,Amaporã,PR,milho;soja
+Sul,4101002,Ampére,PR,milho;soja
+Sul,4101051,Anahy,PR,milho;soja
+Sul,4101101,Andirá,PR,milho;soja
+Sul,4101150,Ângulo,PR,milho;soja
+Sul,4101309,Antônio Olinto,PR,milho;soja
+Sul,4101408,Apucarana,PR,milho;soja
+Sul,4101507,Arapongas,PR,milho;soja
+Sul,4101606,Arapoti,PR,milho;soja
+Sul,4101655,Arapuã,PR,milho;soja
+Sul,4101705,Araruna,PR,milho;soja
+Sul,4101804,Araucária,PR,milho;soja
+Sul,4101853,Ariranha do Ivaí,PR,milho;soja
+Sul,4101903,Assaí,PR,milho;soja
+Sul,4102000,Assis Chateaubriand,PR,milho;soja
+Sul,4102109,Astorga,PR,milho;soja
+Sul,4102208,Atalaia,PR,milho;soja
+Sul,4102307,Balsa Nova,PR,milho;soja
+Sul,4102406,Bandeirantes,PR,milho;soja
+Sul,4102505,Barbosa Ferraz,PR,milho;soja
+Sul,4102604,Barracão,PR,milho;soja
+Sul,4102703,Barra do Jacaré,PR,milho;soja
+Sul,4102752,Bela Vista da Caroba,PR,milho;soja
+Sul,4102802,Bela Vista do Paraíso,PR,milho;soja
+Sul,4102901,Bituruna,PR,milho;soja
+Sul,4103008,Boa Esperança,PR,milho;soja
+Sul,4103024,Boa Esperança do Iguaçu,PR,milho;soja
+Sul,4103040,Boa Ventura de São Roque,PR,milho;soja
+Sul,4103057,Boa Vista da Aparecida,PR,milho;soja
+Sul,4103156,Bom Jesus do Sul,PR,milho;soja
+Sul,4103206,Bom Sucesso,PR,milho;soja
+Sul,4103222,Bom Sucesso do Sul,PR,milho;soja
+Sul,4103305,Borrazópolis,PR,milho;soja
+Sul,4103354,Braganey,PR,milho;soja
+Sul,4103370,Brasilândia do Sul,PR,milho;soja
+Sul,4103404,Cafeara,PR,milho;soja
+Sul,4103453,Cafelândia,PR,milho;soja
+Sul,4103479,Cafezal do Sul,PR,milho;soja
+Sul,4103503,Califórnia,PR,milho;soja
+Sul,4103602,Cambará,PR,arroz;milho;soja
+Sul,4103701,Cambé,PR,milho;soja
+Sul,4103800,Cambira,PR,milho;soja
+Sul,4103909,Campina da Lagoa,PR,milho;soja
+Sul,4103958,Campina do Simão,PR,milho;soja
+Sul,4104055,Campo Bonito,PR,milho;soja
+Sul,4104105,Campo do Tenente,PR,milho;soja
+Sul,4104204,Campo Largo,PR,milho;soja
+Sul,4104253,Campo Magro,PR,milho;soja
+Sul,4104303,Campo Mourão,PR,milho;soja
+Sul,4104402,Cândido de Abreu,PR,milho;soja
+Sul,4104428,Candói,PR,milho;soja
+Sul,4104451,Cantagalo,PR,milho;soja
+Sul,4104501,Capanema,PR,milho;soja
+Sul,4104600,Capitão Leônidas Marques,PR,milho;soja
+Sul,4104659,Carambeí,PR,milho;soja
+Sul,4104709,Carlópolis,PR,milho;soja
+Sul,4104808,Cascavel,PR,milho;soja
+Sul,4104907,Castro,PR,milho;soja
+Sul,4105003,Catanduvas,PR,milho;soja
+Sul,4105102,Centenário do Sul,PR,milho;soja
+Sul,4105201,Cerro Azul,PR,milho;soja
+Sul,4105300,Céu Azul,PR,milho;soja
+Sul,4105409,Chopinzinho,PR,milho;soja
+Sul,4105508,Cianorte,PR,milho;soja
+Sul,4105607,Cidade Gaúcha,PR,arroz;milho;soja
+Sul,4105706,Clevelândia,PR,milho;soja
+Sul,4105904,Colorado,PR,milho;soja
+Sul,4106001,Congonhinhas,PR,milho;soja
+Sul,4106100,Conselheiro Mairinck,PR,milho;soja
+Sul,4106209,Contenda,PR,milho;soja
+Sul,4106308,Corbélia,PR,milho;soja
+Sul,4106407,Cornélio Procópio,PR,milho;soja
+Sul,4106456,Coronel Domingos Soares,PR,milho;soja
+Sul,4106506,Coronel Vivida,PR,milho;soja
+Sul,4106555,Corumbataí do Sul,PR,milho;soja
+Sul,4106571,Cruzeiro do Iguaçu,PR,milho;soja
+Sul,4106605,Cruzeiro do Oeste,PR,milho;soja
+Sul,4106704,Cruzeiro do Sul,PR,milho;soja
+Sul,4106803,Cruz Machado,PR,milho;soja
+Sul,4106852,Cruzmaltina,PR,milho;soja
+Sul,4107009,Curiúva,PR,milho;soja
+Sul,4107108,Diamante do Norte,PR,milho;soja
+Sul,4107124,Diamante do Sul,PR,milho;soja
+Sul,4107157,Diamante D'Oeste,PR,milho;soja
+Sul,4107207,Dois Vizinhos,PR,milho;soja
+Sul,4107256,Douradina,PR,arroz;milho;soja
+Sul,4107306,Doutor Camargo,PR,milho;soja
+Sul,4107405,Enéas Marques,PR,milho;soja
+Sul,4107504,Engenheiro Beltrão,PR,milho;soja
+Sul,4107520,Esperança Nova,PR,soja
+Sul,4107538,Entre Rios do Oeste,PR,milho;soja
+Sul,4107546,Espigão Alto do Iguaçu,PR,milho;soja
+Sul,4107553,Farol,PR,milho;soja
+Sul,4107603,Faxinal,PR,milho;soja
+Sul,4107652,Fazenda Rio Grande,PR,milho;soja
+Sul,4107702,Fênix,PR,milho;soja
+Sul,4107736,Fernandes Pinheiro,PR,milho;soja
+Sul,4107751,Figueira,PR,milho;soja
+Sul,4107801,Floraí,PR,milho;soja
+Sul,4107850,Flor da Serra do Sul,PR,milho;soja
+Sul,4107900,Floresta,PR,milho;soja
+Sul,4108007,Florestópolis,PR,milho;soja
+Sul,4108106,Flórida,PR,milho;soja
+Sul,4108205,Formosa do Oeste,PR,milho;soja
+Sul,4108304,Foz do Iguaçu,PR,milho;soja
+Sul,4108320,Francisco Alves,PR,milho;soja
+Sul,4108403,Francisco Beltrão,PR,milho;soja
+Sul,4108452,Foz do Jordão,PR,milho;soja
+Sul,4108502,General Carneiro,PR,milho;soja
+Sul,4108551,Godoy Moreira,PR,milho;soja
+Sul,4108601,Goioerê,PR,milho;soja
+Sul,4108650,Goioxim,PR,milho;soja
+Sul,4108700,Grandes Rios,PR,milho;soja
+Sul,4108809,Guaíra,PR,milho;soja
+Sul,4108957,Guamiranga,PR,milho;soja
+Sul,4109005,Guapirama,PR,milho;soja
+Sul,4109104,Guaporema,PR,milho;soja
+Sul,4109203,Guaraci,PR,milho;soja
+Sul,4109302,Guaraniaçu,PR,milho;soja
+Sul,4109401,Guarapuava,PR,milho;soja
+Sul,4109500,Guaraqueçaba,PR,arroz
+Sul,4109609,Guaratuba,PR,arroz
+Sul,4109658,Honório Serpa,PR,milho;soja
+Sul,4109708,Ibaiti,PR,milho;soja
+Sul,4109757,Ibema,PR,milho;soja
+Sul,4109807,Ibiporã,PR,milho;soja
+Sul,4109906,Icaraíma,PR,arroz
+Sul,4110003,Iguaraçu,PR,milho;soja
+Sul,4110052,Iguatu,PR,milho;soja
+Sul,4110078,Imbaú,PR,milho;soja
+Sul,4110102,Imbituva,PR,milho;soja
+Sul,4110201,Inácio Martins,PR,milho;soja
+Sul,4110300,Inajá,PR,soja
+Sul,4110409,Indianópolis,PR,milho;soja
+Sul,4110508,Ipiranga,PR,milho;soja
+Sul,4110607,Iporã,PR,milho;soja
+Sul,4110656,Iracema do Oeste,PR,milho;soja
+Sul,4110706,Irati,PR,milho;soja
+Sul,4110805,Iretama,PR,milho;soja
+Sul,4110904,Itaguajé,PR,milho;soja
+Sul,4110953,Itaipulândia,PR,milho;soja
+Sul,4111001,Itambaracá,PR,milho;soja
+Sul,4111100,Itambé,PR,milho;soja
+Sul,4111209,Itapejara d'Oeste,PR,milho;soja
+Sul,4111258,Itaperuçu,PR,milho
+Sul,4111407,Ivaí,PR,milho;soja
+Sul,4111506,Ivaiporã,PR,milho;soja
+Sul,4111555,Ivaté,PR,arroz;soja
+Sul,4111605,Ivatuba,PR,milho;soja
+Sul,4111704,Jaboti,PR,milho;soja
+Sul,4111803,Jacarezinho,PR,milho;soja
+Sul,4111902,Jaguapitã,PR,milho;soja
+Sul,4112009,Jaguariaíva,PR,milho;soja
+Sul,4112108,Jandaia do Sul,PR,milho;soja
+Sul,4112207,Janiópolis,PR,milho;soja
+Sul,4112306,Japira,PR,milho;soja
+Sul,4112405,Japurá,PR,milho;soja
+Sul,4112504,Jardim Alegre,PR,milho;soja
+Sul,4112603,Jardim Olinda,PR,milho;soja
+Sul,4112702,Jataizinho,PR,milho;soja
+Sul,4112751,Jesuítas,PR,milho;soja
+Sul,4112801,Joaquim Távora,PR,milho;soja
+Sul,4112900,Jundiaí do Sul,PR,milho;soja
+Sul,4112959,Juranda,PR,milho;soja
+Sul,4113007,Jussara,PR,milho;soja
+Sul,4113106,Kaloré,PR,milho;soja
+Sul,4113205,Lapa,PR,milho;soja
+Sul,4113254,Laranjal,PR,milho;soja
+Sul,4113304,Laranjeiras do Sul,PR,milho;soja
+Sul,4113403,Leópolis,PR,milho;soja
+Sul,4113429,Lidianópolis,PR,milho;soja
+Sul,4113452,Lindoeste,PR,milho;soja
+Sul,4113502,Loanda,PR,milho;soja
+Sul,4113601,Lobato,PR,milho;soja
+Sul,4113700,Londrina,PR,milho;soja
+Sul,4113734,Luiziana,PR,milho;soja
+Sul,4113759,Lunardelli,PR,milho;soja
+Sul,4113809,Lupionópolis,PR,milho;soja
+Sul,4113908,Mallet,PR,milho;soja
+Sul,4114005,Mamborê,PR,milho;soja
+Sul,4114104,Mandaguaçu,PR,milho;soja
+Sul,4114203,Mandaguari,PR,milho;soja
+Sul,4114302,Mandirituba,PR,milho;soja
+Sul,4114351,Manfrinópolis,PR,milho;soja
+Sul,4114401,Mangueirinha,PR,milho;soja
+Sul,4114500,Manoel Ribas,PR,milho;soja
+Sul,4114609,Marechal Cândido Rondon,PR,milho;soja
+Sul,4114807,Marialva,PR,milho;soja
+Sul,4114906,Marilândia do Sul,PR,milho;soja
+Sul,4115101,Mariluz,PR,milho;soja
+Sul,4115200,Maringá,PR,milho;soja
+Sul,4115309,Mariópolis,PR,milho;soja
+Sul,4115358,Maripá,PR,milho;soja
+Sul,4115408,Marmeleiro,PR,milho;soja
+Sul,4115457,Marquinho,PR,milho;soja
+Sul,4115507,Marumbi,PR,milho;soja
+Sul,4115606,Matelândia,PR,milho;soja
+Sul,4115739,Mato Rico,PR,milho;soja
+Sul,4115754,Mauá da Serra,PR,milho;soja
+Sul,4115804,Medianeira,PR,milho;soja
+Sul,4115853,Mercedes,PR,milho;soja
+Sul,4115903,Mirador,PR,milho;soja
+Sul,4116000,Miraselva,PR,soja
+Sul,4116059,Missal,PR,milho;soja
+Sul,4116109,Moreira Sales,PR,milho;soja
+Sul,4116208,Morretes,PR,arroz
+Sul,4116307,Munhoz de Melo,PR,milho;soja
+Sul,4116406,Nossa Senhora das Graças,PR,milho;soja
+Sul,4116604,Nova América da Colina,PR,milho;soja
+Sul,4116703,Nova Aurora,PR,milho;soja
+Sul,4116802,Nova Cantu,PR,milho;soja
+Sul,4116901,Nova Esperança,PR,milho;soja
+Sul,4116950,Nova Esperança do Sudoeste,PR,milho;soja
+Sul,4117008,Nova Fátima,PR,milho;soja
+Sul,4117057,Nova Laranjeiras,PR,milho;soja
+Sul,4117107,Nova Londrina,PR,soja
+Sul,4117206,Nova Olímpia,PR,soja
+Sul,4117214,Nova Santa Bárbara,PR,milho;soja
+Sul,4117222,Nova Santa Rosa,PR,milho;soja
+Sul,4117255,Nova Prata do Iguaçu,PR,milho;soja
+Sul,4117271,Nova Tebas,PR,milho;soja
+Sul,4117297,Novo Itacolomi,PR,milho;soja
+Sul,4117305,Ortigueira,PR,milho;soja
+Sul,4117404,Ourizona,PR,milho;soja
+Sul,4117453,Ouro Verde do Oeste,PR,milho;soja
+Sul,4117503,Paiçandu,PR,milho;soja
+Sul,4117602,Palmas,PR,milho;soja
+Sul,4117701,Palmeira,PR,milho;soja
+Sul,4117800,Palmital,PR,milho;soja
+Sul,4117909,Palotina,PR,milho;soja
+Sul,4118006,Paraíso do Norte,PR,milho;soja
+Sul,4118105,Paranacity,PR,milho;soja
+Sul,4118303,Paranapoema,PR,milho;soja
+Sul,4118451,Pato Bragado,PR,milho;soja
+Sul,4118501,Pato Branco,PR,milho;soja
+Sul,4118600,Paula Freitas,PR,milho;soja
+Sul,4118709,Paulo Frontin,PR,milho;soja
+Sul,4118808,Peabiru,PR,milho;soja
+Sul,4118857,Perobal,PR,milho;soja
+Sul,4118907,Pérola,PR,soja
+Sul,4119004,Pérola d'Oeste,PR,milho;soja
+Sul,4119103,Piên,PR,milho;soja
+Sul,4119202,Pinhalão,PR,milho;soja
+Sul,4119251,Pinhal de São Bento,PR,milho;soja
+Sul,4119301,Pinhão,PR,milho;soja
+Sul,4119400,Piraí do Sul,PR,milho;soja
+Sul,4119509,Piraquara,PR,milho;soja
+Sul,4119608,Pitanga,PR,milho;soja
+Sul,4119657,Pitangueiras,PR,milho;soja
+Sul,4119707,Planaltina do Paraná,PR,arroz;milho;soja
+Sul,4119806,Planalto,PR,milho;soja
+Sul,4119905,Ponta Grossa,PR,milho;soja
+Sul,4120002,Porecatu,PR,milho;soja
+Sul,4120101,Porto Amazonas,PR,milho;soja
+Sul,4120150,Porto Barreiro,PR,milho;soja
+Sul,4120309,Porto Vitória,PR,milho;soja
+Sul,4120333,Prado Ferreira,PR,milho;soja
+Sul,4120358,Pranchita,PR,milho;soja
+Sul,4120408,Presidente Castelo Branco,PR,milho;soja
+Sul,4120507,Primeiro de Maio,PR,milho;soja
+Sul,4120606,Prudentópolis,PR,milho;soja
+Sul,4120655,Quarto Centenário,PR,milho;soja
+Sul,4120705,Quatiguá,PR,milho;soja
+Sul,4120853,Quatro Pontes,PR,milho;soja
+Sul,4120903,Quedas do Iguaçu,PR,milho;soja
+Sul,4121000,Querência do Norte,PR,arroz;milho;soja
+Sul,4121109,Quinta do Sol,PR,milho;soja
+Sul,4121208,Quitandinha,PR,milho;soja
+Sul,4121257,Ramilândia,PR,milho;soja
+Sul,4121307,Rancho Alegre,PR,milho;soja
+Sul,4121356,Rancho Alegre D'Oeste,PR,milho;soja
+Sul,4121406,Realeza,PR,milho;soja
+Sul,4121505,Rebouças,PR,milho;soja
+Sul,4121604,Renascença,PR,milho;soja
+Sul,4121703,Reserva,PR,milho;soja
+Sul,4121752,Reserva do Iguaçu,PR,milho;soja
+Sul,4121802,Ribeirão Claro,PR,milho;soja
+Sul,4121901,Ribeirão do Pinhal,PR,milho;soja
+Sul,4122008,Rio Azul,PR,milho;soja
+Sul,4122107,Rio Bom,PR,milho;soja
+Sul,4122156,Rio Bonito do Iguaçu,PR,milho;soja
+Sul,4122172,Rio Branco do Ivaí,PR,milho;soja
+Sul,4122305,Rio Negro,PR,milho;soja
+Sul,4122404,Rolândia,PR,milho;soja
+Sul,4122503,Roncador,PR,milho;soja
+Sul,4122602,Rondon,PR,soja
+Sul,4122651,Rosário do Ivaí,PR,milho;soja
+Sul,4122701,Sabáudia,PR,milho;soja
+Sul,4122800,Salgado Filho,PR,milho;soja
+Sul,4122909,Salto do Itararé,PR,milho;soja
+Sul,4123006,Salto do Lontra,PR,milho;soja
+Sul,4123105,Santa Amélia,PR,milho;soja
+Sul,4123204,Santa Cecília do Pavão,PR,milho;soja
+Sul,4123303,Santa Cruz de Monte Castelo,PR,arroz;milho;soja
+Sul,4123402,Santa Fé,PR,milho;soja
+Sul,4123501,Santa Helena,PR,milho;soja
+Sul,4123600,Santa Inês,PR,milho;soja
+Sul,4123709,Santa Isabel do Ivaí,PR,arroz;milho;soja
+Sul,4123808,Santa Izabel do Oeste,PR,milho;soja
+Sul,4123824,Santa Lúcia,PR,milho;soja
+Sul,4123857,Santa Maria do Oeste,PR,milho;soja
+Sul,4123907,Santa Mariana,PR,milho;soja
+Sul,4123956,Santa Mônica,PR,arroz;milho;soja
+Sul,4124004,Santana do Itararé,PR,milho;soja
+Sul,4124020,Santa Tereza do Oeste,PR,milho;soja
+Sul,4124053,Santa Terezinha de Itaipu,PR,milho;soja
+Sul,4124103,Santo Antônio da Platina,PR,milho;soja
+Sul,4124301,Santo Antônio do Paraíso,PR,milho;soja
+Sul,4124400,Santo Antônio do Sudoeste,PR,milho;soja
+Sul,4124509,Santo Inácio,PR,milho;soja
+Sul,4124608,São Carlos do Ivaí,PR,milho;soja
+Sul,4124707,São Jerônimo da Serra,PR,milho;soja
+Sul,4124806,São João,PR,milho;soja
+Sul,4125001,São João do Ivaí,PR,milho;soja
+Sul,4125100,São João do Triunfo,PR,milho;soja
+Sul,4125209,São Jorge d'Oeste,PR,milho;soja
+Sul,4125308,São Jorge do Ivaí,PR,milho;soja
+Sul,4125407,São José da Boa Vista,PR,milho;soja
+Sul,4125456,São José das Palmeiras,PR,milho;soja
+Sul,4125506,São José dos Pinhais,PR,milho;soja
+Sul,4125555,São Manoel do Paraná,PR,milho;soja
+Sul,4125605,São Mateus do Sul,PR,milho;soja
+Sul,4125704,São Miguel do Iguaçu,PR,milho;soja
+Sul,4125753,São Pedro do Iguaçu,PR,milho;soja
+Sul,4125803,São Pedro do Ivaí,PR,milho;soja
+Sul,4125902,São Pedro do Paraná,PR,milho;soja
+Sul,4126009,São Sebastião da Amoreira,PR,milho;soja
+Sul,4126108,São Tomé,PR,milho;soja
+Sul,4126207,Sapopema,PR,soja
+Sul,4126256,Sarandi,PR,milho;soja
+Sul,4126272,Saudade do Iguaçu,PR,milho;soja
+Sul,4126306,Sengés,PR,milho;soja
+Sul,4126355,Serranópolis do Iguaçu,PR,milho;soja
+Sul,4126405,Sertaneja,PR,milho;soja
+Sul,4126504,Sertanópolis,PR,milho;soja
+Sul,4126603,Siqueira Campos,PR,milho;soja
+Sul,4126652,Sulina,PR,milho;soja
+Sul,4126678,Tamarana,PR,milho;soja
+Sul,4126702,Tamboara,PR,soja
+Sul,4126900,Tapira,PR,milho;soja
+Sul,4127007,Teixeira Soares,PR,milho;soja
+Sul,4127106,Telêmaco Borba,PR,soja
+Sul,4127205,Terra Boa,PR,milho;soja
+Sul,4127403,Terra Roxa,PR,milho;soja
+Sul,4127502,Tibagi,PR,milho;soja
+Sul,4127601,Tijucas do Sul,PR,milho;soja
+Sul,4127700,Toledo,PR,milho;soja
+Sul,4127809,Tomazina,PR,milho;soja
+Sul,4127858,Três Barras do Paraná,PR,milho;soja
+Sul,4127908,Tuneiras do Oeste,PR,milho;soja
+Sul,4127957,Tupãssi,PR,milho;soja
+Sul,4127965,Turvo,PR,milho;soja
+Sul,4128005,Ubiratã,PR,milho;soja
+Sul,4128104,Umuarama,PR,milho;soja
+Sul,4128203,União da Vitória,PR,milho;soja
+Sul,4128302,Uniflor,PR,milho;soja
+Sul,4128401,Uraí,PR,milho;soja
+Sul,4128500,Wenceslau Braz,PR,milho;soja
+Sul,4128534,Ventania,PR,milho;soja
+Sul,4128559,Vera Cruz do Oeste,PR,milho;soja
+Sul,4128609,Verê,PR,milho;soja
+Sul,4128625,Alto Paraíso,PR,soja
+Sul,4128633,Doutor Ulysses,PR,milho;soja
+Sul,4128658,Virmond,PR,milho;soja
+Sul,4128708,Vitorino,PR,milho;soja
+Sul,4128807,Xambrê,PR,soja
+Sul,4200051,Abdon Batista,SC,milho;soja
+Sul,4200101,Abelardo Luz,SC,milho;soja
+Sul,4200200,Agrolândia,SC,arroz;milho;soja
+Sul,4200309,Agronômica,SC,arroz;milho;soja
+Sul,4200408,Água Doce,SC,milho;soja
+Sul,4200507,Águas de Chapecó,SC,milho;soja
+Sul,4200556,Águas Frias,SC,milho;soja
+Sul,4200705,Alfredo Wagner,SC,arroz;milho;soja
+Sul,4200754,Alto Bela Vista,SC,milho;soja
+Sul,4200804,Anchieta,SC,milho;soja
+Sul,4200903,Angelina,SC,milho
+Sul,4201000,Anita Garibaldi,SC,milho;soja
+Sul,4201257,Apiúna,SC,milho
+Sul,4201273,Arabutã,SC,milho
+Sul,4201307,Araquari,SC,arroz
+Sul,4201406,Araranguá,SC,arroz;milho;soja
+Sul,4201505,Armazém,SC,milho
+Sul,4201604,Arroio Trinta,SC,milho
+Sul,4201703,Ascurra,SC,arroz
+Sul,4201802,Atalanta,SC,milho;soja
+Sul,4201901,Aurora,SC,milho;soja
+Sul,4202081,Bandeirante,SC,milho;soja
+Sul,4202099,Barra Bonita,SC,milho
+Sul,4202107,Barra Velha,SC,arroz
+Sul,4202131,Bela Vista do Toldo,SC,milho;soja
+Sul,4202156,Belmonte,SC,milho;soja
+Sul,4202206,Benedito Novo,SC,arroz;milho
+Sul,4202305,Biguaçu,SC,arroz
+Sul,4202438,Bocaina do Sul,SC,milho;soja
+Sul,4202537,Bom Jesus,SC,milho;soja
+Sul,4202578,Bom Jesus do Oeste,SC,milho;soja
+Sul,4202602,Bom Retiro,SC,milho;soja
+Sul,4202800,Braço do Norte,SC,milho
+Sul,4202859,Braço do Trombudo,SC,milho
+Sul,4202875,Brunópolis,SC,milho;soja
+Sul,4203006,Caçador,SC,milho;soja
+Sul,4203105,Caibi,SC,milho;soja
+Sul,4203154,Calmon,SC,milho;soja
+Sul,4203204,Camboriú,SC,arroz
+Sul,4203253,Capão Alto,SC,milho;soja
+Sul,4203303,Campo Alegre,SC,milho;soja
+Sul,4203402,Campo Belo do Sul,SC,milho;soja
+Sul,4203501,Campo Erê,SC,milho;soja
+Sul,4203600,Campos Novos,SC,milho;soja
+Sul,4203709,Canelinha,SC,arroz
+Sul,4203808,Canoinhas,SC,milho;soja
+Sul,4203907,Capinzal,SC,milho;soja
+Sul,4203956,Capivari de Baixo,SC,arroz;soja
+Sul,4204004,Catanduvas,SC,milho;soja
+Sul,4204103,Caxambu do Sul,SC,milho;soja
+Sul,4204152,Celso Ramos,SC,milho;soja
+Sul,4204178,Cerro Negro,SC,milho;soja
+Sul,4204194,Chapadão do Lageado,SC,milho;soja
+Sul,4204202,Chapecó,SC,milho;soja
+Sul,4204251,Cocal do Sul,SC,milho;soja
+Sul,4204301,Concórdia,SC,milho;soja
+Sul,4204350,Cordilheira Alta,SC,milho;soja
+Sul,4204400,Coronel Freitas,SC,milho;soja
+Sul,4204459,Coronel Martins,SC,milho;soja
+Sul,4204558,Correia Pinto,SC,milho;soja
+Sul,4204608,Criciúma,SC,arroz;milho;soja
+Sul,4204707,Cunha Porã,SC,milho;soja
+Sul,4204756,Cunhataí,SC,milho;soja
+Sul,4204806,Curitibanos,SC,milho;soja
+Sul,4204905,Descanso,SC,milho;soja
+Sul,4205001,Dionísio Cerqueira,SC,milho;soja
+Sul,4205100,Dona Emma,SC,milho
+Sul,4205159,Doutor Pedrinho,SC,arroz;soja
+Sul,4205175,Entre Rios,SC,soja
+Sul,4205191,Ermo,SC,arroz;milho
+Sul,4205209,Erval Velho,SC,milho;soja
+Sul,4205308,Faxinal dos Guedes,SC,milho;soja
+Sul,4205357,Flor do Sertão,SC,milho;soja
+Sul,4205431,Formosa do Sul,SC,soja
+Sul,4205456,Forquilhinha,SC,arroz;milho;soja
+Sul,4205506,Fraiburgo,SC,milho;soja
+Sul,4205555,Frei Rogério,SC,milho;soja
+Sul,4205605,Galvão,SC,milho;soja
+Sul,4205704,Garopaba,SC,arroz
+Sul,4205803,Garuva,SC,arroz
+Sul,4205902,Gaspar,SC,arroz
+Sul,4206108,Grão-Pará,SC,milho
+Sul,4206207,Gravatal,SC,arroz;soja
+Sul,4206405,Guaraciaba,SC,milho;soja
+Sul,4206504,Guaramirim,SC,arroz
+Sul,4206603,Guarujá do Sul,SC,milho;soja
+Sul,4206652,Guatambú,SC,milho;soja
+Sul,4206702,Herval d'Oeste,SC,milho;soja
+Sul,4206751,Ibiam,SC,milho;soja
+Sul,4206801,Ibicaré,SC,milho;soja
+Sul,4206900,Ibirama,SC,milho
+Sul,4207007,Içara,SC,arroz;milho;soja
+Sul,4207106,Ilhota,SC,arroz
+Sul,4207205,Imaruí,SC,arroz
+Sul,4207304,Imbituba,SC,arroz
+Sul,4207403,Imbuia,SC,milho;soja
+Sul,4207502,Indaial,SC,arroz
+Sul,4207577,Iomerê,SC,milho;soja
+Sul,4207601,Ipira,SC,milho;soja
+Sul,4207650,Iporã do Oeste,SC,milho;soja
+Sul,4207684,Ipuaçu,SC,milho;soja
+Sul,4207700,Ipumirim,SC,milho;soja
+Sul,4207759,Iraceminha,SC,milho;soja
+Sul,4207809,Irani,SC,milho;soja
+Sul,4207858,Irati,SC,soja
+Sul,4207908,Irineópolis,SC,milho;soja
+Sul,4208005,Itá,SC,milho;soja
+Sul,4208104,Itaiópolis,SC,milho;soja
+Sul,4208203,Itajaí,SC,arroz
+Sul,4208401,Itapiranga,SC,milho;soja
+Sul,4208500,Ituporanga,SC,milho;soja
+Sul,4208609,Jaborá,SC,milho;soja
+Sul,4208708,Jacinto Machado,SC,arroz;milho
+Sul,4208807,Jaguaruna,SC,arroz;soja
+Sul,4208906,Jaraguá do Sul,SC,arroz
+Sul,4208955,Jardinópolis,SC,soja
+Sul,4209003,Joaçaba,SC,milho;soja
+Sul,4209102,Joinville,SC,arroz
+Sul,4209151,José Boiteux,SC,milho
+Sul,4209177,Jupiá,SC,milho;soja
+Sul,4209201,Lacerdópolis,SC,milho;soja
+Sul,4209300,Lages,SC,milho;soja
+Sul,4209409,Laguna,SC,arroz
+Sul,4209458,Lajeado Grande,SC,milho;soja
+Sul,4209508,Laurentino,SC,milho
+Sul,4209607,Lauro Müller,SC,milho
+Sul,4209706,Lebon Régis,SC,milho;soja
+Sul,4209805,Leoberto Leal,SC,milho
+Sul,4209854,Lindóia do Sul,SC,milho
+Sul,4209904,Lontras,SC,arroz;milho
+Sul,4210001,Luiz Alves,SC,arroz
+Sul,4210035,Luzerna,SC,milho;soja
+Sul,4210050,Macieira,SC,milho
+Sul,4210100,Mafra,SC,milho;soja
+Sul,4210308,Major Vieira,SC,milho;soja
+Sul,4210407,Maracajá,SC,arroz;milho
+Sul,4210506,Maravilha,SC,milho;soja
+Sul,4210555,Marema,SC,milho;soja
+Sul,4210605,Massaranduba,SC,arroz
+Sul,4210704,Matos Costa,SC,milho;soja
+Sul,4210803,Meleiro,SC,arroz;milho
+Sul,4210852,Mirim Doce,SC,arroz;milho
+Sul,4210902,Modelo,SC,milho;soja
+Sul,4211009,Mondaí,SC,milho;soja
+Sul,4211058,Monte Carlo,SC,milho;soja
+Sul,4211108,Monte Castelo,SC,milho;soja
+Sul,4211207,Morro da Fumaça,SC,arroz;milho;soja
+Sul,4211256,Morro Grande,SC,arroz;milho
+Sul,4211306,Navegantes,SC,arroz
+Sul,4211405,Nova Erechim,SC,milho;soja
+Sul,4211454,Nova Itaberaba,SC,milho;soja
+Sul,4211504,Nova Trento,SC,milho
+Sul,4211603,Nova Veneza,SC,arroz;milho
+Sul,4211652,Novo Horizonte,SC,milho;soja
+Sul,4211702,Orleans,SC,milho
+Sul,4211751,Otacílio Costa,SC,milho;soja
+Sul,4211801,Ouro,SC,milho;soja
+Sul,4211850,Ouro Verde,SC,milho;soja
+Sul,4211892,Painel,SC,milho;soja
+Sul,4211900,Palhoça,SC,arroz
+Sul,4212007,Palma Sola,SC,milho;soja
+Sul,4212056,Palmeira,SC,soja
+Sul,4212106,Palmitos,SC,milho;soja
+Sul,4212205,Papanduva,SC,milho;soja
+Sul,4212239,Paraíso,SC,milho;soja
+Sul,4212254,Passo de Torres,SC,arroz
+Sul,4212270,Passos Maia,SC,milho;soja
+Sul,4212304,Paulo Lopes,SC,arroz
+Sul,4212403,Pedras Grandes,SC,milho
+Sul,4212601,Peritiba,SC,milho
+Sul,4212700,Petrolândia,SC,milho;soja
+Sul,4212809,Balneário Piçarras,SC,arroz
+Sul,4212908,Pinhalzinho,SC,milho;soja
+Sul,4213005,Pinheiro Preto,SC,milho
+Sul,4213104,Piratuba,SC,milho;soja
+Sul,4213153,Planalto Alegre,SC,milho;soja
+Sul,4213302,Ponte Alta,SC,milho;soja
+Sul,4213351,Ponte Alta do Norte,SC,milho;soja
+Sul,4213401,Ponte Serrada,SC,milho;soja
+Sul,4213609,Porto União,SC,milho;soja
+Sul,4213708,Pouso Redondo,SC,arroz;milho;soja
+Sul,4213807,Praia Grande,SC,arroz
+Sul,4213906,Presidente Castello Branco,SC,milho
+Sul,4214003,Presidente Getúlio,SC,milho;soja
+Sul,4214102,Presidente Nereu,SC,milho
+Sul,4214151,Princesa,SC,milho;soja
+Sul,4214201,Quilombo,SC,milho;soja
+Sul,4214409,Rio das Antas,SC,milho;soja
+Sul,4214508,Rio do Campo,SC,arroz;milho;soja
+Sul,4214607,Rio do Oeste,SC,arroz;milho
+Sul,4214706,Rio dos Cedros,SC,arroz
+Sul,4214805,Rio do Sul,SC,arroz;milho;soja
+Sul,4215000,Rio Negrinho,SC,milho;soja
+Sul,4215059,Rio Rufino,SC,milho
+Sul,4215075,Riqueza,SC,milho;soja
+Sul,4215109,Rodeio,SC,arroz
+Sul,4215208,Romelândia,SC,milho;soja
+Sul,4215307,Salete,SC,milho;soja
+Sul,4215356,Saltinho,SC,milho;soja
+Sul,4215406,Salto Veloso,SC,milho
+Sul,4215455,Sangão,SC,arroz
+Sul,4215505,Santa Cecília,SC,soja
+Sul,4215554,Santa Helena,SC,milho;soja
+Sul,4215653,Santa Rosa do Sul,SC,arroz
+Sul,4215679,Santa Terezinha,SC,milho;soja
+Sul,4215687,Santa Terezinha do Progresso,SC,soja
+Sul,4215695,Santiago do Sul,SC,milho;soja
+Sul,4215752,São Bernardino,SC,soja
+Sul,4215802,São Bento do Sul,SC,milho;soja
+Sul,4216008,São Carlos,SC,milho;soja
+Sul,4216057,São Cristóvão do Sul,SC,milho;soja
+Sul,4216107,São Domingos,SC,milho;soja
+Sul,4216255,São João do Oeste,SC,milho;soja
+Sul,4216354,São João do Itaperiú,SC,arroz
+Sul,4216404,São João do Sul,SC,arroz
+Sul,4216503,São Joaquim,SC,milho
+Sul,4216701,São José do Cedro,SC,milho;soja
+Sul,4216800,São José do Cerrito,SC,milho;soja
+Sul,4216909,São Lourenço do Oeste,SC,milho;soja
+Sul,4217154,São Miguel da Boa Vista,SC,milho;soja
+Sul,4217204,São Miguel do Oeste,SC,milho;soja
+Sul,4217303,Saudades,SC,milho;soja
+Sul,4217402,Schroeder,SC,arroz
+Sul,4217501,Seara,SC,milho;soja
+Sul,4217550,Serra Alta,SC,milho;soja
+Sul,4217600,Siderópolis,SC,milho
+Sul,4217709,Sombrio,SC,arroz;milho
+Sul,4217758,Sul Brasil,SC,milho;soja
+Sul,4217808,Taió,SC,arroz;milho;soja
+Sul,4217907,Tangará,SC,milho;soja
+Sul,4217956,Tigrinhos,SC,milho;soja
+Sul,4218004,Tijucas,SC,arroz
+Sul,4218103,Timbé do Sul,SC,arroz;milho
+Sul,4218202,Timbó,SC,arroz
+Sul,4218251,Timbó Grande,SC,milho;soja
+Sul,4218301,Três Barras,SC,milho;soja
+Sul,4218400,Treze de Maio,SC,arroz;milho;soja
+Sul,4218509,Treze Tílias,SC,milho;soja
+Sul,4218608,Trombudo Central,SC,milho;soja
+Sul,4218707,Tubarão,SC,arroz;milho;soja
+Sul,4218756,Tunápolis,SC,milho;soja
+Sul,4218806,Turvo,SC,arroz;milho
+Sul,4218855,União do Oeste,SC,milho;soja
+Sul,4218905,Urubici,SC,milho
+Sul,4219002,Urussanga,SC,milho
+Sul,4219101,Vargeão,SC,milho;soja
+Sul,4219150,Vargem,SC,milho;soja
+Sul,4219176,Vargem Bonita,SC,milho;soja
+Sul,4219200,Vidal Ramos,SC,milho;soja
+Sul,4219309,Videira,SC,milho;soja
+Sul,4219358,Vitor Meireles,SC,milho;soja
+Sul,4219408,Witmarsum,SC,milho
+Sul,4219507,Xanxerê,SC,milho;soja
+Sul,4219606,Xavantina,SC,milho
+Sul,4219705,Xaxim,SC,milho;soja
+Sul,4219853,Zortéa,SC,milho;soja
+Sul,4300034,Aceguá,RS,arroz;milho;soja
+Sul,4300059,Água Santa,RS,milho;soja
+Sul,4300109,Agudo,RS,arroz;milho;soja
+Sul,4300208,Ajuricaba,RS,milho;soja
+Sul,4300307,Alecrim,RS,milho;soja
+Sul,4300406,Alegrete,RS,arroz;milho;soja
+Sul,4300455,Alegria,RS,milho;soja
+Sul,4300471,Almirante Tamandaré do Sul,RS,milho;soja
+Sul,4300505,Alpestre,RS,milho;soja
+Sul,4300554,Alto Alegre,RS,milho;soja
+Sul,4300570,Alto Feliz,RS,milho
+Sul,4300638,Amaral Ferrador,RS,arroz;milho;soja
+Sul,4300646,Ametista do Sul,RS,milho;soja
+Sul,4300661,André da Rocha,RS,milho;soja
+Sul,4300703,Anta Gorda,RS,milho;soja
+Sul,4300802,Antônio Prado,RS,milho
+Sul,4300851,Arambaré,RS,arroz;soja
+Sul,4300901,Aratiba,RS,milho;soja
+Sul,4301008,Arroio do Meio,RS,milho;soja
+Sul,4301073,Arroio do Padre,RS,milho;soja
+Sul,4301107,Arroio dos Ratos,RS,soja
+Sul,4301206,Arroio do Tigre,RS,milho;soja
+Sul,4301305,Arroio Grande,RS,arroz;milho;soja
+Sul,4301404,Arvorezinha,RS,milho;soja
+Sul,4301503,Augusto Pestana,RS,soja
+Sul,4301552,Áurea,RS,milho;soja
+Sul,4301602,Bagé,RS,arroz;milho;soja
+Sul,4301636,Balneário Pinhal,RS,arroz;soja
+Sul,4301651,Barão,RS,milho
+Sul,4301701,Barão de Cotegipe,RS,milho;soja
+Sul,4301750,Barão do Triunfo,RS,arroz;milho;soja
+Sul,4301800,Barracão,RS,milho;soja
+Sul,4301859,Barra do Guarita,RS,milho;soja
+Sul,4301875,Barra do Quaraí,RS,arroz;soja
+Sul,4301909,Barra do Ribeiro,RS,arroz;milho;soja
+Sul,4301925,Barra do Rio Azul,RS,milho;soja
+Sul,4301958,Barra Funda,RS,milho;soja
+Sul,4302006,Barros Cassal,RS,milho;soja
+Sul,4302055,Benjamin Constant do Sul,RS,milho;soja
+Sul,4302154,Boa Vista das Missões,RS,milho;soja
+Sul,4302204,Boa Vista do Buricá,RS,milho;soja
+Sul,4302220,Boa Vista do Cadeado,RS,milho;soja
+Sul,4302238,Boa Vista do Incra,RS,milho;soja
+Sul,4302253,Boa Vista do Sul,RS,milho
+Sul,4302303,Bom Jesus,RS,milho;soja
+Sul,4302378,Bom Progresso,RS,milho;soja
+Sul,4302451,Boqueirão do Leão,RS,milho;soja
+Sul,4302501,Bossoroca,RS,milho;soja
+Sul,4302584,Bozano,RS,milho;soja
+Sul,4302600,Braga,RS,milho;soja
+Sul,4302709,Butiá,RS,arroz;milho;soja
+Sul,4302808,Caçapava do Sul,RS,arroz;milho;soja
+Sul,4302907,Cacequi,RS,arroz;soja
+Sul,4303004,Cachoeira do Sul,RS,arroz;milho;soja
+Sul,4303202,Cacique Doble,RS,milho;soja
+Sul,4303301,Caibaté,RS,milho;soja
+Sul,4303400,Caiçara,RS,milho;soja
+Sul,4303509,Camaquã,RS,arroz;milho;soja
+Sul,4303558,Camargo,RS,milho;soja
+Sul,4303608,Cambará do Sul,RS,milho;soja
+Sul,4303673,Campestre da Serra,RS,milho;soja
+Sul,4303707,Campina das Missões,RS,milho;soja
+Sul,4303806,Campinas do Sul,RS,milho;soja
+Sul,4304002,Campo Novo,RS,milho;soja
+Sul,4304101,Campos Borges,RS,milho;soja
+Sul,4304200,Candelária,RS,arroz;milho;soja
+Sul,4304309,Cândido Godói,RS,milho;soja
+Sul,4304358,Candiota,RS,arroz;milho;soja
+Sul,4304507,Canguçu,RS,arroz;milho;soja
+Sul,4304622,Capão Bonito do Sul,RS,milho;soja
+Sul,4304655,Capão do Cipó,RS,milho;soja
+Sul,4304663,Capão do Leão,RS,arroz;soja
+Sul,4304671,Capivari do Sul,RS,arroz;soja
+Sul,4304689,Capela de Santana,RS,arroz
+Sul,4304705,Carazinho,RS,milho;soja
+Sul,4304713,Caraá,RS,arroz;milho
+Sul,4304804,Carlos Barbosa,RS,milho
+Sul,4304853,Carlos Gomes,RS,milho;soja
+Sul,4304903,Casca,RS,milho;soja
+Sul,4304952,Caseiros,RS,milho;soja
+Sul,4305009,Catuípe,RS,milho;soja
+Sul,4305108,Caxias do Sul,RS,milho
+Sul,4305116,Centenário,RS,milho;soja
+Sul,4305124,Cerrito,RS,arroz;soja
+Sul,4305132,Cerro Branco,RS,arroz;milho;soja
+Sul,4305157,Cerro Grande,RS,milho;soja
+Sul,4305173,Cerro Grande do Sul,RS,arroz;milho
+Sul,4305207,Cerro Largo,RS,milho;soja
+Sul,4305306,Chapada,RS,milho;soja
+Sul,4305355,Charqueadas,RS,arroz;soja
+Sul,4305371,Charrua,RS,milho;soja
+Sul,4305405,Chiapetta,RS,milho;soja
+Sul,4305439,Chuí,RS,arroz;soja
+Sul,4305447,Chuvisca,RS,milho
+Sul,4305454,Cidreira,RS,arroz
+Sul,4305504,Ciríaco,RS,milho;soja
+Sul,4305603,Colorado,RS,milho;soja
+Sul,4305702,Condor,RS,milho;soja
+Sul,4305801,Constantina,RS,milho;soja
+Sul,4305835,Coqueiro Baixo,RS,milho
+Sul,4305850,Coqueiros do Sul,RS,milho;soja
+Sul,4305871,Coronel Barros,RS,milho;soja
+Sul,4305900,Coronel Bicaco,RS,milho;soja
+Sul,4305934,Coronel Pilar,RS,milho
+Sul,4305959,Cotiporã,RS,milho;soja
+Sul,4305975,Coxilha,RS,milho;soja
+Sul,4306007,Crissiumal,RS,milho;soja
+Sul,4306056,Cristal,RS,arroz;milho;soja
+Sul,4306072,Cristal do Sul,RS,milho;soja
+Sul,4306106,Cruz Alta,RS,milho;soja
+Sul,4306130,Cruzaltense,RS,milho;soja
+Sul,4306205,Cruzeiro do Sul,RS,arroz;milho;soja
+Sul,4306304,David Canabarro,RS,milho;soja
+Sul,4306320,Derrubadas,RS,milho;soja
+Sul,4306353,Dezesseis de Novembro,RS,milho;soja
+Sul,4306379,Dilermando de Aguiar,RS,arroz;milho;soja
+Sul,4306429,Dois Irmãos das Missões,RS,milho;soja
+Sul,4306452,Dois Lajeados,RS,milho;soja
+Sul,4306502,Dom Feliciano,RS,milho;soja
+Sul,4306601,Dom Pedrito,RS,arroz;milho;soja
+Sul,4306700,Dona Francisca,RS,arroz;soja
+Sul,4306734,Doutor Maurício Cardoso,RS,milho;soja
+Sul,4306759,Doutor Ricardo,RS,milho
+Sul,4306767,Eldorado do Sul,RS,arroz;soja
+Sul,4306809,Encantado,RS,milho
+Sul,4306908,Encruzilhada do Sul,RS,arroz;milho;soja
+Sul,4306924,Engenho Velho,RS,milho;soja
+Sul,4306932,Entre-Ijuís,RS,milho;soja
+Sul,4306957,Entre Rios do Sul,RS,milho;soja
+Sul,4306973,Erebango,RS,milho;soja
+Sul,4307005,Erechim,RS,milho;soja
+Sul,4307054,Ernestina,RS,milho;soja
+Sul,4307104,Herval,RS,arroz;milho;soja
+Sul,4307203,Erval Grande,RS,milho;soja
+Sul,4307302,Erval Seco,RS,milho;soja
+Sul,4307401,Esmeralda,RS,milho;soja
+Sul,4307450,Esperança do Sul,RS,milho;soja
+Sul,4307500,Espumoso,RS,milho;soja
+Sul,4307559,Estação,RS,milho;soja
+Sul,4307807,Estrela,RS,milho;soja
+Sul,4307815,Estrela Velha,RS,milho;soja
+Sul,4307831,Eugênio de Castro,RS,milho;soja
+Sul,4307864,Fagundes Varela,RS,milho;soja
+Sul,4307906,Farroupilha,RS,milho
+Sul,4308003,Faxinal do Soturno,RS,arroz;soja
+Sul,4308052,Faxinalzinho,RS,milho;soja
+Sul,4308078,Fazenda Vilanova,RS,milho;soja
+Sul,4308201,Flores da Cunha,RS,milho
+Sul,4308250,Floriano Peixoto,RS,milho;soja
+Sul,4308300,Fontoura Xavier,RS,milho;soja
+Sul,4308409,Formigueiro,RS,arroz;milho;soja
+Sul,4308433,Forquetinha,RS,milho
+Sul,4308458,Fortaleza dos Valos,RS,milho;soja
+Sul,4308508,Frederico Westphalen,RS,milho;soja
+Sul,4308607,Garibaldi,RS,milho
+Sul,4308656,Garruchos,RS,milho;soja
+Sul,4308706,Gaurama,RS,milho;soja
+Sul,4308805,General Câmara,RS,arroz;milho;soja
+Sul,4308854,Gentil,RS,milho;soja
+Sul,4308904,Getúlio Vargas,RS,milho;soja
+Sul,4309001,Giruá,RS,milho;soja
+Sul,4309050,Glorinha,RS,arroz;soja
+Sul,4309100,Gramado,RS,milho
+Sul,4309126,Gramado dos Loureiros,RS,milho;soja
+Sul,4309159,Gramado Xavier,RS,milho;soja
+Sul,4309209,Gravataí,RS,arroz;soja
+Sul,4309258,Guabiju,RS,milho;soja
+Sul,4309308,Guaíba,RS,arroz
+Sul,4309407,Guaporé,RS,milho;soja
+Sul,4309506,Guarani das Missões,RS,milho;soja
+Sul,4309571,Herveiras,RS,milho;soja
+Sul,4309605,Horizontina,RS,milho;soja
+Sul,4309654,Hulha Negra,RS,arroz;milho;soja
+Sul,4309704,Humaitá,RS,milho;soja
+Sul,4309753,Ibarama,RS,milho;soja
+Sul,4309803,Ibiaçá,RS,milho;soja
+Sul,4309902,Ibiraiaras,RS,milho;soja
+Sul,4309951,Ibirapuitã,RS,milho;soja
+Sul,4310009,Ibirubá,RS,milho;soja
+Sul,4310207,Ijuí,RS,milho;soja
+Sul,4310306,Ilópolis,RS,milho
+Sul,4310405,Independência,RS,milho;soja
+Sul,4310413,Inhacorá,RS,milho;soja
+Sul,4310439,Ipê,RS,milho;soja
+Sul,4310462,Ipiranga do Sul,RS,milho;soja
+Sul,4310504,Iraí,RS,milho;soja
+Sul,4310538,Itaara,RS,milho;soja
+Sul,4310553,Itacurubi,RS,arroz;milho;soja
+Sul,4310579,Itapuca,RS,milho;soja
+Sul,4310603,Itaqui,RS,arroz;milho;soja
+Sul,4310702,Itatiba do Sul,RS,milho;soja
+Sul,4310751,Ivorá,RS,milho;soja
+Sul,4310850,Jaboticaba,RS,milho;soja
+Sul,4310876,Jacuizinho,RS,milho;soja
+Sul,4310900,Jacutinga,RS,milho;soja
+Sul,4311007,Jaguarão,RS,arroz;milho;soja
+Sul,4311106,Jaguari,RS,arroz;milho;soja
+Sul,4311122,Jaquirana,RS,milho
+Sul,4311130,Jari,RS,milho;soja
+Sul,4311155,Jóia,RS,milho;soja
+Sul,4311205,Júlio de Castilhos,RS,milho;soja
+Sul,4311239,Lagoa Bonita do Sul,RS,milho;soja
+Sul,4311254,Lagoão,RS,milho;soja
+Sul,4311270,Lagoa dos Três Cantos,RS,milho;soja
+Sul,4311304,Lagoa Vermelha,RS,milho;soja
+Sul,4311403,Lajeado,RS,milho;soja
+Sul,4311429,Lajeado do Bugre,RS,milho;soja
+Sul,4311502,Lavras do Sul,RS,arroz;soja
+Sul,4311601,Liberato Salzano,RS,milho;soja
+Sul,4311700,Machadinho,RS,milho;soja
+Sul,4311718,Maçambará,RS,arroz;milho;soja
+Sul,4311734,Mampituba,RS,arroz
+Sul,4311759,Manoel Viana,RS,arroz;milho;soja
+Sul,4311775,Maquiné,RS,arroz;milho
+Sul,4311809,Marau,RS,milho;soja
+Sul,4311908,Marcelino Ramos,RS,milho;soja
+Sul,4311981,Mariana Pimentel,RS,arroz;milho
+Sul,4312005,Mariano Moro,RS,milho;soja
+Sul,4312054,Marques de Souza,RS,milho
+Sul,4312104,Mata,RS,arroz;milho;soja
+Sul,4312138,Mato Castelhano,RS,milho;soja
+Sul,4312153,Mato Leitão,RS,milho;soja
+Sul,4312179,Mato Queimado,RS,milho;soja
+Sul,4312203,Maximiliano de Almeida,RS,milho;soja
+Sul,4312252,Minas do Leão,RS,arroz;milho;soja
+Sul,4312302,Miraguaí,RS,milho;soja
+Sul,4312351,Montauri,RS,milho;soja
+Sul,4312377,Monte Alegre dos Campos,RS,milho;soja
+Sul,4312401,Montenegro,RS,milho
+Sul,4312427,Mormaço,RS,milho;soja
+Sul,4312443,Morrinhos do Sul,RS,arroz
+Sul,4312450,Morro Redondo,RS,soja
+Sul,4312476,Morro Reuter,RS,milho
+Sul,4312500,Mostardas,RS,arroz;soja
+Sul,4312609,Muçum,RS,milho
+Sul,4312617,Muitos Capões,RS,milho;soja
+Sul,4312625,Muliterno,RS,milho;soja
+Sul,4312658,Não-Me-Toque,RS,milho;soja
+Sul,4312674,Nicolau Vergueiro,RS,milho;soja
+Sul,4312708,Nonoai,RS,milho;soja
+Sul,4312757,Nova Alvorada,RS,milho;soja
+Sul,4312807,Nova Araçá,RS,milho;soja
+Sul,4312906,Nova Bassano,RS,milho;soja
+Sul,4312955,Nova Boa Vista,RS,milho;soja
+Sul,4313003,Nova Bréscia,RS,milho
+Sul,4313011,Nova Candelária,RS,milho;soja
+Sul,4313037,Nova Esperança do Sul,RS,milho;soja
+Sul,4313102,Nova Palma,RS,arroz;milho;soja
+Sul,4313201,Nova Petrópolis,RS,milho
+Sul,4313300,Nova Prata,RS,milho;soja
+Sul,4313334,Nova Ramada,RS,milho;soja
+Sul,4313359,Nova Roma do Sul,RS,milho
+Sul,4313375,Nova Santa Rita,RS,arroz
+Sul,4313391,Novo Cabrais,RS,arroz;milho;soja
+Sul,4313409,Novo Hamburgo,RS,milho
+Sul,4313425,Novo Machado,RS,milho;soja
+Sul,4313441,Novo Tiradentes,RS,milho;soja
+Sul,4313466,Novo Xingu,RS,milho;soja
+Sul,4313490,Novo Barreiro,RS,milho;soja
+Sul,4313508,Osório,RS,arroz;soja
+Sul,4313607,Paim Filho,RS,milho;soja
+Sul,4313656,Palmares do Sul,RS,arroz;soja
+Sul,4313706,Palmeira das Missões,RS,milho;soja
+Sul,4313805,Palmitinho,RS,milho;soja
+Sul,4313904,Panambi,RS,milho;soja
+Sul,4313953,Pantano Grande,RS,arroz;milho;soja
+Sul,4314001,Paraí,RS,milho;soja
+Sul,4314027,Paraíso do Sul,RS,arroz;milho;soja
+Sul,4314068,Passa Sete,RS,milho;soja
+Sul,4314076,Passo do Sobrado,RS,arroz;milho;soja
+Sul,4314100,Passo Fundo,RS,milho;soja
+Sul,4314134,Paulo Bento,RS,milho;soja
+Sul,4314159,Paverama,RS,milho;soja
+Sul,4314175,Pedras Altas,RS,arroz;soja
+Sul,4314209,Pedro Osório,RS,arroz;soja
+Sul,4314308,Pejuçara,RS,milho;soja
+Sul,4314407,Pelotas,RS,arroz;milho;soja
+Sul,4314456,Pinhal,RS,milho;soja
+Sul,4314464,Pinhal da Serra,RS,milho;soja
+Sul,4314472,Pinhal Grande,RS,milho;soja
+Sul,4314498,Pinheirinho do Vale,RS,milho;soja
+Sul,4314506,Pinheiro Machado,RS,soja
+Sul,4314548,Pinto Bandeira,RS,milho
+Sul,4314555,Pirapó,RS,milho;soja
+Sul,4314605,Piratini,RS,arroz;milho;soja
+Sul,4314704,Planalto,RS,milho;soja
+Sul,4314779,Pontão,RS,milho;soja
+Sul,4314787,Ponte Preta,RS,milho;soja
+Sul,4314803,Portão,RS,soja
+Sul,4315008,Porto Lucena,RS,milho;soja
+Sul,4315057,Porto Mauá,RS,milho;soja
+Sul,4315073,Porto Vera Cruz,RS,milho;soja
+Sul,4315107,Porto Xavier,RS,milho;soja
+Sul,4315156,Progresso,RS,milho
+Sul,4315172,Protásio Alves,RS,milho;soja
+Sul,4315206,Putinga,RS,milho
+Sul,4315305,Quaraí,RS,arroz;soja
+Sul,4315313,Quatro Irmãos,RS,milho;soja
+Sul,4315321,Quevedos,RS,milho;soja
+Sul,4315354,Quinze de Novembro,RS,soja
+Sul,4315404,Redentora,RS,milho;soja
+Sul,4315453,Relvado,RS,milho
+Sul,4315503,Restinga Sêca,RS,arroz;milho;soja
+Sul,4315552,Rio dos Índios,RS,milho;soja
+Sul,4315602,Rio Grande,RS,arroz;milho;soja
+Sul,4315701,Rio Pardo,RS,arroz;milho;soja
+Sul,4315800,Roca Sales,RS,milho;soja
+Sul,4315909,Rodeio Bonito,RS,milho;soja
+Sul,4315958,Rolador,RS,milho;soja
+Sul,4316006,Rolante,RS,arroz;milho
+Sul,4316105,Ronda Alta,RS,milho;soja
+Sul,4316204,Rondinha,RS,milho;soja
+Sul,4316303,Roque Gonzales,RS,milho;soja
+Sul,4316402,Rosário do Sul,RS,arroz;milho;soja
+Sul,4316428,Sagrada Família,RS,milho;soja
+Sul,4316436,Saldanha Marinho,RS,milho;soja
+Sul,4316451,Salto do Jacuí,RS,milho;soja
+Sul,4316477,Salvador das Missões,RS,milho;soja
+Sul,4316501,Salvador do Sul,RS,milho
+Sul,4316600,Sananduva,RS,milho;soja
+Sul,4316709,Santa Bárbara do Sul,RS,milho;soja
+Sul,4316733,Santa Cecília do Sul,RS,milho;soja
+Sul,4316758,Santa Clara do Sul,RS,milho;soja
+Sul,4316808,Santa Cruz do Sul,RS,arroz;milho;soja
+Sul,4316907,Santa Maria,RS,arroz;milho;soja
+Sul,4316956,Santa Maria do Herval,RS,milho
+Sul,4316972,Santa Margarida do Sul,RS,arroz;soja
+Sul,4317004,Santana da Boa Vista,RS,arroz;milho;soja
+Sul,4317103,Sant'Ana do Livramento,RS,arroz;milho;soja
+Sul,4317202,Santa Rosa,RS,milho;soja
+Sul,4317301,Santa Vitória do Palmar,RS,arroz;soja
+Sul,4317400,Santiago,RS,milho;soja
+Sul,4317509,Santo Ângelo,RS,milho;soja
+Sul,4317558,Santo Antônio do Palma,RS,milho;soja
+Sul,4317608,Santo Antônio da Patrulha,RS,arroz;milho;soja
+Sul,4317707,Santo Antônio das Missões,RS,arroz;milho;soja
+Sul,4317756,Santo Antônio do Planalto,RS,milho;soja
+Sul,4317806,Santo Augusto,RS,milho;soja
+Sul,4317905,Santo Cristo,RS,milho;soja
+Sul,4317954,Santo Expedito do Sul,RS,milho;soja
+Sul,4318002,São Borja,RS,arroz;milho;soja
+Sul,4318051,São Domingos do Sul,RS,milho;soja
+Sul,4318101,São Francisco de Assis,RS,arroz;milho;soja
+Sul,4318200,São Francisco de Paula,RS,milho;soja
+Sul,4318309,São Gabriel,RS,arroz;milho;soja
+Sul,4318408,São Jerônimo,RS,arroz;milho;soja
+Sul,4318424,São João da Urtiga,RS,milho;soja
+Sul,4318432,São João do Polêsine,RS,arroz;soja
+Sul,4318440,São Jorge,RS,milho;soja
+Sul,4318457,São José das Missões,RS,milho;soja
+Sul,4318499,São José do Inhacorá,RS,milho;soja
+Sul,4318507,São José do Norte,RS,arroz;milho
+Sul,4318606,São José do Ouro,RS,milho;soja
+Sul,4318622,São José dos Ausentes,RS,milho
+Sul,4318804,São Lourenço do Sul,RS,arroz;milho;soja
+Sul,4318903,São Luiz Gonzaga,RS,milho;soja
+Sul,4319000,São Marcos,RS,milho
+Sul,4319109,São Martinho,RS,milho;soja
+Sul,4319125,São Martinho da Serra,RS,milho;soja
+Sul,4319158,São Miguel das Missões,RS,milho;soja
+Sul,4319208,São Nicolau,RS,milho;soja
+Sul,4319307,São Paulo das Missões,RS,milho;soja
+Sul,4319364,São Pedro das Missões,RS,milho;soja
+Sul,4319372,São Pedro do Butiá,RS,milho;soja
+Sul,4319406,São Pedro do Sul,RS,arroz;milho;soja
+Sul,4319604,São Sepé,RS,arroz;milho;soja
+Sul,4319703,São Valentim,RS,milho;soja
+Sul,4319711,São Valentim do Sul,RS,milho;soja
+Sul,4319737,São Valério do Sul,RS,milho;soja
+Sul,4319802,São Vicente do Sul,RS,arroz;milho;soja
+Sul,4320107,Sarandi,RS,milho;soja
+Sul,4320206,Seberi,RS,milho;soja
+Sul,4320230,Sede Nova,RS,milho;soja
+Sul,4320263,Segredo,RS,milho;soja
+Sul,4320305,Selbach,RS,milho;soja
+Sul,4320321,Senador Salgado Filho,RS,milho;soja
+Sul,4320354,Sentinela do Sul,RS,arroz;milho;soja
+Sul,4320404,Serafina Corrêa,RS,milho;soja
+Sul,4320453,Sério,RS,milho
+Sul,4320503,Sertão,RS,milho;soja
+Sul,4320552,Sertão Santana,RS,arroz;milho;soja
+Sul,4320578,Sete de Setembro,RS,milho;soja
+Sul,4320602,Severiano de Almeida,RS,milho;soja
+Sul,4320651,Silveira Martins,RS,milho;soja
+Sul,4320677,Sinimbu,RS,milho;soja
+Sul,4320701,Sobradinho,RS,milho;soja
+Sul,4320800,Soledade,RS,milho;soja
+Sul,4320909,Tapejara,RS,milho;soja
+Sul,4321006,Tapera,RS,milho;soja
+Sul,4321105,Tapes,RS,arroz;soja
+Sul,4321204,Taquara,RS,arroz
+Sul,4321303,Taquari,RS,arroz;milho;soja
+Sul,4321329,Taquaruçu do Sul,RS,milho;soja
+Sul,4321352,Tavares,RS,arroz
+Sul,4321402,Tenente Portela,RS,milho;soja
+Sul,4321451,Teutônia,RS,milho;soja
+Sul,4321469,Tio Hugo,RS,milho;soja
+Sul,4321477,Tiradentes do Sul,RS,milho;soja
+Sul,4321493,Toropi,RS,arroz;milho;soja
+Sul,4321501,Torres,RS,arroz;soja
+Sul,4321600,Tramandaí,RS,arroz
+Sul,4321626,Travesseiro,RS,milho
+Sul,4321634,Três Arroios,RS,milho;soja
+Sul,4321667,Três Cachoeiras,RS,arroz
+Sul,4321808,Três de Maio,RS,milho;soja
+Sul,4321857,Três Palmeiras,RS,milho;soja
+Sul,4321907,Três Passos,RS,milho;soja
+Sul,4321956,Trindade do Sul,RS,milho;soja
+Sul,4322004,Triunfo,RS,arroz;milho;soja
+Sul,4322103,Tucunduva,RS,milho;soja
+Sul,4322152,Tunas,RS,milho;soja
+Sul,4322186,Tupanci do Sul,RS,milho;soja
+Sul,4322202,Tupanciretã,RS,milho;soja
+Sul,4322301,Tuparendi,RS,milho;soja
+Sul,4322327,Turuçu,RS,arroz;milho;soja
+Sul,4322343,Ubiretama,RS,soja
+Sul,4322350,União da Serra,RS,milho;soja
+Sul,4322376,Unistalda,RS,milho;soja
+Sul,4322400,Uruguaiana,RS,arroz;milho;soja
+Sul,4322509,Vacaria,RS,milho;soja
+Sul,4322525,Vale Verde,RS,arroz;milho;soja
+Sul,4322533,Vale do Sol,RS,arroz;milho;soja
+Sul,4322558,Vanini,RS,milho;soja
+Sul,4322608,Venâncio Aires,RS,arroz;milho;soja
+Sul,4322707,Vera Cruz,RS,arroz;milho
+Sul,4322806,Veranópolis,RS,milho;soja
+Sul,4322855,Vespasiano Corrêa,RS,milho;soja
+Sul,4322905,Viadutos,RS,milho;soja
+Sul,4323002,Viamão,RS,arroz;milho;soja
+Sul,4323101,Vicente Dutra,RS,milho;soja
+Sul,4323200,Victor Graeff,RS,milho;soja
+Sul,4323309,Vila Flores,RS,milho;soja
+Sul,4323358,Vila Lângaro,RS,milho;soja
+Sul,4323408,Vila Maria,RS,milho;soja
+Sul,4323457,Vila Nova do Sul,RS,milho;soja
+Sul,4323507,Vista Alegre,RS,milho;soja
+Sul,4323606,Vista Alegre do Prata,RS,milho;soja
+Sul,4323705,Vista Gaúcha,RS,milho;soja
+Sul,4323754,Vitória das Missões,RS,milho;soja
+Sul,4323804,Xangri-lá,RS,arroz
+Sudeste Canavieiro,3500105,Adamantina,SP,cana
+Sudeste Canavieiro,3500204,Adolfo,SP,cana
+Sudeste Canavieiro,3500303,Aguaí,SP,cana
+Sudeste Canavieiro,3500550,Águas de Santa Bárbara,SP,cana
+Sudeste Canavieiro,3500709,Agudos,SP,cana
+Sudeste Canavieiro,3500907,Altair,SP,cana
+Sudeste Canavieiro,3501004,Altinópolis,SP,cana
+Sudeste Canavieiro,3501103,Alto Alegre,SP,cana
+Sudeste Canavieiro,3501202,Álvares Florence,SP,cana
+Sudeste Canavieiro,3501301,Álvares Machado,SP,cana
+Sudeste Canavieiro,3501707,Américo Brasiliense,SP,cana
+Sudeste Canavieiro,3501806,Américo de Campos,SP,cana
+Sudeste Canavieiro,3501905,Amparo,SP,cana
+Sudeste Canavieiro,3502002,Analândia,SP,cana
+Sudeste Canavieiro,3502101,Andradina,SP,cana
+Sudeste Canavieiro,3502309,Anhembi,SP,cana
+Sudeste Canavieiro,3502408,Anhumas,SP,cana
+Sudeste Canavieiro,3502606,Aparecida d'Oeste,SP,cana
+Sudeste Canavieiro,3502804,Araçatuba,SP,cana
+Sudeste Canavieiro,3503000,Aramina,SP,cana
+Sudeste Canavieiro,3503208,Araraquara,SP,cana
+Sudeste Canavieiro,3503307,Araras,SP,cana
+Sudeste Canavieiro,3503356,Arco-Íris,SP,cana
+Sudeste Canavieiro,3503406,Arealva,SP,cana
+Sudeste Canavieiro,3503604,Areiópolis,SP,cana
+Sudeste Canavieiro,3503703,Ariranha,SP,cana
+Sudeste Canavieiro,3503802,Artur Nogueira,SP,cana
+Sudeste Canavieiro,3503950,Aspásia,SP,cana
+Sudeste Canavieiro,3504008,Assis,SP,cana
+Sudeste Canavieiro,3504206,Auriflama,SP,cana
+Sudeste Canavieiro,3504305,Avaí,SP,cana
+Sudeste Canavieiro,3504404,Avanhandava,SP,cana
+Sudeste Canavieiro,3504503,Avaré,SP,cana
+Sudeste Canavieiro,3504602,Bady Bassitt,SP,cana
+Sudeste Canavieiro,3504701,Balbinos,SP,cana
+Sudeste Canavieiro,3504800,Bálsamo,SP,cana
+Sudeste Canavieiro,3505104,Barbosa,SP,cana
+Sudeste Canavieiro,3505203,Bariri,SP,cana
+Sudeste Canavieiro,3505302,Barra Bonita,SP,cana
+Sudeste Canavieiro,3505500,Barretos,SP,cana
+Sudeste Canavieiro,3505609,Barrinha,SP,cana
+Sudeste Canavieiro,3505807,Bastos,SP,cana
+Sudeste Canavieiro,3505906,Batatais,SP,cana
+Sudeste Canavieiro,3506003,Bauru,SP,cana
+Sudeste Canavieiro,3506102,Bebedouro,SP,cana
+Sudeste Canavieiro,3506201,Bento de Abreu,SP,cana
+Sudeste Canavieiro,3506300,Bernardino de Campos,SP,cana
+Sudeste Canavieiro,3506409,Bilac,SP,cana
+Sudeste Canavieiro,3506508,Birigui,SP,cana
+Sudeste Canavieiro,3506706,Boa Esperança do Sul,SP,cana
+Sudeste Canavieiro,3506805,Bocaina,SP,cana
+Sudeste Canavieiro,3507001,Boituva,SP,cana
+Sudeste Canavieiro,3507209,Borá,SP,cana
+Sudeste Canavieiro,3507308,Boracéia,SP,cana
+Sudeste Canavieiro,3507407,Borborema,SP,cana
+Sudeste Canavieiro,3507456,Borebi,SP,cana
+Sudeste Canavieiro,3507506,Botucatu,SP,cana
+Sudeste Canavieiro,3507704,Braúna,SP,cana
+Sudeste Canavieiro,3507753,Brejo Alegre,SP,cana
+Sudeste Canavieiro,3507803,Brodowski,SP,cana
+Sudeste Canavieiro,3507902,Brotas,SP,cana
+Sudeste Canavieiro,3508108,Buritama,SP,cana
+Sudeste Canavieiro,3508207,Buritizal,SP,cana
+Sudeste Canavieiro,3508504,Caçapava,SP,cana
+Sudeste Canavieiro,3508801,Cafelândia,SP,cana
+Sudeste Canavieiro,3508900,Caiabu,SP,cana
+Sudeste Canavieiro,3509106,Caiuá,SP,cana
+Sudeste Canavieiro,3509304,Cajobi,SP,cana
+Sudeste Canavieiro,3509403,Cajuru,SP,cana
+Sudeste Canavieiro,3509502,Campinas,SP,cana
+Sudeste Canavieiro,3509809,Campos Novos Paulista,SP,cana
+Sudeste Canavieiro,3510005,Cândido Mota,SP,cana
+Sudeste Canavieiro,3510104,Cândido Rodrigues,SP,cana
+Sudeste Canavieiro,3510153,Canitar,SP,cana
+Sudeste Canavieiro,3510401,Capivari,SP,cana
+Sudeste Canavieiro,3510708,Cardoso,SP,cana
+Sudeste Canavieiro,3510807,Casa Branca,SP,cana
+Sudeste Canavieiro,3510906,Cássia dos Coqueiros,SP,cana
+Sudeste Canavieiro,3511003,Castilho,SP,cana
+Sudeste Canavieiro,3511102,Catanduva,SP,cana
+Sudeste Canavieiro,3511201,Catiguá,SP,cana
+Sudeste Canavieiro,3511300,Cedral,SP,cana
+Sudeste Canavieiro,3511409,Cerqueira César,SP,cana
+Sudeste Canavieiro,3511508,Cerquilho,SP,cana
+Sudeste Canavieiro,3511607,Cesário Lange,SP,cana
+Sudeste Canavieiro,3511706,Charqueada,SP,cana
+Sudeste Canavieiro,3511904,Clementina,SP,cana
+Sudeste Canavieiro,3512001,Colina,SP,cana
+Sudeste Canavieiro,3512100,Colômbia,SP,cana
+Sudeste Canavieiro,3512209,Conchal,SP,cana
+Sudeste Canavieiro,3512308,Conchas,SP,cana
+Sudeste Canavieiro,3512407,Cordeirópolis,SP,cana
+Sudeste Canavieiro,3512506,Coroados,SP,cana
+Sudeste Canavieiro,3512704,Corumbataí,SP,cana
+Sudeste Canavieiro,3512803,Cosmópolis,SP,cana
+Sudeste Canavieiro,3512902,Cosmorama,SP,cana
+Sudeste Canavieiro,3513108,Cravinhos,SP,cana
+Sudeste Canavieiro,3513207,Cristais Paulista,SP,cana
+Sudeste Canavieiro,3513306,Cruzália,SP,cana
+Sudeste Canavieiro,3513702,Descalvado,SP,cana
+Sudeste Canavieiro,3513850,Dirce Reis,SP,cana
+Sudeste Canavieiro,3514007,Dobrada,SP,cana
+Sudeste Canavieiro,3514106,Dois Córregos,SP,cana
+Sudeste Canavieiro,3514205,Dolcinópolis,SP,cana
+Sudeste Canavieiro,3514304,Dourado,SP,cana
+Sudeste Canavieiro,3514403,Dracena,SP,cana
+Sudeste Canavieiro,3514601,Dumont,SP,cana
+Sudeste Canavieiro,3514700,Echaporã,SP,cana
+Sudeste Canavieiro,3514908,Elias Fausto,SP,cana
+Sudeste Canavieiro,3514924,Elisiário,SP,cana
+Sudeste Canavieiro,3514957,Embaúba,SP,cana
+Sudeste Canavieiro,3515129,Emilianópolis,SP,cana
+Sudeste Canavieiro,3515152,Engenheiro Coelho,SP,cana
+Sudeste Canavieiro,3515186,Espírito Santo do Pinhal,SP,cana
+Sudeste Canavieiro,3515194,Espírito Santo do Turvo,SP,cana
+Sudeste Canavieiro,3515202,Estrela d'Oeste,SP,cana
+Sudeste Canavieiro,3515301,Estrela do Norte,SP,cana
+Sudeste Canavieiro,3515350,Euclides da Cunha Paulista,SP,cana
+Sudeste Canavieiro,3515400,Fartura,SP,cana
+Sudeste Canavieiro,3515509,Fernandópolis,SP,cana
+Sudeste Canavieiro,3515608,Fernando Prestes,SP,cana
+Sudeste Canavieiro,3515806,Flora Rica,SP,cana
+Sudeste Canavieiro,3515905,Floreal,SP,cana
+Sudeste Canavieiro,3516002,Flórida Paulista,SP,cana
+Sudeste Canavieiro,3516101,Florínea,SP,cana
+Sudeste Canavieiro,3516200,Franca,SP,cana
+Sudeste Canavieiro,3516507,Gabriel Monteiro,SP,cana
+Sudeste Canavieiro,3516804,Gastão Vidigal,SP,cana
+Sudeste Canavieiro,3516853,Gavião Peixoto,SP,cana
+Sudeste Canavieiro,3516903,General Salgado,SP,cana
+Sudeste Canavieiro,3517000,Getulina,SP,cana
+Sudeste Canavieiro,3517109,Glicério,SP,cana
+Sudeste Canavieiro,3517208,Guaiçara,SP,cana
+Sudeste Canavieiro,3517307,Guaimbê,SP,cana
+Sudeste Canavieiro,3517406,Guaíra,SP,cana
+Sudeste Canavieiro,3517505,Guapiaçu,SP,cana
+Sudeste Canavieiro,3517703,Guará,SP,cana
+Sudeste Canavieiro,3517802,Guaraçaí,SP,cana
+Sudeste Canavieiro,3517901,Guaraci,SP,cana
+Sudeste Canavieiro,3518008,Guarani d'Oeste,SP,cana
+Sudeste Canavieiro,3518107,Guarantã,SP,cana
+Sudeste Canavieiro,3518206,Guararapes,SP,cana
+Sudeste Canavieiro,3518602,Guariba,SP,cana
+Sudeste Canavieiro,3518859,Guatapará,SP,cana
+Sudeste Canavieiro,3518909,Guzolândia,SP,cana
+Sudeste Canavieiro,3519006,Herculândia,SP,cana
+Sudeste Canavieiro,3519105,Iacanga,SP,cana
+Sudeste Canavieiro,3519204,Iacri,SP,cana
+Sudeste Canavieiro,3519253,Iaras,SP,cana
+Sudeste Canavieiro,3519303,Ibaté,SP,cana
+Sudeste Canavieiro,3519402,Ibirá,SP,cana
+Sudeste Canavieiro,3519501,Ibirarema,SP,cana
+Sudeste Canavieiro,3519600,Ibitinga,SP,cana
+Sudeste Canavieiro,3519808,Icém,SP,cana
+Sudeste Canavieiro,3519907,Iepê,SP,cana
+Sudeste Canavieiro,3520004,Igaraçu do Tietê,SP,cana
+Sudeste Canavieiro,3520103,Igarapava,SP,cana
+Sudeste Canavieiro,3520442,Ilha Solteira,SP,cana
+Sudeste Canavieiro,3520509,Indaiatuba,SP,cana
+Sudeste Canavieiro,3520707,Indiaporã,SP,cana
+Sudeste Canavieiro,3520806,Inúbia Paulista,SP,cana
+Sudeste Canavieiro,3520905,Ipaussu,SP,cana
+Sudeste Canavieiro,3521002,Iperó,SP,cana
+Sudeste Canavieiro,3521101,Ipeúna,SP,cana
+Sudeste Canavieiro,3521150,Ipiguá,SP,cana
+Sudeste Canavieiro,3521309,Ipuã,SP,cana
+Sudeste Canavieiro,3521408,Iracemápolis,SP,cana
+Sudeste Canavieiro,3521507,Irapuã,SP,cana
+Sudeste Canavieiro,3521606,Irapuru,SP,cana
+Sudeste Canavieiro,3521804,Itaí,SP,cana
+Sudeste Canavieiro,3521903,Itajobi,SP,cana
+Sudeste Canavieiro,3522000,Itaju,SP,cana
+Sudeste Canavieiro,3522307,Itapetininga,SP,cana
+Sudeste Canavieiro,3522406,Itapeva,SP,cana
+Sudeste Canavieiro,3522604,Itapira,SP,cana
+Sudeste Canavieiro,3522703,Itápolis,SP,cana
+Sudeste Canavieiro,3522901,Itapuí,SP,cana
+Sudeste Canavieiro,3523008,Itapura,SP,cana
+Sudeste Canavieiro,3523503,Itatinga,SP,cana
+Sudeste Canavieiro,3523602,Itirapina,SP,cana
+Sudeste Canavieiro,3523701,Itirapuã,SP,cana
+Sudeste Canavieiro,3523909,Itu,SP,cana
+Sudeste Canavieiro,3524105,Ituverava,SP,cana
+Sudeste Canavieiro,3524204,Jaborandi,SP,cana
+Sudeste Canavieiro,3524303,Jaboticabal,SP,cana
+Sudeste Canavieiro,3524501,Jaci,SP,cana
+Sudeste Canavieiro,3524709,Jaguariúna,SP,cana
+Sudeste Canavieiro,3524808,Jales,SP,cana
+Sudeste Canavieiro,3525102,Jardinópolis,SP,cana
+Sudeste Canavieiro,3525300,Jaú,SP,cana
+Sudeste Canavieiro,3525409,Jeriquara,SP,cana
+Sudeste Canavieiro,3525607,João Ramalho,SP,cana
+Sudeste Canavieiro,3525706,José Bonifácio,SP,cana
+Sudeste Canavieiro,3526001,Junqueirópolis,SP,cana
+Sudeste Canavieiro,3526407,Laranjal Paulista,SP,cana
+Sudeste Canavieiro,3526506,Lavínia,SP,cana
+Sudeste Canavieiro,3526704,Leme,SP,cana
+Sudeste Canavieiro,3526803,Lençóis Paulista,SP,cana
+Sudeste Canavieiro,3526902,Limeira,SP,cana
+Sudeste Canavieiro,3527108,Lins,SP,cana
+Sudeste Canavieiro,3527256,Lourdes,SP,cana
+Sudeste Canavieiro,3527405,Lucélia,SP,cana
+Sudeste Canavieiro,3527603,Luís Antônio,SP,cana
+Sudeste Canavieiro,3527702,Luiziânia,SP,cana
+Sudeste Canavieiro,3527900,Lutécia,SP,cana
+Sudeste Canavieiro,3528007,Macatuba,SP,cana
+Sudeste Canavieiro,3528106,Macaubal,SP,cana
+Sudeste Canavieiro,3528205,Macedônia,SP,cana
+Sudeste Canavieiro,3528304,Magda,SP,cana
+Sudeste Canavieiro,3528601,Manduri,SP,cana
+Sudeste Canavieiro,3528700,Marabá Paulista,SP,cana
+Sudeste Canavieiro,3528809,Maracaí,SP,cana
+Sudeste Canavieiro,3528858,Marapoama,SP,cana
+Sudeste Canavieiro,3528908,Mariápolis,SP,cana
+Sudeste Canavieiro,3529005,Marília,SP,cana
+Sudeste Canavieiro,3529203,Martinópolis,SP,cana
+Sudeste Canavieiro,3529302,Matão,SP,cana
+Sudeste Canavieiro,3529500,Mendonça,SP,cana
+Sudeste Canavieiro,3529609,Meridiano,SP,cana
+Sudeste Canavieiro,3529658,Mesópolis,SP,cana
+Sudeste Canavieiro,3529708,Miguelópolis,SP,cana
+Sudeste Canavieiro,3529807,Mineiros do Tietê,SP,cana
+Sudeste Canavieiro,3530003,Mira Estrela,SP,cana
+Sudeste Canavieiro,3530102,Mirandópolis,SP,cana
+Sudeste Canavieiro,3530201,Mirante do Paranapanema,SP,cana
+Sudeste Canavieiro,3530300,Mirassol,SP,cana
+Sudeste Canavieiro,3530409,Mirassolândia,SP,cana
+Sudeste Canavieiro,3530508,Mococa,SP,cana
+Sudeste Canavieiro,3530706,Mogi Guaçu,SP,cana
+Sudeste Canavieiro,3530805,Mogi Mirim,SP,cana
+Sudeste Canavieiro,3530904,Mombuca,SP,cana
+Sudeste Canavieiro,3531001,Monções,SP,cana
+Sudeste Canavieiro,3531308,Monte Alto,SP,cana
+Sudeste Canavieiro,3531407,Monte Aprazível,SP,cana
+Sudeste Canavieiro,3531506,Monte Azul Paulista,SP,cana
+Sudeste Canavieiro,3531605,Monte Castelo,SP,cana
+Sudeste Canavieiro,3531803,Monte Mor,SP,cana
+Sudeste Canavieiro,3531902,Morro Agudo,SP,cana
+Sudeste Canavieiro,3532058,Motuca,SP,cana
+Sudeste Canavieiro,3532108,Murutinga do Sul,SP,cana
+Sudeste Canavieiro,3532157,Nantes,SP,cana
+Sudeste Canavieiro,3532207,Narandiba,SP,cana
+Sudeste Canavieiro,3532504,Neves Paulista,SP,cana
+Sudeste Canavieiro,3532603,Nhandeara,SP,cana
+Sudeste Canavieiro,3532702,Nipoã,SP,cana
+Sudeste Canavieiro,3532801,Nova Aliança,SP,cana
+Sudeste Canavieiro,3532843,Nova Canaã Paulista,SP,cana
+Sudeste Canavieiro,3532868,Nova Castilho,SP,cana
+Sudeste Canavieiro,3532900,Nova Europa,SP,cana
+Sudeste Canavieiro,3533007,Nova Granada,SP,cana
+Sudeste Canavieiro,3533106,Nova Guataporanga,SP,cana
+Sudeste Canavieiro,3533205,Nova Independência,SP,cana
+Sudeste Canavieiro,3533254,Novais,SP,cana
+Sudeste Canavieiro,3533304,Nova Luzitânia,SP,cana
+Sudeste Canavieiro,3533502,Novo Horizonte,SP,cana
+Sudeste Canavieiro,3533601,Nuporanga,SP,cana
+Sudeste Canavieiro,3533700,Ocauçu,SP,cana
+Sudeste Canavieiro,3533809,Óleo,SP,cana
+Sudeste Canavieiro,3533908,Olímpia,SP,cana
+Sudeste Canavieiro,3534005,Onda Verde,SP,cana
+Sudeste Canavieiro,3534203,Orindiúva,SP,cana
+Sudeste Canavieiro,3534302,Orlândia,SP,cana
+Sudeste Canavieiro,3534500,Oscar Bressane,SP,cana
+Sudeste Canavieiro,3534609,Osvaldo Cruz,SP,cana
+Sudeste Canavieiro,3534708,Ourinhos,SP,cana
+Sudeste Canavieiro,3534757,Ouroeste,SP,cana
+Sudeste Canavieiro,3534807,Ouro Verde,SP,cana
+Sudeste Canavieiro,3534906,Pacaembu,SP,cana
+Sudeste Canavieiro,3535002,Palestina,SP,cana
+Sudeste Canavieiro,3535101,Palmares Paulista,SP,cana
+Sudeste Canavieiro,3535309,Palmital,SP,cana
+Sudeste Canavieiro,3535408,Panorama,SP,cana
+Sudeste Canavieiro,3535507,Paraguaçu Paulista,SP,cana
+Sudeste Canavieiro,3535705,Paraíso,SP,cana
+Sudeste Canavieiro,3535804,Paranapanema,SP,cana
+Sudeste Canavieiro,3535903,Paranapuã,SP,cana
+Sudeste Canavieiro,3536000,Parapuã,SP,cana
+Sudeste Canavieiro,3536257,Parisi,SP,cana
+Sudeste Canavieiro,3536307,Patrocínio Paulista,SP,cana
+Sudeste Canavieiro,3536406,Paulicéia,SP,cana
+Sudeste Canavieiro,3536505,Paulínia,SP,cana
+Sudeste Canavieiro,3536604,Paulo de Faria,SP,cana
+Sudeste Canavieiro,3536703,Pederneiras,SP,cana
+Sudeste Canavieiro,3536901,Pedranópolis,SP,cana
+Sudeste Canavieiro,3537008,Pedregulho,SP,cana
+Sudeste Canavieiro,3537156,Pedrinhas Paulista,SP,cana
+Sudeste Canavieiro,3537305,Penápolis,SP,cana
+Sudeste Canavieiro,3537404,Pereira Barreto,SP,cana
+Sudeste Canavieiro,3537701,Piacatu,SP,cana
+Sudeste Canavieiro,3538105,Pindorama,SP,cana
+Sudeste Canavieiro,3538303,Piquerobi,SP,cana
+Sudeste Canavieiro,3538709,Piracicaba,SP,cana
+Sudeste Canavieiro,3538808,Piraju,SP,cana
+Sudeste Canavieiro,3538907,Pirajuí,SP,cana
+Sudeste Canavieiro,3539004,Pirangi,SP,cana
+Sudeste Canavieiro,3539202,Pirapozinho,SP,cana
+Sudeste Canavieiro,3539301,Pirassununga,SP,cana
+Sudeste Canavieiro,3539400,Piratininga,SP,cana
+Sudeste Canavieiro,3539509,Pitangueiras,SP,cana
+Sudeste Canavieiro,3539608,Planalto,SP,cana
+Sudeste Canavieiro,3539707,Platina,SP,cana
+Sudeste Canavieiro,3539905,Poloni,SP,cana
+Sudeste Canavieiro,3540002,Pompéia,SP,cana
+Sudeste Canavieiro,3540101,Pongaí,SP,cana
+Sudeste Canavieiro,3540200,Pontal,SP,cana
+Sudeste Canavieiro,3540259,Pontalinda,SP,cana
+Sudeste Canavieiro,3540309,Pontes Gestal,SP,cana
+Sudeste Canavieiro,3540408,Populina,SP,cana
+Sudeste Canavieiro,3540606,Porto Feliz,SP,cana
+Sudeste Canavieiro,3540705,Porto Ferreira,SP,cana
+Sudeste Canavieiro,3540804,Potirendaba,SP,cana
+Sudeste Canavieiro,3540853,Pracinha,SP,cana
+Sudeste Canavieiro,3540903,Pradópolis,SP,cana
+Sudeste Canavieiro,3541059,Pratânia,SP,cana
+Sudeste Canavieiro,3541109,Presidente Alves,SP,cana
+Sudeste Canavieiro,3541208,Presidente Bernardes,SP,cana
+Sudeste Canavieiro,3541307,Presidente Epitácio,SP,cana
+Sudeste Canavieiro,3541406,Presidente Prudente,SP,cana
+Sudeste Canavieiro,3541505,Presidente Venceslau,SP,cana
+Sudeste Canavieiro,3541604,Promissão,SP,cana
+Sudeste Canavieiro,3541653,Quadra,SP,cana
+Sudeste Canavieiro,3541703,Quatá,SP,cana
+Sudeste Canavieiro,3541802,Queiroz,SP,cana
+Sudeste Canavieiro,3542008,Quintana,SP,cana
+Sudeste Canavieiro,3542107,Rafard,SP,cana
+Sudeste Canavieiro,3542206,Rancharia,SP,cana
+Sudeste Canavieiro,3542404,Regente Feijó,SP,cana
+Sudeste Canavieiro,3542503,Reginópolis,SP,cana
+Sudeste Canavieiro,3542701,Restinga,SP,cana
+Sudeste Canavieiro,3542909,Ribeirão Bonito,SP,cana
+Sudeste Canavieiro,3543105,Ribeirão Corrente,SP,cana
+Sudeste Canavieiro,3543204,Ribeirão do Sul,SP,cana
+Sudeste Canavieiro,3543238,Ribeirão dos Índios,SP,cana
+Sudeste Canavieiro,3543402,Ribeirão Preto,SP,cana
+Sudeste Canavieiro,3543600,Rifaina,SP,cana
+Sudeste Canavieiro,3543709,Rincão,SP,cana
+Sudeste Canavieiro,3543808,Rinópolis,SP,cana
+Sudeste Canavieiro,3543907,Rio Claro,SP,cana
+Sudeste Canavieiro,3544004,Rio das Pedras,SP,cana
+Sudeste Canavieiro,3544202,Riolândia,SP,cana
+Sudeste Canavieiro,3544400,Rubiácea,SP,cana
+Sudeste Canavieiro,3544509,Rubinéia,SP,cana
+Sudeste Canavieiro,3544608,Sabino,SP,cana
+Sudeste Canavieiro,3544707,Sagres,SP,cana
+Sudeste Canavieiro,3544806,Sales,SP,cana
+Sudeste Canavieiro,3544905,Sales Oliveira,SP,cana
+Sudeste Canavieiro,3545100,Salmourão,SP,cana
+Sudeste Canavieiro,3545159,Saltinho,SP,cana
+Sudeste Canavieiro,3545209,Salto,SP,cana
+Sudeste Canavieiro,3545407,Salto Grande,SP,cana
+Sudeste Canavieiro,3545506,Sandovalina,SP,cana
+Sudeste Canavieiro,3545605,Santa Adélia,SP,cana
+Sudeste Canavieiro,3545704,Santa Albertina,SP,cana
+Sudeste Canavieiro,3545803,Santa Bárbara d'Oeste,SP,cana
+Sudeste Canavieiro,3546207,Santa Cruz da Conceição,SP,cana
+Sudeste Canavieiro,3546256,Santa Cruz da Esperança,SP,cana
+Sudeste Canavieiro,3546306,Santa Cruz das Palmeiras,SP,cana
+Sudeste Canavieiro,3546405,Santa Cruz do Rio Pardo,SP,cana
+Sudeste Canavieiro,3546504,Santa Ernestina,SP,cana
+Sudeste Canavieiro,3546603,Santa Fé do Sul,SP,cana
+Sudeste Canavieiro,3546702,Santa Gertrudes,SP,cana
+Sudeste Canavieiro,3546900,Santa Lúcia,SP,cana
+Sudeste Canavieiro,3547007,Santa Maria da Serra,SP,cana
+Sudeste Canavieiro,3547106,Santa Mercedes,SP,cana
+Sudeste Canavieiro,3547205,Santana da Ponte Pensa,SP,cana
+Sudeste Canavieiro,3547403,Santa Rita d'Oeste,SP,cana
+Sudeste Canavieiro,3547502,Santa Rita do Passa Quatro,SP,cana
+Sudeste Canavieiro,3547601,Santa Rosa de Viterbo,SP,cana
+Sudeste Canavieiro,3547908,Santo Antônio da Alegria,SP,cana
+Sudeste Canavieiro,3548005,Santo Antônio de Posse,SP,cana
+Sudeste Canavieiro,3548054,Santo Antônio do Aracanguá,SP,cana
+Sudeste Canavieiro,3548302,Santo Expedito,SP,cana
+Sudeste Canavieiro,3548401,Santópolis do Aguapeí,SP,cana
+Sudeste Canavieiro,3548906,São Carlos,SP,cana
+Sudeste Canavieiro,3549003,São Francisco,SP,cana
+Sudeste Canavieiro,3549102,São João da Boa Vista,SP,cana
+Sudeste Canavieiro,3549201,São João das Duas Pontes,SP,cana
+Sudeste Canavieiro,3549250,São João de Iracema,SP,cana
+Sudeste Canavieiro,3549300,São João do Pau d'Alho,SP,cana
+Sudeste Canavieiro,3549409,São Joaquim da Barra,SP,cana
+Sudeste Canavieiro,3549508,São José da Bela Vista,SP,cana
+Sudeste Canavieiro,3549805,São José do Rio Preto,SP,cana
+Sudeste Canavieiro,3550100,São Manuel,SP,cana
+Sudeste Canavieiro,3550407,São Pedro,SP,cana
+Sudeste Canavieiro,3550506,São Pedro do Turvo,SP,cana
+Sudeste Canavieiro,3550902,São Simão,SP,cana
+Sudeste Canavieiro,3551207,Sarutaiá,SP,cana
+Sudeste Canavieiro,3551306,Sebastianópolis do Sul,SP,cana
+Sudeste Canavieiro,3551405,Serra Azul,SP,cana
+Sudeste Canavieiro,3551504,Serrana,SP,cana
+Sudeste Canavieiro,3551702,Sertãozinho,SP,cana
+Sudeste Canavieiro,3551900,Severínia,SP,cana
+Sudeste Canavieiro,3552205,Sorocaba,SP,cana
+Sudeste Canavieiro,3552304,Sud Mennucci,SP,cana
+Sudeste Canavieiro,3552403,Sumaré,SP,cana
+Sudeste Canavieiro,3552551,Suzanápolis,SP,cana
+Sudeste Canavieiro,3552601,Tabapuã,SP,cana
+Sudeste Canavieiro,3552700,Tabatinga,SP,cana
+Sudeste Canavieiro,3552908,Taciba,SP,cana
+Sudeste Canavieiro,3553104,Taiaçu,SP,cana
+Sudeste Canavieiro,3553203,Taiúva,SP,cana
+Sudeste Canavieiro,3553302,Tambaú,SP,cana
+Sudeste Canavieiro,3553401,Tanabi,SP,cana
+Sudeste Canavieiro,3553609,Tapiratiba,SP,cana
+Sudeste Canavieiro,3553658,Taquaral,SP,cana
+Sudeste Canavieiro,3553708,Taquaritinga,SP,cana
+Sudeste Canavieiro,3553906,Tarabai,SP,cana
+Sudeste Canavieiro,3553955,Tarumã,SP,cana
+Sudeste Canavieiro,3554003,Tatuí,SP,cana
+Sudeste Canavieiro,3554300,Teodoro Sampaio,SP,cana
+Sudeste Canavieiro,3554409,Terra Roxa,SP,cana
+Sudeste Canavieiro,3554508,Tietê,SP,cana
+Sudeste Canavieiro,3554706,Torrinha,SP,cana
+Sudeste Canavieiro,3554755,Trabiju,SP,cana
+Sudeste Canavieiro,3554904,Três Fronteiras,SP,cana
+Sudeste Canavieiro,3555000,Tupã,SP,cana
+Sudeste Canavieiro,3555109,Tupi Paulista,SP,cana
+Sudeste Canavieiro,3555208,Turiúba,SP,cana
+Sudeste Canavieiro,3555307,Turmalina,SP,cana
+Sudeste Canavieiro,3555356,Ubarana,SP,cana
+Sudeste Canavieiro,3555604,Uchoa,SP,cana
+Sudeste Canavieiro,3555703,União Paulista,SP,cana
+Sudeste Canavieiro,3555802,Urânia,SP,cana
+Sudeste Canavieiro,3555901,Uru,SP,cana
+Sudeste Canavieiro,3556008,Urupês,SP,cana
+Sudeste Canavieiro,3556107,Valentim Gentil,SP,cana
+Sudeste Canavieiro,3556305,Valparaíso,SP,cana
+Sudeste Canavieiro,3556404,Vargem Grande do Sul,SP,cana
+Sudeste Canavieiro,3556800,Viradouro,SP,cana
+Sudeste Canavieiro,3556909,Vista Alegre do Alto,SP,cana
+Sudeste Canavieiro,3557105,Votuporanga,SP,cana
+Sudeste Canavieiro,3557154,Zacarias,SP,cana
+Sudeste Canavieiro,3557204,Chavantes,SP,cana
+Sudeste Canavieiro,3557303,Estiva Gerbi,SP,cana
+Nordeste Canavieiro,2401206,Arez,RN,cana
+Nordeste Canavieiro,2401404,Baía Formosa,RN,cana
+Nordeste Canavieiro,2402204,Canguaretama,RN,cana
+Nordeste Canavieiro,2402600,Ceará-Mirim,RN,cana
+Nordeste Canavieiro,2402907,Coronel João Pessoa,RN,cana
+Nordeste Canavieiro,2403509,Espírito Santo,RN,cana
+Nordeste Canavieiro,2404200,Goianinha,RN,cana
+Nordeste Canavieiro,2404606,Ielmo Marinho,RN,cana
+Nordeste Canavieiro,2406007,José da Penha,RN,cana
+Nordeste Canavieiro,2406155,Jundiá,RN,cana
+Nordeste Canavieiro,2407104,Macaíba,RN,cana
+Nordeste Canavieiro,2407500,Maxaranguape,RN,cana
+Nordeste Canavieiro,2407807,Monte Alegre,RN,cana
+Nordeste Canavieiro,2408201,Nísia Floresta,RN,cana
+Nordeste Canavieiro,2408300,Nova Cruz,RN,cana
+Nordeste Canavieiro,2409332,Santa Maria,RN,cana
+Nordeste Canavieiro,2409803,Pedro Velho,RN,cana
+Nordeste Canavieiro,2410405,Pureza,RN,cana
+Nordeste Canavieiro,2412005,São Gonçalo do Amarante,RN,cana
+Nordeste Canavieiro,2412203,São José de Mipibu,RN,cana
+Nordeste Canavieiro,2413904,Taipu,RN,cana
+Nordeste Canavieiro,2414209,Tibau do Sul,RN,cana
+Nordeste Canavieiro,2415008,Vila Flor,RN,cana
+Nordeste Canavieiro,2500304,Alagoa Grande,PB,cana
+Nordeste Canavieiro,2500403,Alagoa Nova,PB,cana
+Nordeste Canavieiro,2500502,Alagoinha,PB,cana
+Nordeste Canavieiro,2500601,Alhandra,PB,cana
+Nordeste Canavieiro,2500809,Araçagi,PB,cana
+Nordeste Canavieiro,2500908,Arara,PB,cana
+Nordeste Canavieiro,2501104,Areia,PB,cana
+Nordeste Canavieiro,2501401,Baía da Traição,PB,cana
+Nordeste Canavieiro,2501500,Bananeiras,PB,cana
+Nordeste Canavieiro,2501906,Belém,PB,cana
+Nordeste Canavieiro,2502409,Bonito de Santa Fé,PB,cana
+Nordeste Canavieiro,2503001,Caaporã,PB,cana
+Nordeste Canavieiro,2503803,Caldas Brandão,PB,cana
+Nordeste Canavieiro,2504033,Capim,PB,cana
+Nordeste Canavieiro,2504603,Conde,PB,cana
+Nordeste Canavieiro,2504900,Cruz do Espírito Santo,PB,cana
+Nordeste Canavieiro,2505204,Cuitegi,PB,cana
+Nordeste Canavieiro,2505238,Cuité de Mamanguape,PB,cana
+Nordeste Canavieiro,2505279,Curral de Cima,PB,cana
+Nordeste Canavieiro,2506301,Guarabira,PB,cana
+Nordeste Canavieiro,2506400,Gurinhém,PB,cana
+Nordeste Canavieiro,2506905,Itabaiana,PB,cana
+Nordeste Canavieiro,2507101,Itapororoca,PB,cana
+Nordeste Canavieiro,2507309,Jacaraú,PB,cana
+Nordeste Canavieiro,2507507,João Pessoa,PB,cana
+Nordeste Canavieiro,2507903,Juripiranga,PB,cana
+Nordeste Canavieiro,2508604,Lucena,PB,cana
+Nordeste Canavieiro,2508901,Mamanguape,PB,cana
+Nordeste Canavieiro,2509057,Marcação,PB,cana
+Nordeste Canavieiro,2509107,Mari,PB,cana
+Nordeste Canavieiro,2509305,Mataraca,PB,cana
+Nordeste Canavieiro,2510907,Paulista,PB,cana
+Nordeste Canavieiro,2511202,Pedras de Fogo,PB,cana
+Nordeste Canavieiro,2511509,Pilar,PB,cana
+Nordeste Canavieiro,2511608,Pilões,PB,cana
+Nordeste Canavieiro,2511707,Pilõezinhos,PB,cana
+Nordeste Canavieiro,2511806,Pirpirituba,PB,cana
+Nordeste Canavieiro,2511905,Pitimbu,PB,cana
+Nordeste Canavieiro,2512721,Pedro Régis,PB,cana
+Nordeste Canavieiro,2512762,Riachão do Poço,PB,cana
+Nordeste Canavieiro,2512903,Rio Tinto,PB,cana
+Nordeste Canavieiro,2513208,Santa Cruz,PB,cana
+Nordeste Canavieiro,2513703,Santa Rita,PB,cana
+Nordeste Canavieiro,2514453,São José dos Ramos,PB,cana
+Nordeste Canavieiro,2514503,São José de Piranhas,PB,cana
+Nordeste Canavieiro,2514552,São José de Princesa,PB,cana
+Nordeste Canavieiro,2515005,São Miguel de Taipu,PB,cana
+Nordeste Canavieiro,2515302,Sapé,PB,cana
+Nordeste Canavieiro,2515609,Serra da Raiz,PB,cana
+Nordeste Canavieiro,2515906,Serraria,PB,cana
+Nordeste Canavieiro,2515971,Sobrado,PB,cana
+Nordeste Canavieiro,2600054,Abreu e Lima,PE,cana
+Nordeste Canavieiro,2600401,Água Preta,PE,cana
+Nordeste Canavieiro,2600708,Aliança,PE,cana
+Nordeste Canavieiro,2600906,Amaraji,PE,cana
+Nordeste Canavieiro,2601052,Araçoiaba,PE,cana
+Nordeste Canavieiro,2601409,Barreiros,PE,cana
+Nordeste Canavieiro,2602209,Bom Jardim,PE,cana
+Nordeste Canavieiro,2602308,Bonito,PE,cana
+Nordeste Canavieiro,2602704,Buenos Aires,PE,cana
+Nordeste Canavieiro,2602902,Cabo de Santo Agostinho,PE,cana
+Nordeste Canavieiro,2603603,Camutanga,PE,cana
+Nordeste Canavieiro,2603702,Canhotinho,PE,cana
+Nordeste Canavieiro,2604007,Carpina,PE,cana
+Nordeste Canavieiro,2604205,Catende,PE,cana
+Nordeste Canavieiro,2604403,Chã de Alegria,PE,cana
+Nordeste Canavieiro,2604601,Condado,PE,cana
+Nordeste Canavieiro,2604809,Cortês,PE,cana
+Nordeste Canavieiro,2605202,Escada,PE,cana
+Nordeste Canavieiro,2605400,Feira Nova,PE,cana
+Nordeste Canavieiro,2605509,Ferreiros,PE,cana
+Nordeste Canavieiro,2605905,Gameleira,PE,cana
+Nordeste Canavieiro,2606101,Glória do Goitá,PE,cana
+Nordeste Canavieiro,2606200,Goiana,PE,cana
+Nordeste Canavieiro,2606804,Igarassu,PE,cana
+Nordeste Canavieiro,2607208,Ipojuca,PE,cana
+Nordeste Canavieiro,2607653,Itambé,PE,cana
+Nordeste Canavieiro,2607752,Itapissuma,PE,cana
+Nordeste Canavieiro,2607802,Itaquitinga,PE,cana
+Nordeste Canavieiro,2607901,Jaboatão dos Guararapes,PE,cana
+Nordeste Canavieiro,2607950,Jaqueira,PE,cana
+Nordeste Canavieiro,2608206,Joaquim Nabuco,PE,cana
+Nordeste Canavieiro,2608453,Lagoa do Carro,PE,cana
+Nordeste Canavieiro,2608503,Lagoa de Itaenga,PE,cana
+Nordeste Canavieiro,2608701,Lagoa dos Gatos,PE,cana
+Nordeste Canavieiro,2608909,Limoeiro,PE,cana
+Nordeste Canavieiro,2609006,Macaparana,PE,cana
+Nordeste Canavieiro,2609105,Machados,PE,cana
+Nordeste Canavieiro,2609204,Maraial,PE,cana
+Nordeste Canavieiro,2609402,Moreno,PE,cana
+Nordeste Canavieiro,2609501,Nazaré da Mata,PE,cana
+Nordeste Canavieiro,2610004,Palmares,PE,cana
+Nordeste Canavieiro,2610202,Panelas,PE,cana
+Nordeste Canavieiro,2610608,Paudalho,PE,cana
+Nordeste Canavieiro,2611101,Petrolina,PE,cana
+Nordeste Canavieiro,2611309,Pombos,PE,cana
+Nordeste Canavieiro,2611408,Primavera,PE,cana
+Nordeste Canavieiro,2611507,Quipapá,PE,cana
+Nordeste Canavieiro,2611804,Ribeirão,PE,cana
+Nordeste Canavieiro,2611903,Rio Formoso,PE,cana
+Nordeste Canavieiro,2612471,Santa Cruz da Baixa Verde,PE,cana
+Nordeste Canavieiro,2612901,São Benedito do Sul,PE,cana
+Nordeste Canavieiro,2613701,São Lourenço da Mata,PE,cana
+Nordeste Canavieiro,2613800,São Vicente Férrer,PE,cana
+Nordeste Canavieiro,2614204,Sirinhaém,PE,cana
+Nordeste Canavieiro,2614857,Tamandaré,PE,cana
+Nordeste Canavieiro,2615300,Timbaúba,PE,cana
+Nordeste Canavieiro,2615508,Tracunhaém,PE,cana
+Nordeste Canavieiro,2615706,Triunfo,PE,cana
+Nordeste Canavieiro,2616308,Vicência,PE,cana
+Nordeste Canavieiro,2616407,Vitória de Santo Antão,PE,cana
+Nordeste Canavieiro,2616506,Xexéu,PE,cana
+Nordeste Canavieiro,2700201,Anadia,AL,cana
+Nordeste Canavieiro,2700300,Arapiraca,AL,cana
+Nordeste Canavieiro,2700409,Atalaia,AL,cana
+Nordeste Canavieiro,2700508,Barra de Santo Antônio,AL,cana
+Nordeste Canavieiro,2700607,Barra de São Miguel,AL,cana
+Nordeste Canavieiro,2701001,Boca da Mata,AL,cana
+Nordeste Canavieiro,2701100,Branquinha,AL,cana
+Nordeste Canavieiro,2701308,Cajueiro,AL,cana
+Nordeste Canavieiro,2701357,Campestre,AL,cana
+Nordeste Canavieiro,2701407,Campo Alegre,AL,cana
+Nordeste Canavieiro,2701704,Capela,AL,cana
+Nordeste Canavieiro,2702108,Colônia Leopoldina,AL,cana
+Nordeste Canavieiro,2702207,Coqueiro Seco,AL,cana
+Nordeste Canavieiro,2702306,Coruripe,AL,cana
+Nordeste Canavieiro,2702603,Feira Grande,AL,cana
+Nordeste Canavieiro,2702702,Feliz Deserto,AL,cana
+Nordeste Canavieiro,2702801,Flexeiras,AL,cana
+Nordeste Canavieiro,2703007,Ibateguara,AL,cana
+Nordeste Canavieiro,2703205,Igreja Nova,AL,cana
+Nordeste Canavieiro,2703502,Jacuípe,AL,cana
+Nordeste Canavieiro,2703601,Japaratinga,AL,cana
+Nordeste Canavieiro,2703759,Jequiá da Praia,AL,cana
+Nordeste Canavieiro,2703809,Joaquim Gomes,AL,cana
+Nordeste Canavieiro,2703908,Jundiá,AL,cana
+Nordeste Canavieiro,2704005,Junqueiro,AL,cana
+Nordeste Canavieiro,2704203,Limoeiro de Anadia,AL,cana
+Nordeste Canavieiro,2704302,Maceió,AL,cana
+Nordeste Canavieiro,2704500,Maragogi,AL,cana
+Nordeste Canavieiro,2704708,Marechal Deodoro,AL,cana
+Nordeste Canavieiro,2704807,Maribondo,AL,cana
+Nordeste Canavieiro,2705101,Matriz de Camaragibe,AL,cana
+Nordeste Canavieiro,2705200,Messias,AL,cana
+Nordeste Canavieiro,2705507,Murici,AL,cana
+Nordeste Canavieiro,2705606,Novo Lino,AL,cana
+Nordeste Canavieiro,2706448,Paripueira,AL,cana
+Nordeste Canavieiro,2706505,Passo de Camaragibe,AL,cana
+Nordeste Canavieiro,2706703,Penedo,AL,cana
+Nordeste Canavieiro,2706901,Pilar,AL,cana
+Nordeste Canavieiro,2707305,Porto Calvo,AL,cana
+Nordeste Canavieiro,2707404,Porto de Pedras,AL,cana
+Nordeste Canavieiro,2707503,Porto Real do Colégio,AL,cana
+Nordeste Canavieiro,2707701,Rio Largo,AL,cana
+Nordeste Canavieiro,2707800,Roteiro,AL,cana
+Nordeste Canavieiro,2707909,Santa Luzia do Norte,AL,cana
+Nordeste Canavieiro,2708303,São José da Laje,AL,cana
+Nordeste Canavieiro,2708501,São Luís do Quitunde,AL,cana
+Nordeste Canavieiro,2708600,São Miguel dos Campos,AL,cana
+Nordeste Canavieiro,2708709,São Miguel dos Milagres,AL,cana
+Nordeste Canavieiro,2708808,São Sebastião,AL,cana
+Nordeste Canavieiro,2708907,Satuba,AL,cana
+Nordeste Canavieiro,2709103,Taquarana,AL,cana
+Nordeste Canavieiro,2709152,Teotônio Vilela,AL,cana
+Nordeste Canavieiro,2709301,União dos Palmares,AL,cana
+Nordeste Canavieiro,2709400,Viçosa,AL,cana
+Nordeste Canavieiro,2800506,Areia Branca,SE,cana
+Nordeste Canavieiro,2801306,Capela,SE,cana
+Nordeste Canavieiro,2801504,Carmópolis,SE,cana
+Nordeste Canavieiro,2802007,Divina Pastora,SE,cana
+Nordeste Canavieiro,2803203,Itaporanga d'Ajuda,SE,cana
+Nordeste Canavieiro,2803302,Japaratuba,SE,cana
+Nordeste Canavieiro,2803401,Japoatã,SE,cana
+Nordeste Canavieiro,2803609,Laranjeiras,SE,cana
+Nordeste Canavieiro,2804003,Maruim,SE,cana
+Nordeste Canavieiro,2804300,Muribeca,SE,cana
+Nordeste Canavieiro,2804409,Neópolis,SE,cana
+Nordeste Canavieiro,2804607,Nossa Senhora das Dores,SE,cana
+Nordeste Canavieiro,2804805,Nossa Senhora do Socorro,SE,cana
+Nordeste Canavieiro,2804904,Pacatuba,SE,cana
+Nordeste Canavieiro,2805307,Pirambu,SE,cana
+Nordeste Canavieiro,2805901,Riachuelo,SE,cana
+Nordeste Canavieiro,2806107,Rosário do Catete,SE,cana
+Nordeste Canavieiro,2806404,Santana do São Francisco,SE,cana
+Nordeste Canavieiro,2806602,Santo Amaro das Brotas,SE,cana
+Nordeste Canavieiro,2806701,São Cristóvão,SE,cana
+Nordeste Canavieiro,2806909,São Francisco,SE,cana
+Nordeste Canavieiro,2807204,Siriri,SE,cana

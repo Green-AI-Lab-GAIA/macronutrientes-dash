@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""
+Fase F — Empacota o dashboard num único HTML autocontido.
+
+Lê dashboard/index.html, o CSS, os JS e os JSON de dashboard/data/ e grava
+dist/estoque-do-solo.html com tudo embutido: abre com duplo-clique (file://),
+sem servidor, e é o mesmo formato do artefato publicado no Claude.
+Só depende da biblioteca padrão do Python.
+
+Uso:
+    python 07_empacotar_dashboard.py
+"""
+from __future__ import annotations
+
+import json
+
+from config import DASHBOARD_DATA, RAIZ
+
+DASH = RAIZ / "dashboard"
+SAIDA = RAIZ / "dist" / "estoque-do-solo.html"
+
+DADOS = {
+    "TOPO": "brasil_municipios_completo.topojson",
+    "PARAMS": "parametros_dashboard.json",
+    "INVESTIMENTO": "investimento_municipio.json",
+    "INVESTIMENTO_META": "investimento_meta.json",
+    "INFILL_REGIAO": "infill_regiao.json",
+}
+SCRIPTS_APP = ["js/infill-regional.js", "js/motor_npk.js", "js/app.js"]
+
+TAG_CSS = '<link rel="stylesheet" href="css/estoque-do-solo.css">'
+TAG_LOADER = '<script src="js/carregar-dados.js"></script>'
+
+
+def ler(caminho) -> str:
+    return caminho.read_text(encoding="utf-8")
+
+
+def seguro_para_script(texto: str) -> str:
+    # evita que um "</script" dentro de dado/código feche a tag antes da hora
+    return texto.replace("</script", "<\\/script")
+
+
+def main() -> None:
+    html = ler(DASH / "index.html")
+    for tag in (TAG_CSS, TAG_LOADER):
+        if tag not in html:
+            raise SystemExit(f"index.html mudou: não achei {tag!r}")
+
+    css = ler(DASH / "css" / "estoque-do-solo.css")
+    html = html.replace(TAG_CSS, f"<style>\n{css}</style>")
+
+    linhas_dados = []
+    for nome, arquivo in DADOS.items():
+        obj = json.loads(ler(DASHBOARD_DATA / arquivo))
+        texto = json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+        linhas_dados.append(f"window.{nome} = {seguro_para_script(texto)};")
+    blocos = ['<script>\n"use strict";\n// dados embutidos por 07_empacotar_dashboard.py\n'
+              + "\n".join(linhas_dados) + "\n</script>"]
+    for src in SCRIPTS_APP:
+        blocos.append(f"<script>\n/* {src} */\n{seguro_para_script(ler(DASH / src))}</script>")
+    html = html.replace(TAG_LOADER, "\n".join(blocos))
+
+    SAIDA.parent.mkdir(parents=True, exist_ok=True)
+    SAIDA.write_text(html, encoding="utf-8")
+    print(f"✓ {SAIDA.relative_to(RAIZ)} ({SAIDA.stat().st_size / 1e6:.1f} MB)")
+
+
+if __name__ == "__main__":
+    main()

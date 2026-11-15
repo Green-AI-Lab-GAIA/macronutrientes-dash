@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estoque do Solo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/estoque-do-solo.css">
+</head>
+<body>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">🌾</span>
+      <div>
+        <h1>Estoque do Solo</h1>
+        <p class="tagline">Cenários de corte de N, P e K por cultura, solo e região produtora — e o preço de cortar adubo com o tempo.</p>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      <span class="mono">baseline: PAM/IBGE 2024</span>
+      <div class="flag-legend">
+        <span class="flag-chip">✅ oficial</span>
+        <span class="flag-chip">🔬 pesquisa</span>
+        <span class="flag-chip">🧪 estimativa do projeto</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="controls">
+      <div class="control-group">
+        <span class="control-label">Cultura</span>
+        <div class="crop-tabs" id="cropTabs"></div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Cor do mapa</span>
+        <div class="segmented" id="unidadeToggle">
+          <button data-unidade="percentual" class="active">Percentual</button>
+          <button data-unidade="absoluto">Absoluto</button>
+        </div>
+        <p class="sub-note">Só afeta as cores do mapa — as estatísticas ali em cima já mostram os dois (percentual e nominal) sempre.</p>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="control-group">
+        <span class="control-label">Reduzir macronutrientes</span>
+        <div class="segmented" id="gradienteToggle">
+          <button data-grad="uniforme" class="active">Corte uniforme</button>
+          <button data-grad="gradiente">Degradê por investimento</button>
+        </div>
+        <div class="grad-opcoes" id="gradienteOpcoes" hidden>
+          <span class="grad-caption">Ranquear o investimento dentro de</span>
+          <div class="segmented" id="gradienteBaseToggle">
+            <button data-base="br" class="active">Brasil</button>
+            <button data-base="regiao">Cada região</button>
+          </div>
+          <div class="grad-faixa"></div>
+          <div class="grad-faixa-rotulos"><span>menos investe</span><span>mais investe</span></div>
+          <p class="sub-note" id="gradienteNota"></p>
+        </div>
+        <div class="slider-block">
+          <div class="slider-head">
+            <span class="nutrient-chip"><span class="nutrient-dot" style="background:var(--n)"></span>Nitrogênio (N)</span>
+            <span class="slider-value" id="valN">100%</span>
+          </div>
+          <input type="range" id="sliderN" min="0" max="150" value="100" step="5">
+          <div class="slider-presets" data-target="N">
+            <button class="preset-btn" data-pct="0">0%</button>
+            <button class="preset-btn" data-pct="25">25%</button>
+            <button class="preset-btn" data-pct="50">50%</button>
+            <button class="preset-btn" data-pct="75">75%</button>
+            <button class="preset-btn" data-pct="100">100%</button>
+          </div>
+          <p class="n-note" id="noteN"></p>
+          <div class="grad-min" id="gradMinN" hidden>
+            <div class="slider-head">
+              <span class="grad-caption">piso — quem menos investe</span>
+              <span class="slider-value" id="valMinN">100%</span>
+            </div>
+            <input type="range" id="sliderMinN" min="0" max="150" value="100" step="5">
+            <div class="slider-presets" data-target-min="N">
+              <button class="preset-btn" data-pct="0">0%</button>
+              <button class="preset-btn" data-pct="25">25%</button>
+              <button class="preset-btn" data-pct="50">50%</button>
+              <button class="preset-btn" data-pct="75">75%</button>
+              <button class="preset-btn" data-pct="100">100%</button>
+            </div>
+          </div>
+          <button class="year-toggle-btn" id="yearToggleN" data-nut="N" hidden aria-expanded="false">
+            <span class="chevron">▸</span> ajustar corte ano a ano
+          </button>
+          <div class="year-panel" id="yearPanelN" data-nut="N" hidden></div>
+        </div>
+        <div class="slider-block">
+          <div class="slider-head">
+            <span class="nutrient-chip"><span class="nutrient-dot" style="background:var(--p)"></span>Fósforo (P₂O₅)</span>
+            <span class="slider-value" id="valP">100%</span>
+          </div>
+          <input type="range" id="sliderP" min="0" max="150" value="100" step="5">
+          <div class="slider-presets" data-target="P">
+            <button class="preset-btn" data-pct="0">0%</button>
+            <button class="preset-btn" data-pct="25">25%</button>
+            <button class="preset-btn" data-pct="50">50%</button>
+            <button class="preset-btn" data-pct="75">75%</button>
+            <button class="preset-btn" data-pct="100">100%</button>
+          </div>
+          <div class="grad-min" id="gradMinP" hidden>
+            <div class="slider-head">
+              <span class="grad-caption">piso — quem menos investe</span>
+              <span class="slider-value" id="valMinP">100%</span>
+            </div>
+            <input type="range" id="sliderMinP" min="0" max="150" value="100" step="5">
+            <div class="slider-presets" data-target-min="P">
+              <button class="preset-btn" data-pct="0">0%</button>
+              <button class="preset-btn" data-pct="25">25%</button>
+              <button class="preset-btn" data-pct="50">50%</button>
+              <button class="preset-btn" data-pct="75">75%</button>
+              <button class="preset-btn" data-pct="100">100%</button>
+            </div>
+          </div>
+          <button class="year-toggle-btn" id="yearToggleP" data-nut="P" hidden aria-expanded="false">
+            <span class="chevron">▸</span> ajustar corte ano a ano
+          </button>
+          <div class="year-panel" id="yearPanelP" data-nut="P" hidden></div>
+        </div>
+        <div class="slider-block">
+          <div class="slider-head">
+            <span class="nutrient-chip"><span class="nutrient-dot" style="background:var(--k)"></span>Potássio (K₂O)</span>
+            <span class="slider-value" id="valK">100%</span>
+          </div>
+          <input type="range" id="sliderK" min="0" max="150" value="100" step="5">
+          <div class="slider-presets" data-target="K">
+            <button class="preset-btn" data-pct="0">0%</button>
+            <button class="preset-btn" data-pct="25">25%</button>
+            <button class="preset-btn" data-pct="50">50%</button>
+            <button class="preset-btn" data-pct="75">75%</button>
+            <button class="preset-btn" data-pct="100">100%</button>
+          </div>
+          <div class="grad-min" id="gradMinK" hidden>
+            <div class="slider-head">
+              <span class="grad-caption">piso — quem menos investe</span>
+              <span class="slider-value" id="valMinK">100%</span>
+            </div>
+            <input type="range" id="sliderMinK" min="0" max="150" value="100" step="5">
+            <div class="slider-presets" data-target-min="K">
+              <button class="preset-btn" data-pct="0">0%</button>
+              <button class="preset-btn" data-pct="25">25%</button>
+              <button class="preset-btn" data-pct="50">50%</button>
+              <button class="preset-btn" data-pct="75">75%</button>
+              <button class="preset-btn" data-pct="100">100%</button>
+            </div>
+          </div>
+          <button class="year-toggle-btn" id="yearToggleK" data-nut="K" hidden aria-expanded="false">
+            <span class="chevron">▸</span> ajustar corte ano a ano
+          </button>
+          <div class="year-panel" id="yearPanelK" data-nut="K" hidden></div>
+          <p class="n-note">🧪 curva de resposta ao K é estimativa do projeto — não há tabela oficial brasileira de %rendimento por K.</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="control-group">
+        <span class="control-label">O que está sendo reduzido</span>
+        <div class="segmented" id="modoToggle">
+          <button data-modo="dose" class="active">Dose aplicada</button>
+          <button data-modo="teor">Teor no solo</button>
+        </div>
+        <p class="sub-note" id="modoNote"></p>
+      </div>
+
+      <div class="control-group" id="horizonteGroup">
+        <span class="control-label">Horizonte (anos)</span>
+        <div class="segmented" id="horizonteToggle">
+          <button data-ano="1" class="active">1</button>
+          <button data-ano="2">2</button>
+          <button data-ano="3">3</button>
+          <button data-ano="4">4</button>
+          <button data-ano="5">5</button>
+        </div>
+        <p class="sub-note" id="horizonteNote">O slider de cada nutriente vale para todos os anos por padrão. A partir de 2 anos, "ajustar corte ano a ano" (abaixo de cada slider) abre um slider independente por ano — dá pra desenhar qualquer trajetória, inclusive um valor acima de 100% num ano específico, pra testar se o solo mostraria recomposição depois de anos de corte.</p>
+      </div>
+
+      <button class="reset-link" id="resetBtn">↺ redefinir cenário</button>
+
+      <div class="divider"></div>
+      <span class="control-label advanced-title">⚙ Configurações avançadas</span>
+      <div class="advanced-body">
+          <div class="control-group" id="baseDoseGroup">
+            <span class="control-label">Base da dose</span>
+            <div class="segmented" id="baseDoseToggle">
+              <button data-base="oficial" class="active">Manutenção oficial</button>
+              <button data-base="praticada">Praticada (parcial)</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Regra de combinação NPK</span>
+            <div class="segmented" id="regraToggle">
+              <button data-regra="minimo" class="active">Mínimo (Liebig)</button>
+              <button data-regra="multiplicativo">Multiplicativo</button>
+            </div>
+            <p class="sub-note">Mínimo: o nutriente mais limitante manda sozinho — mais defensável. Multiplicativo: as limitações se acumulam — cenário pessimista.</p>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Onde aplicar o corte</span>
+            <div class="segmented" id="escopoModoToggle">
+              <button data-modo="brasil" class="active">Brasil</button>
+              <button data-modo="regioes">Regiões</button>
+              <button data-modo="estados">Estados</button>
+              <button data-modo="municipios">Municípios</button>
+            </div>
+
+            <div class="escopo-box" id="escopoRegioesBox" hidden></div>
+
+            <div class="escopo-box" id="escopoEstadosBox" hidden></div>
+
+            <div class="escopo-box" id="escopoMunicipiosBox" hidden>
+              <input type="text" id="municipioBusca" placeholder="Buscar município...">
+              <div class="municipio-sugestoes" id="municipioSugestoes"></div>
+              <div class="municipio-chips" id="municipioChips"></div>
+              <p class="sub-note">Ou, com este modo ativo, clique direto nos municípios no mapa para adicionar/remover.</p>
+            </div>
+
+            <p class="sub-note" id="escopoResumo">Corte aplicado no Brasil inteiro.</p>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Focar nos municípios que importam</span>
+            <div class="threshold-row">
+              <span class="sub-note" style="white-space:nowrap;">produção mínima (t):</span>
+              <input type="number" id="limiarInput" min="0" step="1000" placeholder="0" value="0">
+            </div>
+            <p class="sub-note">Municípios abaixo do valor ficam esmaecidos no mapa — o resto do Brasil continua visível, só sai do foco visual. Digite 0 para não filtrar.</p>
+            <label class="checkbox-row">
+              <input type="checkbox" id="agregarCheckbox">
+              agregar os esmaecidos por estado (em vez de só esmaecer)
+            </label>
+          </div>
+      </div>
+    </aside>
+
+    <main class="stage">
+      <section class="stat-strip stat-strip-detalhe" id="statStrip"></section>
+      <p class="stat-warn" id="statDivergenciaNota" hidden></p>
+      <p class="stat-warn" id="statCensuraNota" hidden></p>
+      <p class="stat-warn" id="statCurvaSulNota" hidden></p>
+      <p class="aviso-investimento" id="statInvestimentoNota" hidden></p>
+
+      <section class="region-card" id="regionCard"></section>
+
+      <section class="map-panel">
+        <div class="map-toolbar">
+          <div class="view-modes" id="viewModes">
+            <button data-view="dif" class="active">Diferença</button>
+            <button data-view="atual">Atual</button>
+            <button data-view="cenario">Cenário</button>
+          </div>
+          <div class="region-chips">
+            <span class="sub-note region-chips-label">ver de perto:</span>
+            <span id="regionChips" style="display:contents;"></span>
+          </div>
+        </div>
+        <div class="map-wrap">
+          <svg id="map" viewBox="0 0 960 860"></svg>
+          <div class="map-tooltip" id="tooltip"></div>
+          <span class="zoom-hint" id="zoomHint">🔍 scroll para zoom · arraste para navegar</span>
+        </div>
+        <div class="legend-bar">
+          <span id="legendLeft" hidden>−30% ou mais</span>
+          <span class="legend-edit" id="legendLeftEdit" hidden>
+            <input type="number" id="escalaMinInput" step="5"><span>%</span>
+          </span>
+          <span class="legend-edit" id="legendLeftEditAbs" hidden>
+            <input type="number" id="escalaAbsMinInput" step="1"><span>kg/ha</span>
+          </span>
+          <div class="legend-scale dif" id="legendScale"></div>
+          <span id="legendRight" hidden>+15% ou mais</span>
+          <span class="legend-edit" id="legendRightEdit" hidden>
+            <input type="number" id="escalaMaxInput" step="5"><span>%</span>
+          </span>
+          <span class="legend-edit" id="legendRightEditAbs" hidden>
+            <input type="number" id="escalaAbsMaxInput" step="1"><span>kg/ha</span>
+          </span>
+          <span class="legend-note" id="legendNote"></span>
+        </div>
+      </section>
+
+      <section class="map-panel" id="painelConfianca">
+        <div class="map-toolbar">
+          <span class="panel-title"><span class="panel-icon" aria-hidden="true">🧭</span>Confiança do resultado simulado</span>
+          <button class="region-chip" id="toggleConfiancaBtn">ocultar</button>
+        </div>
+        <div id="painelConfiancaBody">
+          <div class="confianca-alerta" id="confiancaAlerta"></div>
+          <div class="map-wrap">
+            <svg id="mapConfianca" viewBox="0 0 960 860"></svg>
+            <div class="map-tooltip" id="tooltipConfianca"></div>
+          </div>
+          <div class="legend-bar">
+            <span>0 — muito frágil</span>
+            <div class="legend-scale confianca"></div>
+            <span id="confiancaLegendMax"></span>
+            <span class="legend-note" id="confiancaLegendNote"></span>
+          </div>
+          <p class="sub-note" style="padding:0 14px 12px;" id="confiancaSubNote"></p>
+        </div>
+      </section>
+
+      <section class="narrator-panel">
+        <span class="narrator-icon" aria-hidden="true">📋</span>
+        <p id="narrator-text">Carregando cenário…</p>
+      </section>
+    </main>
+  </div>
+
+  <p class="footnote">Baseline: IBGE PAM 2024 (tabela 5457). Solo: mapa pedológico IBGE. Método de resposta a P: Embrapa Cerrados CT33 (2016), validado contra a tabela oficial. Curvas de K são estimativa do projeto, sem tabela oficial brasileira equivalente. Regiões: rotuladas pelo pipeline onde há produção acima do limiar; nos demais municípios, herdadas por vizinhança espacial a partir dos centróides (k=7, peso 1/d², corte em 150/400 km) — 329 linhas (0,2% da produção) permanecem sem âncora e são as únicas que usam parâmetro genérico nacional. Ver nota metodológica completa para premissas, fontes e limitações de cada número.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<!-- Carrega dashboard/data/*.json e depois js/infill-regional.js, js/motor_npk.js e js/app.js -->
+<script src="js/carregar-dados.js"></script>
+<script>
+// Só estética: pinta a parte "preenchida" de cada slider (--pct) na cor do
+// nutriente. Observa os rótulos de valor (#valN, #valMinP, ...), que o app.js
+// sempre reescreve quando o slider muda — inclusive por preset ou reset —,
+// então não precisa tocar na lógica do app.
+(function () {
+  function pintar(input) {
+    var min = +input.min || 0, max = +input.max || 100;
+    input.style.setProperty("--pct", ((+input.value - min) / (max - min) * 100) + "%");
+  }
+  function pintarTodos() { document.querySelectorAll('input[type=range]').forEach(pintar); }
+  document.addEventListener("input", function (e) { if (e.target.type === "range") pintar(e.target); });
+  var obs = new MutationObserver(pintarTodos);
+  document.addEventListener("DOMContentLoaded", function () {
+    obs.observe(document.querySelector(".controls"), {subtree: true, childList: true, characterData: true});
+    pintarTodos();
+  });
+})();
+</script>
+</body>
+</html>

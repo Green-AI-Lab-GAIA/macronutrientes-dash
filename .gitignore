@@ -1,0 +1,26 @@
+# Dados brutos grandes (baixar do IBGE, ver dados/README.md)
+dados/brutos/BR_Municipios_2025/*.shp
+dados/brutos/BR_Municipios_2025/*.shx
+dados/brutos/BR_Municipios_2025/*.dbf
+dados/brutos/BR_Municipios_2025/*.prj
+dados/brutos/BR_Municipios_2025/*.cpg
+dados/brutos/solos_ibge/pedo_area.*
+
+# Intermediários pesados do pipeline
+dados/processados/*.geojson
+pipeline/logs/
+
+# Pacote gerado (make pacote)
+dist/
+
+# Python / Node / SO
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+.ipynb_checkpoints/
+.DS_Store
+
+# Mockups/screenshots gerados durante o design
+Claude outputs/

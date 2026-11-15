@@ -1,0 +1,3 @@
+cultura,regiao,n_kg_ha,p2o5_kg_ha,k2o_kg_ha,flag,fonte
+soja,Noroeste de Minas,27.3,106.0,60.3,🔬,"Lacerda et al. (2015), Pesquisa Agropecuária Brasileira 50(9), Fazenda Decisão, Unaí-MG. Médias de 2 safras (2010/11 e 2012/13). N de base (27,3 kg/ha) contraria a recomendação oficial de zero N mineral para soja (01-soja.md) — é justamente o tipo de divergência prática-vs-oficial que a decisão D4 existe para capturar."
+milho,Noroeste de Minas,193.4,114.9,35.9,🔬,"Lacerda et al. (2015), mesma fonte, safra 2011/12, milho de verão (1ª safra) — não separado de safrinha."

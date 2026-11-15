@@ -1,0 +1,4 @@
+nutriente,preco_rs_kg,data_referencia,flag,obs
+N,8.89,2025,✅ derivado de preço Conab,"Via ureia, R$4.000/t (Conab 2025, citado por Correio do Estado) / 45% N."
+P2O5,9.13,2025,🧮 derivado,"Via MAP R$5.725/t (Conab 2025), descontando o valor do N contido no MAP (110 kg N/t) ao preço-ureia do N. Alternativa simples sem desconto de N: R$11,01/kg (superestima)."
+K2O,5.11,2025,✅ derivado de preço Conab,"Via KCl, R$3.066/t (Conab 2025) / 60% K2O."
