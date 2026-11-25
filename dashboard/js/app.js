@@ -86,6 +86,7 @@ let state = {
   escalaPctMin: -90, escalaPctMax: 90, // 3ª rodada, item 1: extremos fixos e editáveis da escala % de diferença
   escalaAbsMin: null, escalaAbsMax: null, // 4ª rodada: escala absoluta (kg/ha) fixa e editável, igual à percentual —
   escalaAbsAuto: true,                    // valor inicial calculado (calcularDefaultEscalaAbs) até o usuário editar
+  confMin: 0, confMax: 100, // 10ª rodada: extremos editáveis da escala do mapa de confiança (padrão 0–100)
 };
 
 // Geometria completa: TODOS os 5.573 municípios têm polígono próprio agora
@@ -210,11 +211,27 @@ function montarEscalasDeCor() {
   // mapa de confiança: rampa semântica vermelho->amarelo->verde (ver o
   // comentário longo junto de .legend-scale.confianca no CSS).
   colorConfianca = d3.scaleLinear()
-    .domain([0, 25, 50, 75, 100])
+    .domain(dominioConfianca())
     .range(p.confianca)
     .interpolate(d3.interpolateLab)
     .clamp(true);
 }
+// 10ª rodada (pedido do usuário): os extremos da escala de confiança são
+// editáveis (state.confMin/confMax, padrão 0–100) pra dar contraste quando o
+// recorte inteiro cai numa faixa estreita (ex.: tudo entre 55 e 80). Os 5
+// degraus da paleta são distribuídos igualmente entre os dois extremos;
+// scores fora da faixa ficam na cor da ponta (clamp). Com escala editada, a
+// mesma cor deixa de querer dizer o mesmo score entre recortes — a nota da
+// legenda avisa isso.
+function dominioConfianca() {
+  const lo = state.confMin, hi = state.confMax;
+  return [0, 0.25, 0.5, 0.75, 1].map(t => lo + t * (hi - lo));
+}
+function escalaConfiancaPadrao() {
+  return state.confMin === 0 && state.confMax === TETO_CONFIANCA;
+}
+let ultimaFaixaConfianca = null; // {lo, hi} do recorte visível, usado por "ajustar ao recorte"
+
 montarEscalasDeCor();
 
 // re-monta as escalas se o SO mudar de tema em tempo real (viewer sem escolha explícita)
@@ -816,15 +833,21 @@ function atualizarLegendaConfianca(calc) {
     if (r.confiancaScore < lo) lo = r.confiancaScore;
     if (r.confiancaScore > hi) hi = r.confiancaScore;
   }
+  ultimaFaixaConfianca = n ? { lo, hi } : null;
+  const escala = escalaConfiancaPadrao()
+    ? `escala padrão 0–${TETO_CONFIANCA} (a mesma cor sempre quer dizer o mesmo score)`
+    : `escala ajustada ${state.confMin}–${state.confMax} (≤${state.confMin} fica todo vermelho, ≥${state.confMax} todo verde; ` +
+      `as cores não são comparáveis com outra escala)`;
   note.textContent = n
-    ? `escala fixa 0–${TETO_CONFIANCA} (a mesma cor sempre quer dizer o mesmo score). Neste recorte: ${lo}–${hi}, mediana aproximada ${Math.round(soma / n)}, em ${n.toLocaleString("pt-BR")} municípios.`
-    : `escala fixa 0–${TETO_CONFIANCA}.`;
+    ? `${escala}. Neste recorte: ${lo}–${hi}, mediana aproximada ${Math.round(soma / n)}, em ${n.toLocaleString("pt-BR")} municípios.`
+    : `${escala}.`;
 }
 
 function atualizarMapaConfianca(calc) {
   if (!paths2) return;
   const cultura = state.cultura;
   const regiaoSet = regiaoAtivaSet(); // mesma restrição visual do mapa principal (item 2)
+  colorConfianca.domain(dominioConfianca());
   atualizarLegendaConfianca(calc);
   paths2.each(function(d) {
     const props = d.properties;
@@ -1737,6 +1760,39 @@ function montarControles() {
     render();
   };
 
+  // 10ª rodada: extremos editáveis da escala do mapa de confiança. Valores
+  // presos em 0–100; se mínimo >= máximo (estado intermediário enquanto o
+  // usuário digita), não aplica — espera um par válido.
+  const confMinInput = document.getElementById("confMinInput");
+  const confMaxInput = document.getElementById("confMaxInput");
+  const limitarConf = v => Math.max(0, Math.min(TETO_CONFIANCA, Math.round(v)));
+  const aplicarConf = (lo, hi) => {
+    if (!(hi > lo)) return;
+    state.confMin = lo; state.confMax = hi;
+    if (document.activeElement !== confMinInput) confMinInput.value = lo;
+    if (document.activeElement !== confMaxInput) confMaxInput.value = hi;
+    if (window.__ultimoResultado) atualizarMapaConfianca(window.__ultimoResultado); else render();
+  };
+  confMinInput.oninput = () => {
+    if (confMinInput.value === "") return;
+    aplicarConf(limitarConf(+confMinInput.value), state.confMax);
+  };
+  confMaxInput.oninput = () => {
+    if (confMaxInput.value === "") return;
+    aplicarConf(state.confMin, limitarConf(+confMaxInput.value));
+  };
+  // ao sair do campo, mostra o valor efetivamente aplicado (desfaz digitação inválida)
+  confMinInput.onblur = () => { confMinInput.value = state.confMin; };
+  confMaxInput.onblur = () => { confMaxInput.value = state.confMax; };
+  document.getElementById("confAjustarBtn").onclick = () => {
+    const f = ultimaFaixaConfianca;
+    if (!f) return;
+    let lo = f.lo, hi = f.hi;
+    if (hi <= lo) { lo = Math.max(0, lo - 5); hi = Math.min(TETO_CONFIANCA, hi + 5); }
+    aplicarConf(lo, hi);
+  };
+  document.getElementById("confResetBtn").onclick = () => aplicarConf(0, TETO_CONFIANCA);
+
   // 4ª rodada: extremos da escala absoluta (kg/ha) editáveis, mesma lógica de
   // sinal da percentual. Digitar em qualquer um dos dois campos "destrava" o
   // valor calculado (escalaAbsAuto=false) — a partir daí o usuário controla,
@@ -2021,12 +2077,14 @@ function montarTextosConfianca() {
     `atribuição de comitê, não medição de campo, e o modelo não tem pH/calagem/alumínio nem componente hídrico em lugar ` +
     `nenhum. Ver METODOLOGIA.md §12.2.`;
 
-  document.getElementById("confiancaLegendMax").textContent =
-    TETO_CONFIANCA + ` — sólido (região calibrada, sem corte que force extrapolação)`;
+  // 10ª rodada: os números das pontas viraram campos editáveis
+  // (#confMinInput/#confMaxInput); aqui fica só o rótulo da ponta verde.
+  document.getElementById("confiancaLegendMax").textContent = `sólido`;
 
   document.getElementById("confiancaSubNote").textContent =
-    `Vermelho = frágil, amarelo = intermediário, verde = sólido; escala fixa 0–${TETO_CONFIANCA}, a mesma cor quer dizer ` +
-    `o mesmo score em qualquer cultura ou recorte. CONTEXTO desconta por: região inferida por vizinhança espacial em vez ` +
+    `Vermelho = frágil, amarelo = intermediário, verde = sólido; escala padrão 0–${TETO_CONFIANCA}, em que a mesma cor ` +
+    `quer dizer o mesmo score em qualquer cultura ou recorte. Os extremos são editáveis nos campos da legenda (ou em ` +
+    `"ajustar ao recorte") pra dar mais contraste quando os scores se concentram numa faixa estreita. CONTEXTO desconta por: região inferida por vizinhança espacial em vez ` +
     `de rotulada pelo pipeline (−2 a −8 conforme a distância da âncora), região sem nenhuma âncora calibrada em 400 km ` +
     `(−12 — são ${genericos.toLocaleString("pt-BR")} linhas, 0,2% da produção, os únicos casos que ainda usam parâmetro ` +
     `genérico nacional), arroz irrigado do Sul, curva de P do Sul fora da faixa validada, "manutenção=exportação" no ` +

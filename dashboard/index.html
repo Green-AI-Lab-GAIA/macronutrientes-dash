@@ -303,9 +303,15 @@
             <div class="map-tooltip" id="tooltipConfianca"></div>
           </div>
           <div class="legend-bar">
-            <span>0 — muito frágil</span>
+            <span class="legend-edit" title="Score que recebe a cor mais vermelha (frágil). Abaixo disso, tudo fica nessa mesma cor.">
+              <input type="number" id="confMinInput" min="0" max="100" step="5" value="0"><span>frágil</span>
+            </span>
             <div class="legend-scale confianca"></div>
-            <span id="confiancaLegendMax"></span>
+            <span class="legend-edit" title="Score que recebe a cor mais verde (sólido). Acima disso, tudo fica nessa mesma cor.">
+              <input type="number" id="confMaxInput" min="0" max="100" step="5" value="100"><span id="confiancaLegendMax"></span>
+            </span>
+            <button class="region-chip" id="confAjustarBtn" title="Usa o menor e o maior score do recorte visível como extremos da escala">ajustar ao recorte</button>
+            <button class="region-chip" id="confResetBtn" title="Volta para a escala padrão 0–100">0–100</button>
             <span class="legend-note" id="confiancaLegendNote"></span>
           </div>
           <p class="sub-note" style="padding:0 14px 12px;" id="confiancaSubNote"></p>
