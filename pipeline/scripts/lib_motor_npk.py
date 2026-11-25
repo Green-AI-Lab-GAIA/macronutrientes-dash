@@ -332,9 +332,10 @@ def simular_trajetoria(estado0: EstadoSolo, params: ParametrosMunicipioCultura,
     efeito_fertilizante_ref_n_kg_ha=None equivale à soja (fbn_zero_mineral):
     Yrel_N sempre 1.
 
-    nc_alvo_p_e_sul: True quando nc_alvo_p veio de nc90_p_sul()/NC90_P_SUL_ALAGADO
-    (região Sul) em vez de nc80/90_mehlich1() — decide se P usa LN10 (90%,
-    CQFS-RS/SC) ou LN5 (80%, CT33). K sempre usa LN10, nas 4 regiões."""
+    nc_alvo_p_e_sul: True quando nc_alvo_p é um ponto de 90% — veio de
+    nc90_p_sul()/NC90_P_SUL_ALAGADO (região Sul) ou de nc90_mehlich1() (alvo
+    90%, algodão; 2026-11, RESPOSTAS B3) — decide se P usa LN10 (90%) ou LN5
+    (80%, NC80 do CT33). K sempre usa LN10, nas 4 regiões."""
     yrel_n = 1.0 if efeito_fertilizante_ref_n_kg_ha is None else \
         yrel_n_do_cenario(cN, ns_kg_ha, efeito_fertilizante_ref_n_kg_ha)
 
