@@ -219,7 +219,9 @@ function ncK(ctcCmolcDm3, ncKOficialCultura = null, regiao = null) {
 // negativo por conta própria — não há motivo pra manter um segundo mecanismo
 // pro mesmo fim, que além disso empurra o estoque pra cima sem razão
 // agronômica quando o corte é pequeno (ver METODOLOGIA.md §3.4).
-function passoAnualSolo(estado, params, doseP2o5KgHa, doseK2oKgHa, producaoAnteriorTHa) {
+// `detalhe` (opcional, 2026-11): objeto que recebe os valores intermediários
+// do passo, para o pop-up de fontes. Não altera nenhum resultado.
+function passoAnualSolo(estado, params, doseP2o5KgHa, doseK2oKgHa, producaoAnteriorTHa, detalhe = null) {
   const ctp = ctpMehlich1(params.argilaPct);
   const exportP = producaoAnteriorTHa * params.exportP2o5KgT;
   const exportK = producaoAnteriorTHa * params.exportK2oKgT;
@@ -227,6 +229,8 @@ function passoAnualSolo(estado, params, doseP2o5KgHa, doseK2oKgHa, producaoAnter
   const deltaPMgDm3 = (doseP2o5KgHa - exportP) / ctp;
   const deltaKCmolc = (doseK2oKgHa - exportK) / 9.4 * 0.01;
   const kAposLixiviacao = estado.kCmolcDm3 * (1 - (params.taxaLixiviacaoK || 0));
+  if (detalhe) Object.assign(detalhe, {ctp, exportP, exportK, deltaPMgDm3, deltaKCmolc, kAposLixiviacao,
+    pAntes: estado.pMgDm3, kAntes: estado.kCmolcDm3, doseP2o5KgHa, doseK2oKgHa, producaoAnteriorTHa});
 
   return {
     pMgDm3: Math.max(estado.pMgDm3 + deltaPMgDm3, 0),
@@ -255,6 +259,29 @@ function efeitoFertilizanteRefN(p) {
   // arroz/cana/algodão: sem Ef documentado, usa a dose de referência bruta
   // como proxy do efeito (aproximação declarada, ver plano §2.4/§2.6).
   return { ns, efeito: p.dose_n_kg_ha || 0 };
+}
+
+// Decomposição do N de referência de uma linha, para o pop-up de fontes
+// (2026-11). Usa as MESMAS funções de efeitoFertilizanteRefN; não é chamada
+// pelo cálculo.
+function detalheN(p) {
+  const out = {metodo: p.metodo_n, mo: p.mo, nsBase: nsDaMateriaOrganica(p.mo), credito: 0};
+  if (p.metodo_n === "fbn_zero_mineral") return Object.assign(out, {ns: out.nsBase, efeito: 0});
+  if (p.metodo_n === "formula_balanco_Nf") {
+    out.credito = creditoNRotacaoMilho(p.regiao, p.tem_soja_no_pam, p.razao_soja_milho);
+    out.razaoSojaMilho = p.razao_soja_milho;
+    out.ns = out.nsBase + out.credito;
+    out.ymaxAtt = p.ymax_att; out.ef = p.ef_n;
+    out.massaPalhada = p.ymax_att / 0.5 * (1 - 0.5);
+    out.ny = 0.014 * p.ymax_att + 0.010 * out.massaPalhada;
+    out.nf = nDemandaBalanco(p.ymax_att, out.ns, p.ef_n);
+  } else {
+    out.ns = out.nsBase;
+    out.doseRef = p.dose_n_kg_ha || 0;
+  }
+  out.efeito = efeitoFertilizanteRefN(p).efeito;
+  out.k = out.efeito + out.ns > 0 ? -Math.log(1 - 0.90) / (out.ns + out.efeito) : 0;
+  return out;
 }
 
 function yrelNDoCenarioMunicipio(p, cN) {
@@ -321,7 +348,9 @@ function multiplicadorNoAno(cBase, decayPtsPorAno, ano) {
 // testar "superávit"/recomposição depois de anos de corte), não só uma reta
 // de queda constante. Em modo='teor' (leitura instantânea, sem trajetória)
 // só o índice 0 de cada array é usado.
-function simularTrajetoria(p, trajN, trajP, trajK, modo, horizonte, regra, baselinePorAno = null) {
+// `rastro` (opcional, 2026-11): objeto que recebe o passo a passo, para o
+// pop-up de fontes. Não altera nenhum resultado.
+function simularTrajetoria(p, trajN, trajP, trajK, modo, horizonte, regra, baselinePorAno = null, rastro = null) {
   // P: CT33/LN5(80%) em geral; CQFS-RS/SC/LN10(90%) na região Sul, exceto
   // algodão (alvo 90% já é uma convenção diferente, sem equivalente CQFS) e
   // exceto arroz (solos alagados têm coluna própria da CQFS, NC fixo — item
@@ -343,6 +372,15 @@ function simularTrajetoria(p, trajN, trajP, trajK, modo, horizonte, regra, basel
   // como §11 já descreve r0_p ("fertilidade inicial, como múltiplo do nível
   // crítico"). Ver METODOLOGIA.md §5.4/§11.
   const ncPotassio = ncK(p.ctc, p.nc_k, p.regiao);
+  if (rastro) {
+    const temNcKCultura = p.nc_k !== null && p.nc_k !== undefined && p.nc_k !== "" && Number(p.nc_k) > 0;
+    Object.assign(rastro, {
+      modo, horizonte, regra, ncAlvo, lnP, ncPotassio,
+      fonteNcP: arrozAlagadoSul ? "sul_alagado" : usaSulP ? "sul" : (p.alvo_p_pct === 90 ? "nc90" : "nc80"),
+      fonteNcK: temNcKCultura ? "cultura" : (p.regiao === "Sul" ? "sul" : "cerrado"),
+      p0: p.r0_p * ncAlvo, k0: p.r0_k * ncPotassio, anos: [],
+    });
+  }
 
   // Item 4 da revisão externa de 3ª rodada (2026-09): a curva Yrel=1-10^(-X/NC)
   // nunca foi checada contra as OUTRAS faixas que a própria CQFS-RS/SC publica
@@ -364,6 +402,8 @@ function simularTrajetoria(p, trajN, trajP, trajK, modo, horizonte, regra, basel
     const cN = trajN[0], cP = trajP[0], cK = trajK[0];
     const yrelN = yrelNDoCenarioMunicipio(p, cN);
     const xP = p.r0_p * ncAlvo * cP;
+    if (rastro) rastro.anos.push({cN, cP, cK, xP, xK: p.r0_k * ncPotassio * cK, yrelN,
+      yrelP: yrelMitscherlich(xP, ncAlvo, lnP), yrelK: yrelMitscherlich(p.r0_k * ncPotassio * cK, ncPotassio, LN10)});
     return {
       yrelN, yrelP: yrelMitscherlich(xP, ncAlvo, lnP),
       yrelK: yrelMitscherlich(p.r0_k * ncPotassio * cK, ncPotassio, LN10),
@@ -389,15 +429,19 @@ function simularTrajetoria(p, trajN, trajP, trajK, modo, horizonte, regra, basel
     const cPAno = trajP[ano];
     const cKAno = trajK[ano];
     yrelN = yrelNDoCenarioMunicipio(p, cNAno);
+    const det = rastro ? {} : null;
     estado = passoAnualSolo(
       estado, params,
       (p.dose_p2o5_kg_ha || 0) * cPAno, (p.dose_k2o_kg_ha || 0) * cKAno,
-      producaoAnteriorTHa,
+      producaoAnteriorTHa, det,
     );
     yrelP = yrelMitscherlich(estado.pMgDm3, ncAlvo, lnP);
     yrelK = yrelMitscherlich(estado.kCmolcDm3, ncPotassio, LN10);
     const combAno = combinarYrel(yrelN, yrelP, yrelK, regra);
     porAno.push(combAno);
+    if (rastro) rastro.anos.push(Object.assign(det, {cN: cNAno, cP: cPAno, cK: cKAno,
+      P: estado.pMgDm3, K: estado.kCmolcDm3, yrelN, yrelP, yrelK, comb: combAno,
+      combBase: baselinePorAno === null ? null : baselinePorAno[ano]}));
     if (baselinePorAno === null) {
       // esta É a trajetória-baseline: sem corte, sem desconto — a produção
       // realimentada é a observada, plana, todo ano (ver comentário acima).
@@ -430,7 +474,9 @@ function simularTrajetoria(p, trajN, trajP, trajK, modo, horizonte, regra, basel
 //     (e o mesmo para P/K) — comportamento idêntico a um corte constante.
 //     Só tem efeito com horizonte > 1 e modo 'dose'.
 // }
-function rodarCenario(p, cenario) {
+// comRastro (2026-11): devolve também `rastro` com o passo a passo da baseline
+// e do cenário e a decomposição do N, para o pop-up de fontes.
+function rodarCenario(p, cenario, comRastro = false) {
   const h = cenario.horizonte;
   const trajN = cenario.trajN || Array(h).fill(cenario.cN);
   const trajP = cenario.trajP || Array(h).fill(cenario.cP);
@@ -439,8 +485,9 @@ function rodarCenario(p, cenario) {
   // trajetória por definição, é o ponto de comparação parado em 100% todo
   // ano. Cenário usa a trajetória da baseline ano a ano pra montar a razão de
   // realimentação.
-  const base = simularTrajetoria(p, Array(h).fill(1), Array(h).fill(1), Array(h).fill(1), cenario.modo, h, cenario.regra, null);
-  const cen = simularTrajetoria(p, trajN, trajP, trajK, cenario.modo, h, cenario.regra, base.porAno);
+  const rastroBase = comRastro ? {} : null, rastroCen = comRastro ? {} : null;
+  const base = simularTrajetoria(p, Array(h).fill(1), Array(h).fill(1), Array(h).fill(1), cenario.modo, h, cenario.regra, null, rastroBase);
+  const cen = simularTrajetoria(p, trajN, trajP, trajK, cenario.modo, h, cenario.regra, base.porAno, rastroCen);
 
   const yrelCenario = combinarYrel(cen.yrelN, cen.yrelP, cen.yrelK, cenario.regra);
   const yrelBaseline = combinarYrel(base.yrelN, base.yrelP, base.yrelK, cenario.regra);
@@ -466,6 +513,9 @@ function rodarCenario(p, cenario) {
   const avisoCurvaSulPFaixaBaixa = !!(cen.avisoCurvaSulPFaixaBaixa || base.avisoCurvaSulPFaixaBaixa);
 
   return {
+    rastro: comRastro ? {base: rastroBase, cen: rastroCen, n: detalheN(p),
+      yrelBaseN: base.yrelN, yrelBaseP: base.yrelP, yrelBaseK: base.yrelK,
+      yrelCenario, yrelBaseline} : undefined,
     razao, razaoN, razaoP, razaoK, censuraMinimo, avisoCurvaSulPFaixaBaixa,
     yrelN: cen.yrelN, yrelP: cen.yrelP, yrelK: cen.yrelK,
     rendKgHaCenario: p.rend_kg_ha * razao,
@@ -480,7 +530,7 @@ if (typeof module !== "undefined") {
     nc80Mehlich1, nc90Mehlich1, nc90PSul, NC90_P_SUL_ALAGADO, ncKSul, ncKCerrado, ctpMehlich1,
     doseCorrecaoP, yrelMitscherlich,
     nsDaMateriaOrganica, nDemandaBalanco, yrelNMitscherlich, yrelNDoCenario,
-    creditoNRotacaoMilho, efeitoFertilizanteRefN, yrelNDoCenarioMunicipio, combinarYrel, ncK,
+    creditoNRotacaoMilho, efeitoFertilizanteRefN, detalheN, yrelNDoCenarioMunicipio, combinarYrel, ncK,
     passoAnualSolo, simularTrajetoria, rodarCenario, multiplicadorNoAno, LN5, LN10,
   };
 }
