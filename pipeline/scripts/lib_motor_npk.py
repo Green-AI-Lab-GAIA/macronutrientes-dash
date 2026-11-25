@@ -74,19 +74,21 @@ def yrel_mitscherlich(nutriente_no_solo: float, nc: float, ln_calibracao: float 
 # --- P no Sul: CQFS-RS/SC tem tabela própria, por classe de argila, calibrada -----
 # em 90% — não a fórmula contínua do Cerrado (CT33, calibrada em 80%). Fonte:
 # Manual de Calagem e Adubação para os Estados do RS e de SC (CQFS-RS/SC),
-# Tabela 5.3 — nível crítico = limite inferior da faixa "Alto" por classe de
-# argila. Classes oficiais e seus NC90 (mg/dm3, Mehlich-1):
-#   classe 1 (argila >60%):    NC90 = 6,1
-#   classe 2 (argila 41-60%):  NC90 = 9,1
-#   classe 3 (argila 21-40%):  NC90 = 12,1
-#   classe 4 (argila <=20%):   NC90 = 21,1
+# 11ª ed. (2016), Tabela 6.4, p. 94 (grupo 2, culturas de grãos) — nível
+# crítico = limite inferior da faixa "Alto" por classe de argila. Atualizado
+# em 2026-11 da 10ª ed. (2004: 6,1/9,1/12,1/21,1), ver METODOLOGIA.md §5.4 e
+# docs/CORRECOES_2026-11.md. Classes oficiais e seus NC90 (mg/dm3, Mehlich-1):
+#   classe 1 (argila >60%):    NC90 = 9,1
+#   classe 2 (argila 41-60%):  NC90 = 12,1
+#   classe 3 (argila 21-40%):  NC90 = 18,1
+#   classe 4 (argila <=20%):   NC90 = 30,1
 # As classes batem exatamente com as 4 âncoras de textura já usadas no projeto
 # (10/25/45/65% de argila representativa) — por isso a tabela abaixo usa essas
 # âncoras diretamente, com interpolação linear PIECEWISE entre pontos
 # conhecidos (não um ajuste linear global — a CQFS não publica uma fórmula
 # contínua, só classes; forçar uma reta única distorceria os pontos do meio).
 _ANCORAS_ARGILA_SUL = [10, 25, 45, 65]
-_NC90_P_SUL = [21.1, 12.1, 9.1, 6.1]
+_NC90_P_SUL = [30.1, 18.1, 12.1, 9.1]
 
 
 def nc90_p_sul(argila_pct: float) -> float:
@@ -102,7 +104,8 @@ def nc90_p_sul(argila_pct: float) -> float:
     return _NC90_P_SUL[-1]
 
 
-# Arroz irrigado do RS/SC: a mesma Tabela 5.3 tem uma coluna "solos alagados",
+# Arroz irrigado do RS/SC: a tabela de P tem uma coluna "solos alagados" (11ª
+# ed. 2016, Tabela 6.6: Alto a partir de 6,1, igual à 10ª ed.),
 # com nível crítico FIXO (não interpolado por argila) — a fonte diz que a
 # diferenciação por argila "é desnecessária para solos alagados devido à
 # predominância de reações de redução que aumentam o pH e a disponibilidade
