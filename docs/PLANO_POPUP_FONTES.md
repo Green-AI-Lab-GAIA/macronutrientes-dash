@@ -1,0 +1,118 @@
+# Plano: pop-up "de onde vem este número" (clique no município)
+
+Especificação fechada com o usuário em 2026-11-25 (sessão de perguntas e respostas).
+Este arquivo é a referência para construir o pop-up. Ele foi escrito antes das
+correções de valores (ver `CORRECOES_2026-11.md`); o pop-up é construído depois delas.
+
+## Objetivo
+
+Ao clicar num município do mapa principal, abrir um pop-up que mostra todas as
+fontes e operações que levaram ao número exibido, para que qualquer pergunta do
+tipo "de onde saiu esse resultado?" tenha resposta com um clique.
+
+## Decisões
+
+### Interação
+- Formato: modal centralizado, largo (~760px), rolagem interna. Fecha com `Esc`,
+  botão ✕ ou clique fora.
+- Só no mapa principal (`#map`) por enquanto. Mapa de confiança não abre pop-up.
+- Clique esquerdo abre o pop-up.
+- Modo "Onde aplicar o corte → Municípios": a seleção de municípios passa a ser
+  `Ctrl+clique` (e `⌘+clique` no Mac); clique simples abre o pop-up.
+- Polígonos agregados por estado (abaixo do limiar, agregação ligada): sem pop-up;
+  o tooltip do agregado avisa "desligue a agregação para ver as fontes do município".
+- Hover/tooltip atual continua igual.
+
+### Conteúdo
+- Estritamente dinâmico: mostra só o que influencia aquele município no filtro
+  atual (cultura, nutrientes alterados, modo dose/teor, horizonte, regra de
+  combinação, degradê, escopo). Muda bastante entre arroz e soja, P e K etc.
+- Etapas que não entram no número: no máximo uma linha curta
+  ("N não alterado: sem efeito neste resultado").
+- Nutriente não alterado que é o limitante na regra do mínimo aparece completo,
+  com selo "limitante, não alterado".
+- Sem seção de confiança/score. Só fontes.
+- Sem texto explicativo: referência direta. Exceção: estimativa do projeto tem
+  uma frase de origem (ver Selos).
+- Resumo de 3 linhas no topo com o resultado (rendimento e produção base →
+  cenário, Δ%).
+- Ordem dos tópicos (seguindo o cálculo):
+  1. Município e produção (rendimento, toneladas, área, ano-base)
+  2. Região produtora atribuída e como foi atribuída
+  3. Solo (textura/argila, CTC, MO, Ef, lixiviação de K)
+  4. Parâmetros de cada nutriente que entra (dose, exportação, nível crítico, r0)
+  5. Curva de resposta e fórmula da redução, por nutriente
+  6. Combinação dos nutrientes (mínimo de Liebig ou multiplicativo)
+  7. Horizonte multi-ano e balanço do estoque (só se horizonte > 1)
+  8. Degradê por investimento (só se ligado)
+- Economia (adubo economizado, receita perdida) fica fora: não entra no número
+  exibido no mapa.
+
+### Fórmulas
+- LaTeX (KaTeX). Forma geral, depois lista de variáveis no formato
+  "símbolo — significado — valor neste município — fonte", depois o resultado.
+- Cada fórmula leva a referência de quem a publicou.
+- Horizonte > 1: fórmula recursiva do balanço + tabela compacta ano a ano
+  (ano, fração aplicada por nutriente, teor no solo, Yrel), cada coluna com fonte.
+- KaTeX via CDN (versão fixa) no GitHub Pages; embutido no `dist/` para
+  funcionar offline.
+
+### Selos (um por item)
+- ✅ oficial — 🔬 pesquisa — 🧪 estimativa do projeto — ⚠ extrapolação.
+- Estimativa do projeto: uma linha, sem link, no formato
+  "🧪 Estimativa do projeto — definida pelo Claude, revisão de 15/10/2026.
+  Base: <o que foi usado, com os autores citados normalmente>".
+- Extrapolação: sempre diz o que está usando para extrapolar. Vizinhança: quais
+  vizinhos (nome), o peso de cada um, o que foi herdado (região, parâmetros) e a
+  fonte de onde o vizinho tira essa informação.
+- Citação de segunda mão: mostrar a cadeia ("Fageria (1998), citado por
+  Guimarães & Stone (2003)") e o nível de leitura das RESPOSTAS
+  (texto lido / secundário / só resumo).
+- "⚠ contestado": item marcado ABERTO nas RESPOSTAS ou contrariado por dados,
+  com a referência do dado que contradiz, sem texto explicativo.
+- "⚠ fonte não verificada": citação que a revisão não encontrou (ex.: NC_K do
+  milho, Melo et al. 1998).
+
+### Fontes
+- Base das citações: `PROJETO/METODOLOGIA.md` (revisão de 15/10/2026) e
+  `PROJETO/RESPOSTAS_origem_dos_numeros_2026-10-15.md`. São a versão mais correta;
+  o `docs/METODOLOGIA.md` do repositório é a cópia antiga de setembro.
+- Se documento e código divergem, o pop-up descreve o que o código faz. (Depois
+  das correções de 2026-11 as divergências conhecidas foram resolvidas; ver
+  `CORRECOES_2026-11.md`.)
+- Catálogo único `dashboard/js/fontes.js`: id → {citação completa (autor, ano,
+  título, tabela/página), URL verificada, selo, nível de leitura}. Cada etapa do
+  cálculo aponta para ids. Pipeline Python não muda por causa do pop-up.
+- Link só para URL oficial verificada. Sem URL: citação por extenso, sem link.
+  Nunca inventar URL.
+- Correção feita em 2026-11 (valor alterado no código): citar
+  `docs/CORRECOES_2026-11.md` quando relevante.
+
+### Rastro do cálculo
+- O motor (`motor_npk.js`) passa a devolver, opcionalmente, o rastro de cada
+  passo com valores intermediários. O pop-up lê esse rastro, não refaz a conta.
+- Nenhum número muda por causa do rastro: rodar `04a_validar_motor.py`, a
+  checagem de calibração (100% em tudo → razão = 1,000000) e a comparação
+  antes/depois de todos os municípios.
+
+### Extrapolação por vizinhança (dados novos)
+- `03b_infill_regiao.py` passa a gravar os 7 vizinhos e seus pesos por linha;
+  regerar `infill_regiao.json`. O mesmo para o índice de investimento herdado
+  (`06_investimento_municipio.py`), se viável sem internet; senão, recalcular a
+  partir do CSV processado.
+
+### Casos especiais
+- Município sem produção da cultura no PAM 2024: só "sem produção de <cultura>
+  no PAM 2024", com link para a tabela 5457 do SIDRA.
+- Município fora da área do corte: fontes do baseline + "fora da área do corte:
+  cenário = baseline".
+
+### Exportar
+- Botão "copiar como texto" (Markdown com todos os números e fontes).
+- Botão "imprimir/PDF" (imprime só o pop-up).
+
+### Escopo
+- Só o repositório `macronutrientes-dash`. Sem versão em inglês por enquanto.
+- Textos fixos da tela com citação antiga são corrigidos (só texto, nenhum número).
+- Commits locais; sem push, sem regerar `dist/` e sem republicar o artifact até
+  o usuário pedir.
