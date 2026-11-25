@@ -56,7 +56,8 @@ TOKEN_TO_ARGILA = {
     "muito arenosa": 10.0,          # variante mais extrema da mesma classe base
     "media": 25.0,
     "media-arenosa": 17.5,          # transicional, média entre 10 e 25
-    "media-argilosa": 35.0,         # transicional, média entre 25 e 45
+    "media-argilosa": 27.5,         # 2026-11: classe SiBCS 20-35% de argila, ponto médio
+                                     # 27,5 (era 35, erro declarado em METODOLOGIA.md §10)
     "argilosa": 45.0,
     "muito argilosa": 65.0,
     "siltosa": 25.0,                # plano §6.1: fórmula é cega a silte; usamos o mesmo
