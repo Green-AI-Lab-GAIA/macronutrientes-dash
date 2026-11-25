@@ -89,7 +89,12 @@ function ncKCerrado(ctcCmolcDm3) {
   // todo município com argila<=10% nesse mesmo valor — com "<", esses
   // municípios caíam no degrau ERRADO (65,5, o mais alto) pro solo mais
   // arenoso do projeto. Item 1, revisão externa de 5ª rodada (2026-09).
-  const mgDm3 = ctcCmolcDm3 <= 4.0 ? 35.5 : 65.5; // ponto médio de cada faixa
+  // 2026-11: acima de CTC 4 usa 51 mg/dm³ (0,130 cmolc), limite inferior da
+  // faixa "Adequado" 51-80, como recomenda RESPOSTAS B13.3 / METODOLOGIA.md §6
+  // (rev. 15/10/2026) — antes era o ponto médio 65,5. Para CTC <= 4 o
+  // documento não define outro valor; segue o ponto médio 35,5 (nenhuma linha
+  // de arroz/algodão da base tem CTC <= 4). Ver docs/CORRECOES_2026-11.md.
+  const mgDm3 = ctcCmolcDm3 <= 4.0 ? 35.5 : 51;
   return mgDm3 / 391;
 }
 
