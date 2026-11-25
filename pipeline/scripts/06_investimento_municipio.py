@@ -282,8 +282,9 @@ def preencher_por_vizinhanca(valores: pd.Series, coords: pd.DataFrame):
     sem = valores.index.difference(com.index)
     origem = pd.Series("oficial", index=valores.index, dtype=object)
     dist = pd.Series(np.nan, index=valores.index, dtype=float)
+    vizinhos: dict[str, list] = {}  # 2026-11: vizinhos usados, para o pop-up de fontes
     if len(sem) == 0 or len(com) == 0:
-        return valores.copy(), origem, dist
+        return valores.copy(), origem, dist, vizinhos
 
     base = coords.reindex(com.index).dropna()
     com = com.reindex(base.index)
@@ -308,7 +309,8 @@ def preencher_por_vizinhanca(valores: pd.Series, coords: pd.DataFrame):
         preenchida.loc[cd] = float(np.sum(w * val_b[ordem]) / np.sum(w))
         origem.loc[cd] = "vizinhanca"
         dist.loc[cd] = float(dd.mean())
-    return preenchida, origem, dist
+        vizinhos[str(cd)] = [[str(base.index[k]), round(float(d[k]), 1)] for k in ordem]
+    return preenchida, origem, dist, vizinhos
 
 
 # --------------------------------------------------------------------------- #
@@ -346,7 +348,7 @@ def main() -> int:
     guarda = area.reindex(idx) < 0.10 * area_pam
     censo_rs_ha[guarda] = np.nan
     print(f"→ guarda temporal: {int(guarda.sum())} municípios tratados como sem dado")
-    censo_rs_ha, origem_censo, dist_censo = preencher_por_vizinhanca(censo_rs_ha, coords)
+    censo_rs_ha, origem_censo, dist_censo, vizinhos_censo = preencher_por_vizinhanca(censo_rs_ha, coords)
 
     partes = {"censo2017": posto_percentual(censo_rs_ha)}
     fontes = ["censo2017"]
@@ -415,6 +417,8 @@ def main() -> int:
     }
     if credito is not None:
         meta["ano_bcb"] = args.ano_bcb
+    (DASHBOARD_DATA / "investimento_vizinhos.json").write_text(
+        json.dumps(vizinhos_censo, separators=(",", ":")), encoding="utf-8")
     meta_path = DASHBOARD_DATA / "investimento_meta.json"
     meta_path.write_text(json.dumps(meta, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"\n✓ {csv_path.relative_to(PROJETO)}  ({len(out)} municípios)")
