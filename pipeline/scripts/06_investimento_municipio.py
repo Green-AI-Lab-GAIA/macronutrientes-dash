@@ -338,6 +338,14 @@ def main() -> int:
 
     insumos = censo[SIDRA_INSUMOS].sum(axis=1, min_count=1).reindex(idx)
     censo_rs_ha = insumos / area
+    # Guarda temporal (METODOLOGIA.md §13.4 / RESPOSTAS B22.3, rev. 15/10/2026):
+    # onde a área de lavoura do Censo 2017 é menos de 10% da área das 5 culturas
+    # na PAM 2024, o R$/ha do Censo não representa a lavoura de hoje — o
+    # município passa a ser tratado como sem dado e herda por vizinhança. A
+    # guarda já estava aplicada na tabela publicada; faltava no script.
+    guarda = area.reindex(idx) < 0.10 * area_pam
+    censo_rs_ha[guarda] = np.nan
+    print(f"→ guarda temporal: {int(guarda.sum())} municípios tratados como sem dado")
     censo_rs_ha, origem_censo, dist_censo = preencher_por_vizinhanca(censo_rs_ha, coords)
 
     partes = {"censo2017": posto_percentual(censo_rs_ha)}
