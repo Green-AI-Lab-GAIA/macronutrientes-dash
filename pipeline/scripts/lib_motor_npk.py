@@ -119,8 +119,17 @@ NC90_P_SUL_ALAGADO = 6.1
 # solos com CTC pH 7,0 <= 5,0, entre 5,1 e 15,0 e > 15,0 cmolc/dm³,
 # respectivamente" (item 5.3.2). Item 9, 3ª rodada de revisão externa
 # (2026-09). Conversão: 1 cmolc K/dm³ = 391 mg/dm³ (massa molar K = 39,1 g/mol).
+# Atualizado em 2026-11 para a 11ª ed. (2016), Tabela 6.9, p. 96: 60/90/120/135
+# mg/dm³ para CTC <= 7,5 / 7,6-15 / 15,1-30 / > 30 (45/60/90 acima são da 10ª ed.).
 def nc_k_sul(ctc_cmolc_dm3: float) -> float:
-    mg_dm3 = 45.0 if ctc_cmolc_dm3 <= 5.0 else (60.0 if ctc_cmolc_dm3 <= 15.0 else 90.0)
+    if ctc_cmolc_dm3 <= 7.5:
+        mg_dm3 = 60.0
+    elif ctc_cmolc_dm3 <= 15.0:
+        mg_dm3 = 90.0
+    elif ctc_cmolc_dm3 <= 30.0:
+        mg_dm3 = 120.0
+    else:
+        mg_dm3 = 135.0
     return mg_dm3 / 391.0
 
 
