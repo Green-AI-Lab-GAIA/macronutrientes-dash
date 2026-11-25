@@ -31,6 +31,18 @@ Formato de saída (compacto, igual ao embutido antes):
 Entrada:  dashboard/data/parametros_dashboard.json
           dashboard/data/brasil_municipios_completo.topojson
 Saída:    dashboard/data/infill_regiao.json
+          dashboard/data/infill_vizinhos.json (2026-11, para o pop-up de fontes)
+            {CD_MUN: {letra cultura: [[CD_MUN vizinho, distância km], ...]}}
+            os K vizinhos efetivamente usados na linha (passada 1 ou 2), em
+            ordem de distância; o peso de cada um é 1/d² e a região de cada
+            vizinho é a que ele carrega em parametros_dashboard.json (passada 1:
+            a da mesma cultura; passada 2: a da cultura de maior produção do
+            vizinho). Linhas sem_ancora não têm vizinhos.
+
+Regra do Sul (2026-11, METODOLOGIA.md §12.2 / RESPOSTAS B19.2): a região "Sul"
+só pode ser herdada por municípios de RS, SC e PR. Para municípios de outras
+UFs, âncoras rotuladas "Sul" são retiradas da busca de vizinhos (nas duas
+passadas) e o k-NN escolhe entre as demais regiões.
 """
 from __future__ import annotations
 
@@ -48,6 +60,8 @@ CORTE_VIZINHANCA_KM = 150.0
 CORTE_MAXIMO_KM = 400.0
 RAIO_TERRA_KM = 6371.0
 GENERICO = "BRASIL_DEFAULT"
+UFS_SUL = {"RS", "SC", "PR"}
+IDX_SUL = REGIOES.index("Sul")
 
 
 def centroides_topojson(caminho) -> dict[str, tuple[float, float]]:
@@ -130,7 +144,15 @@ def main() -> None:
             mun_reg.append(max(nomeadas)[1])
     mun_idx, mun_reg = np.array(mun_idx), np.array(mun_reg)
 
+    def sem_sul(idx, reg, cd):
+        # regra do Sul: fora de RS/SC/PR, âncoras "Sul" não entram na busca
+        if params[cd]["uf"] in UFS_SUL:
+            return idx, reg
+        manter = reg != IDX_SUL
+        return idx[manter], reg[manter]
+
     tabela: dict[str, str] = {}
+    tabela_viz: dict[str, dict[str, list]] = {}
     contagem = collections.Counter()
     for cd, m in params.items():
         partes = []
@@ -138,28 +160,39 @@ def main() -> None:
             c = m["culturas"].get(cul)
             if c is None or c["regiao"] != GENERICO:
                 continue
-            idx_a, reg_a = ancoras[cul]
+            idx_a, reg_a = sem_sul(*ancoras[cul], cd)
             d, ordem = vizinhos(cd, idx_a)
-            d0 = float(d[ordem[0]])
+            # sem âncora nenhuma (ex.: cultura cujas âncoras são todas "Sul",
+            # para município fora de RS/SC/PR) -> segue para a passada 2
+            d0 = float(d[ordem[0]]) if len(ordem) else float("inf")
+            usados = None
             if d0 <= CORTE_MAXIMO_KM:
                 reg = modo_ponderado(d, reg_a, ordem)
                 origem = 1 if d0 <= CORTE_VIZINHANCA_KM else 2
                 dist = d0
+                usados = [(idx_a[k], d[k]) for k in ordem]
             else:
-                dm, ordem_m = vizinhos(cd, mun_idx)
-                dm0 = float(dm[ordem_m[0]])
+                idx_m, reg_m = sem_sul(mun_idx, mun_reg, cd)
+                dm, ordem_m = vizinhos(cd, idx_m)
+                dm0 = float(dm[ordem_m[0]]) if len(ordem_m) else float("inf")
                 if dm0 <= CORTE_MAXIMO_KM:
-                    reg, origem, dist = modo_ponderado(dm, mun_reg, ordem_m), 3, dm0
+                    reg, origem, dist = modo_ponderado(dm, reg_m, ordem_m), 3, dm0
+                    usados = [(idx_m[k], dm[k]) for k in ordem_m]
                 else:
-                    reg, origem, dist = 9, 4, d0
+                    reg, origem, dist = 9, 4, min(d0, 999.0)
             contagem[origem] += 1
             partes.append(f"{LETRA[cul]}{reg}{origem}{min(round(dist), 999):03d}")
+            if usados is not None:
+                tabela_viz.setdefault(cd, {})[LETRA[cul]] = [
+                    [cds[int(i)], round(float(dk), 1)] for i, dk in usados]
         if partes:
             tabela[cd] = "".join(partes)
 
     saida = DASHBOARD_DATA / "infill_regiao.json"
     saida.write_text(json.dumps(tabela, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     nomes = {1: "vizinhanca", 2: "interpolado", 3: "solo_vizinho", 4: "sem_ancora"}
+    (DASHBOARD_DATA / "infill_vizinhos.json").write_text(
+        json.dumps(tabela_viz, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"infill_regiao.json: {len(tabela)} municípios")
     for k in sorted(contagem):
         print(f"  {nomes[k]:<13} {contagem[k]:>6} linhas")
