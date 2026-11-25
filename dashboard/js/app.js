@@ -22,10 +22,10 @@ const LISTA_MUNICIPIOS = Object.entries(PARAMS.municipios)
 function normalizaBusca(s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
 const NOTAS_METODO_N = {
   fbn_zero_mineral: "A soja praticamente não recebe N mineral no Brasil — a fixação biológica (Bradyrhizobium) supre 69–94% do N da planta. Este slider não altera a produção de soja.",
-  formula_balanco_Nf: "N calculado pela fórmula oficial de balanço (Coelho et al. 1992): Nf = (Ny−Ns)/Ef, por município.",
-  tabela_mo_classe_resposta_terras_altas__tabela_sosbai_irrigado: "Dose de referência única (90 kg N/ha); arroz irrigado não tem função de resposta a P/K validada — ver nota metodológica.",
-  tabela_faixa_produtividade_soca__fator_1_1_kg_N_por_t_colmo: "Dose derivada da tabela oficial por faixa de produtividade (IAC Boletim 100), ≈1,1 kg N por tonelada de colmo.",
-  tabela_ct268_375_mais_curva_regional: "Dose de referência de consenso de pesquisa (140 kg N/ha) — não é tabela oficial fechada única.",
+  formula_balanco_Nf: "N calculado pela fórmula oficial de balanço (Coelho 2006, Circular Técnica 78; Coelho et al. 2008): Nf = (Ny−Ns)/Ef, por município.",
+  tabela_mo_classe_resposta_terras_altas__tabela_sosbai_irrigado: "Dose de referência única (90 kg N/ha; Fageria 1998, citado por Guimarães & Stone 2003). No Sul, o P do arroz irrigado usa o nível crítico de solos alagados da CQFS-RS/SC.",
+  tabela_faixa_produtividade_soca__fator_1_1_kg_N_por_t_colmo: "Dose derivada da tabela oficial por faixa de produtividade (IAC Boletim 100, ed. 2022, via Freire et al. 2024), ≈1,1 kg N por tonelada de colmo.",
+  tabela_ct268_375_mais_curva_regional: "Dose interpolada na Tabela 4 do CT375 (Embrapa Algodão) pela produtividade do município (87,5 a 147,5 kg N/ha).",
 };
 
 // horizonte máximo suportado pela UI (também o tamanho fixo dos arrays de
@@ -49,7 +49,7 @@ let state = {
   trajP: Array(HORIZONTE_MAX).fill(100),
   trajK: Array(HORIZONTE_MAX).fill(100),
   yearPanelAberto: {N: false, P: false, K: false}, // painel expandido/recolhido, por nutriente
-  modo: "dose", baseDose: "oficial", horizonte: 1,
+  modo: "dose", horizonte: 1,
   regra: "minimo", view: "dif",
   // 🧪 degradê de corte por investimento (item pedido, 2026-09): quando
   // gradiente=true, os sliders cN/cP/cK deixam de ser "o corte" e passam a
@@ -479,7 +479,7 @@ function calcularConfianca(cultura, c, r, cenarioEfetivo, cd) {
     const malusN = PESO_CONFIANCA.doseNReferencia[c.metodo_n] || 0;
     const desc = c.metodo_n.indexOf("sosbai") >= 0 ? "dose de referência única (90 kg N/ha), sem curva de resposta a N"
       : c.metodo_n.indexOf("soca") >= 0 ? "dose derivada de tabela por faixa, não de fórmula contínua"
-      : "dose de consenso de pesquisa, sem tabela oficial fechada";
+      : "dose interpolada na Tabela 4 do CT375 pela produtividade, sem curva de resposta a N";
     deduz(malusN, "alteracao", "Você cortou N e esta cultura não tem fórmula de N calibrada: " + desc);
   }
 
@@ -1670,15 +1670,9 @@ function montarControles() {
   document.querySelectorAll("#modoToggle button").forEach(btn => btn.onclick = () => {
     state.modo = btn.dataset.modo;
     document.querySelectorAll("#modoToggle button").forEach(b=>b.classList.toggle("active", b===btn));
-    document.getElementById("baseDoseGroup").hidden = state.modo !== "dose";
     document.getElementById("horizonteGroup").hidden = state.modo !== "dose";
     atualizarModoNote();
     atualizarVisibilidadeYearPanel();
-    render();
-  });
-  document.querySelectorAll("#baseDoseToggle button").forEach(btn => btn.onclick = () => {
-    state.baseDose = btn.dataset.base;
-    document.querySelectorAll("#baseDoseToggle button").forEach(b=>b.classList.toggle("active", b===btn));
     render();
   });
   document.querySelectorAll("#horizonteToggle button").forEach(btn => btn.onclick = () => {
