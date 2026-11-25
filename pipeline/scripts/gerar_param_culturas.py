@@ -108,7 +108,7 @@ LINHAS = [
         metodo_n="tabela_faixa_produtividade_soca__fator_1_1_kg_N_por_t_colmo",
         dose_n_manutencao_oficial_kg_ha="",  # depende da produtividade esperada, ver metodo_n
         export_p2o5_kg_t=0.225, export_k2o_kg_t=1.30,
-        nc_k_oficial_cmolc_dm3=0.30,
+        nc_k_oficial_cmolc_dm3=0.15,  # 2026-11: ponto de 90% (era 0,30, ponto de 100%)
         flag_ymax="⚠️ não existe oficialmente — usar percentil de rendimento observado "
                   "por região (plano §2.2)",
         flag_p="⚠️ sem tabela oficial de %rendimento (nem Yrel nem Ymax existem) — "
@@ -144,7 +144,15 @@ LINHAS = [
               "cana. Nunca tinha sido lido pelo pipeline antes desta correção. "
               "Confundidor grave não resolvido aqui: vinhaça entrega K fora do "
               "registro de fertilizante nas áreas de usina de SP — ver "
-              "param_regioes.csv, campo frac_area_vinhaca.",
+              "param_regioes.csv, campo frac_area_vinhaca. "
+              "2026-11: nc_k_oficial passou de 0,30 para 0,15 cmolc/dm³ (1,5 "
+              "mmolc/dm³, topo da faixa 'Baixo' = ponto de 90% de produção "
+              "relativa do Boletim 100; 3,0 é o topo de 'Médio' = 100%), como "
+              "recomenda METODOLOGIA.md §6 / RESPOSTAS B13.2 (rev. 15/10/2026), "
+              "porque o motor calibra K em 90% (LN10). Limites conferidos na "
+              "errata de 2022 do Boletim 100 (Médio 1,6-3,0 inalterado); a tabela "
+              "de cana da edição de 2022 não foi lida (livro pago). Ver "
+              "docs/CORRECOES_2026-11.md.",
     ),
     dict(
         cultura="algodao",
