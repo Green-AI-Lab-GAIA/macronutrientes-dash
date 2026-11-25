@@ -42,7 +42,7 @@ function carregarMotor() {
   return ctx;
 }
 
-function paramsDaLinha(cultura, c) {
+function paramsDaLinha(cultura, c, mun) {
   return {
     cultura,
     argila: c.argila, ctc: c.ctc, mo: c.mo, ef_n: c.ef_n,
@@ -54,8 +54,8 @@ function paramsDaLinha(cultura, c) {
     metodo_n: c.metodo_n, dose_n_kg_ha: c.dose_n,
     regiao: c.regiao,
     tem_soja_no_pam: c.tem_soja,
-    // campos opcionais que correções futuras podem acrescentar
-    razao_soja_milho: c.razao_soja_milho,
+    // igual a razaoSojaNoMunicipio() em app.js (2026-11)
+    razao_soja_milho: (mun.culturas.soja && c.area_ha > 0) ? mun.culturas.soja.area_ha / c.area_ha : 0,
   };
 }
 
@@ -88,7 +88,7 @@ function snapshot(saida) {
     const mun = ctx.PARAMS.municipios[cd];
     for (const cultura in mun.culturas) {
       const c = mun.culturas[cultura];
-      const p = paramsDaLinha(cultura, c);
+      const p = paramsDaLinha(cultura, c, mun);
       const razoes = CENARIOS.map(({cenario}) => ctx.rodarCenario(p, cenario).razao);
       out.linhas[cd + "|" + cultura] = {nm: mun.nm, uf: mun.uf, prod_t: c.prod_t, regiao: c.regiao, r: razoes};
     }
