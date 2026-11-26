@@ -13,6 +13,7 @@ Uso:
 from __future__ import annotations
 
 import json
+import re
 
 from config import DASHBOARD_DATA, RAIZ
 
@@ -31,7 +32,8 @@ DADOS = {
 SCRIPTS_APP = ["js/infill-regional.js", "js/motor_npk.js", "js/app.js", "js/fontes.js", "js/popup-fontes.js"]
 
 TAG_CSS = '<link rel="stylesheet" href="css/estoque-do-solo.css">'
-TAG_LOADER = '<script src="js/carregar-dados.js"></script>'
+# aceita o loader com ou sem "?v=..." (cache-busting, 2026-11)
+RE_LOADER = re.compile(r'<script src="js/carregar-dados\.js(\?v=[^"]*)?"></script>')
 
 
 def ler(caminho) -> str:
@@ -45,9 +47,11 @@ def seguro_para_script(texto: str) -> str:
 
 def main() -> None:
     html = ler(DASH / "index.html")
-    for tag in (TAG_CSS, TAG_LOADER):
-        if tag not in html:
-            raise SystemExit(f"index.html mudou: não achei {tag!r}")
+    if TAG_CSS not in html:
+        raise SystemExit(f"index.html mudou: não achei {TAG_CSS!r}")
+    m_loader = RE_LOADER.search(html)
+    if not m_loader:
+        raise SystemExit("index.html mudou: não achei a tag de js/carregar-dados.js")
 
     css = ler(DASH / "css" / "estoque-do-solo.css")
     html = html.replace(TAG_CSS, f"<style>\n{css}</style>")
@@ -61,7 +65,7 @@ def main() -> None:
               + "\n".join(linhas_dados) + "\n</script>"]
     for src in SCRIPTS_APP:
         blocos.append(f"<script>\n/* {src} */\n{seguro_para_script(ler(DASH / src))}</script>")
-    html = html.replace(TAG_LOADER, "\n".join(blocos))
+    html = html.replace(m_loader.group(0), "\n".join(blocos))
 
     SAIDA.parent.mkdir(parents=True, exist_ok=True)
     SAIDA.write_text(html, encoding="utf-8")

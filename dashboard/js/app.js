@@ -116,7 +116,11 @@ const gMap = svg.append("g").attr("class", "map-layer");
 // transformação — zoomToRegion/resetZoom chamam zoom.transform (não
 // gMap.attr("transform") direto), senão um scroll do usuário depois de um
 // zoom de região "esquece" onde o botão deixou o mapa e pula de volta.
+// clickDistance (2026-11): sem tolerância, qualquer tremida de 1 px entre
+// apertar e soltar o botão vira "arrasto" e o d3.zoom engole o clique — o
+// pop-up de fontes não abria. 6 px separa clique de arrasto.
 const zoomBehavior = d3.zoom()
+  .clickDistance(6)
   .scaleExtent([1, 20])
   .translateExtent([[-MAP_W*0.5, -MAP_H*0.5], [MAP_W*1.5, MAP_H*1.5]])
   .on("zoom", (event) => gMap.attr("transform", event.transform));

@@ -40,6 +40,8 @@
     INFILL_VIZINHOS: "data/infill_vizinhos.json",           // 03b_infill_regiao.py (2026-11)
     INVESTIMENTO_HERANCA: "data/investimento_heranca.json", // 06b_investimento_heranca.py (2026-11)
   };
+  // Muda a cada versão publicada: força o navegador a baixar JS/JSON novos.
+  const VERSAO = "2026-11-26";
   const SCRIPTS_APP = ["js/infill-regional.js", "js/motor_npk.js", "js/app.js", "js/fontes.js", "js/popup-fontes.js"];
 
   function mostrarErro(msg) {
@@ -55,7 +57,7 @@
   function carregarScript(src) {
     return new Promise((ok, falha) => {
       const s = document.createElement("script");
-      s.src = src;
+      s.src = src + "?v=" + VERSAO; // evita o navegador usar JS antigo do cache
       s.async = false;
       s.onload = ok;
       s.onerror = () => falha(new Error("falhou " + src));
@@ -70,7 +72,7 @@
 
   Promise.all(
     Object.entries(ARQUIVOS).map(([nome, url]) =>
-      fetch(url).then((r) => {
+      fetch(url + "?v=" + VERSAO).then((r) => {
         if (!r.ok) throw new Error(url + " HTTP " + r.status);
         return r.json();
       }).then((json) => { window[nome] = json; })
