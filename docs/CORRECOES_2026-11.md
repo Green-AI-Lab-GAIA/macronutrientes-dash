@@ -45,7 +45,7 @@ As maiores mudanças:
   menos limitante, N passa a ser o mínimo de Liebig).
 - Milho, N −50%, 1 ano: −7,1% → −6,4% (item 7).
 
-## Escolhas feitas na implementação (para confirmar)
+## Escolhas feitas na implementação (confirmadas pelo usuário em 2026-11-26)
 
 - **Item 2, convenção do número.** O código sempre usou o início da faixa "Alto"
   (ex.: 21,1 em 2004). Mantida a convenção: 30,1 / 18,1 / 12,1 / 9,1. O manual de
@@ -76,11 +76,22 @@ As maiores mudanças:
 - Média de 3 anos para Ymax_att e dose (RESPOSTAS B21: sem especificação).
 - N da cana acima de 140 t (160 ou 140): sem efeito, o Ymax_att máximo é 90 t/ha.
 - §3.3 × §3.5 do METODOLOGIA (modo dose com horizonte 1): o §3.3 diz "sem
-  balanço", o §3.5 e o código fazem um passo de balanço. Código mantido; decisão
-  pendente com o usuário.
+  balanço", o §3.5 e o código fazem um passo de balanço. Código mantido (decisão
+  do usuário em 2026-11-26).
+
+## Decisões do usuário em 2026-11-26
+
+- Manter as escolhas acima (itens 2, 4, 5, 7 e 8).
+- Não rodar de novo o `06_investimento_municipio.py` só para nomear os vizinhos do
+  investimento herdado.
+- Não alterar o METODOLOGIA: as frases "o código ainda usa X" ficam; este arquivo
+  registra a correção.
+- Não atualizar as cópias antigas em `PROJETO/` (`estoque-do-solo/`,
+  `estoque-do-solo-ingles/`, `dash/`); `macronutrientes-dash` é a versão viva.
 
 ## Não sincronizado
 
 As cópias `PROJETO/estoque-do-solo/`, `PROJETO/estoque-do-solo-ingles/`,
-`PROJETO/dash/` e `PROJETO/pipeline/` não foram alteradas. O `dist/` não foi
-regerado e o artifact publicado não foi atualizado.
+`PROJETO/dash/` e `PROJETO/pipeline/` não foram alteradas. O `dist/` foi regerado
+em 2026-11-26 (a versão de 25/09 ficou em `dist/estoque-do-solo_backup_2026-09-25.html`);
+push e artifact publicado ficam para depois da revisão local do usuário.

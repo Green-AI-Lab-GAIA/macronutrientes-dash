@@ -320,12 +320,6 @@
   <p class="footnote">Baseline: IBGE PAM 2024 (tabela 5457). Solo: mapa pedológico IBGE. Método de resposta a P: Embrapa Cerrados CT33 (2016), validado contra a tabela oficial. Curvas de K são estimativa do projeto, sem tabela oficial brasileira equivalente. Regiões: rotuladas pelo pipeline onde há produção acima do limiar; nos demais municípios, herdadas por vizinhança espacial a partir dos centróides (k=7, peso 1/d², corte em 150/400 km) — 329 linhas (0,2% da produção) permanecem sem âncora e são as únicas que usam parâmetro genérico nacional. Ver nota metodológica completa para premissas, fontes e limitações de cada número.</p>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
-<!-- KaTeX (2026-11): fórmulas do pop-up de fontes, renderizadas como MathML (sem CSS/fontes extras) -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<!-- Carrega dashboard/data/*.json e depois js/infill-regional.js, js/motor_npk.js e js/app.js -->
-<script src="js/carregar-dados.js"></script>
 <!-- Pop-up "de onde vem este número" (2026-11, docs/PLANO_POPUP_FONTES.md) -->
 <div class="fontes-overlay" id="fontesOverlay" hidden>
   <div class="fontes-modal" role="dialog" aria-modal="true" aria-labelledby="fontesTitulo">
@@ -343,6 +337,13 @@
     <div class="fontes-corpo" id="fontesCorpo"></div>
   </div>
 </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<!-- KaTeX (2026-11): fórmulas do pop-up de fontes, renderizadas como MathML (sem CSS/fontes extras) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<!-- Carrega dashboard/data/*.json e depois js/infill-regional.js, js/motor_npk.js e js/app.js -->
+<script src="js/carregar-dados.js"></script>
 <script>
 // Só estética: pinta a parte "preenchida" de cada slider (--pct) na cor do
 // nutriente. Observa os rótulos de valor (#valN, #valMinP, ...), que o app.js
