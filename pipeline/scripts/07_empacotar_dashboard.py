@@ -31,7 +31,8 @@ DADOS = {
 }
 SCRIPTS_APP = ["js/infill-regional.js", "js/motor_npk.js", "js/app.js", "js/fontes.js", "js/popup-fontes.js"]
 
-TAG_CSS = '<link rel="stylesheet" href="css/estoque-do-solo.css">'
+# aceita o CSS com ou sem "?v=..." (cache-busting, 2026-11)
+RE_CSS = re.compile(r'<link rel="stylesheet" href="css/estoque-do-solo\.css(\?v=[^"]*)?">')
 # aceita o loader com ou sem "?v=..." (cache-busting, 2026-11)
 RE_LOADER = re.compile(r'<script src="js/carregar-dados\.js(\?v=[^"]*)?"></script>')
 
@@ -47,14 +48,15 @@ def seguro_para_script(texto: str) -> str:
 
 def main() -> None:
     html = ler(DASH / "index.html")
-    if TAG_CSS not in html:
-        raise SystemExit(f"index.html mudou: não achei {TAG_CSS!r}")
+    m_css = RE_CSS.search(html)
+    if not m_css:
+        raise SystemExit("index.html mudou: não achei a tag de css/estoque-do-solo.css")
     m_loader = RE_LOADER.search(html)
     if not m_loader:
         raise SystemExit("index.html mudou: não achei a tag de js/carregar-dados.js")
 
     css = ler(DASH / "css" / "estoque-do-solo.css")
-    html = html.replace(TAG_CSS, f"<style>\n{css}</style>")
+    html = html.replace(m_css.group(0), f"<style>\n{css}</style>")
 
     linhas_dados = []
     for nome, arquivo in DADOS.items():
