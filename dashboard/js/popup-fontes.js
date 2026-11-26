@@ -420,22 +420,22 @@
     }
     return "<code>" + esc(tex) + "</code>";
   }
-  function fonteHtml(id) {
+  function fonteHtml(id, extra = "") {
     const f = FONTES[id];
     if (!f) return "";
-    if (jaCitadas.has(id)) return `<li class="fonte fonte-repetida">${esc(curta(id))}</li>`;
+    if (jaCitadas.has(id)) return `<li class="fonte fonte-repetida">${esc(curta(id))}${extra}</li>`;
     jaCitadas.add(id);
     if (f.est !== undefined) {
       const base = (f.base || []).map(b => fonteHtml(b)).join("");
       return `<li class="fonte est"><span class="selo selo-estimativa">🧪</span> <b>${esc(f.origem || ORIGEM_CLAUDE)}</b> ${esc(f.est)}` +
         (f.secao ? ` <span class="fonte-sec">METODOLOGIA ${esc(f.secao)}</span>` : "") +
-        (f.correcao ? ` <span class="fonte-sec">correção 2026-11, ${esc(f.correcao)}</span>` : "") +
+        (f.correcao ? ` <span class="fonte-sec">correção 2026-11, ${esc(f.correcao)}</span>` : "") + extra +
         (base ? `<ul class="fontes-base">${base}</ul>` : "") + "</li>";
     }
     const link = f.url ? ` <a href="${esc(f.url)}" target="_blank" rel="noopener">abrir fonte ↗</a>` : "";
     const lido = f.lido ? ` <span class="fonte-lido">${esc(f.lido === "texto" ? "texto lido" : f.lido)}${f.via ? " — " + esc(f.via) : ""}</span>` : "";
     const nv = f.naoVerificada ? ` <span class="selo selo-extrapolacao">⚠ fonte não verificada</span>` : "";
-    return `<li class="fonte">${esc(f.cit)}${nv}${lido}${link}</li>`;
+    return `<li class="fonte">${esc(f.cit)}${nv}${lido}${link}${extra}</li>`;
   }
   function seloHtml(s) {
     if (!s || !SELOS[s]) return "";
@@ -457,10 +457,18 @@
     }
     if (it.nota) h += `<p class="fitem-nota">${esc(it.nota)}</p>`;
     const ids = coletarFontes(it);
-    if (ids.length) h += `<ul class="fitem-fontes">${ids.map(fonteHtml).join("")}</ul>`;
-    if (it.contestado && CONTESTADOS[it.contestado]) {
-      const k = CONTESTADOS[it.contestado];
-      h += `<div class="fitem-contestado"><span class="selo selo-extrapolacao">⚠ contestado</span> ${esc(k.txt)}<ul class="fitem-fontes">${k.fontes.map(fonteHtml).join("")}</ul></div>`;
+    // Contestado (2026-11, pedido do usuário): só um "(C)" clicável depois da
+    // fonte; o aviso com os motivos e as referências abre ao clicar.
+    const k = it.contestado && CONTESTADOS[it.contestado];
+    const idC = k ? "c" + (++contadorC) : null;
+    const botaoC = k ? ` <button type="button" class="botao-c" data-alvo="${idC}" aria-expanded="false" title="Premissa contestada: clique para ver os motivos">(C)</button>` : "";
+    if (ids.length) {
+      h += `<ul class="fitem-fontes">${ids.map((id, i) => fonteHtml(id, i === ids.length - 1 ? botaoC : "")).join("")}</ul>`;
+    } else if (k) {
+      h += `<p class="fitem-nota">${botaoC}</p>`;
+    }
+    if (k) {
+      h += `<div class="fitem-contestado" id="${idC}" hidden><b>Premissa contestada.</b> ${esc(k.txt)}<ul class="fitem-fontes">${k.fontes.map(i => fonteHtml(i)).join("")}</ul></div>`;
     }
     return h + "</li>";
   }
@@ -474,11 +482,13 @@
     ids.forEach(i => { const f = FONTES[i]; if (f && f.base) f.base.forEach(b => naBase.add(b)); });
     return ids.filter(i => !naBase.has(i));
   }
+  let contadorC = 0;
   function modeloHtml(m) {
     jaCitadas = new Set();
+    contadorC = 0;
     let h = `<div class="fontes-resumo">${m.resumo.map(l => `<p>${esc(l)}</p>`).join("")}</div>`;
     if (m.conferido === false) h += `<p class="fitem-contestado">Aviso: o número recalculado aqui difere do mapa. Recarregue a página.</p>`;
-    h += `<p class="fontes-legenda">${Object.values(SELOS).map(s => s.ic + " " + s.txt).join(" · ")} · ⚠ contestado = premissa com dado que a contradiz</p>`;
+    h += `<p class="fontes-legenda">${Object.values(SELOS).map(s => s.ic + " " + s.txt).join(" · ")} · (C) = premissa contestada, clique para ver os motivos</p>`;
     for (const s of m.secoes) h += `<section class="fsecao"><h3>${esc(s.titulo)}</h3><ul class="fitens">${s.itens.map(itemHtml).join("")}</ul></section>`;
     h += `<p class="fontes-rodape">Gerado pelo painel Estoque do Solo a partir do próprio cálculo do mapa. Fontes: METODOLOGIA.md (revisão de 15/10/2026), RESPOSTAS_origem_dos_numeros_2026-10-15.md e docs/CORRECOES_2026-11.md.</p>`;
     return h;
@@ -518,7 +528,7 @@
         if (ids.length) { L.push("  - Fontes:"); ids.forEach(i => L.push(...fonteMd(i, 2))); }
         if (it.contestado && CONTESTADOS[it.contestado]) {
           const k = CONTESTADOS[it.contestado];
-          L.push(`  - ⚠ Contestado: ${k.txt}`);
+          L.push(`  - (C) Premissa contestada: ${k.txt}`);
           k.fontes.forEach(i => L.push(...fonteMd(i, 2)));
         }
       }
@@ -548,6 +558,15 @@
     if (focoAntes && focoAntes.focus) focoAntes.focus();
   }
   overlay.addEventListener("click", e => { if (e.target === overlay) fechar(); });
+  // (C): abre/fecha o aviso de premissa contestada
+  document.getElementById("fontesCorpo").addEventListener("click", e => {
+    const b = e.target.closest(".botao-c");
+    if (!b) return;
+    const alvo = document.getElementById(b.dataset.alvo);
+    if (!alvo) return;
+    alvo.hidden = !alvo.hidden;
+    b.setAttribute("aria-expanded", String(!alvo.hidden));
+  });
   document.getElementById("fontesFechar").onclick = fechar;
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !overlay.hidden) fechar(); });
   document.getElementById("fontesImprimir").onclick = () => window.print();
