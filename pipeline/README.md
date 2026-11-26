@@ -24,10 +24,13 @@ Rode da raiz com `make pipeline` / `make pipeline-offline`, ou script a script
 | 8 | `gerar_param_doses_regiao.py` | C.6 | idem | `param_doses_regiao.csv` |
 | 9 | `03_municipios_regiao.py` | C.1 | baseline + UF do shapefile | `municipios_regiao.csv` |
 | 10 | `05_montar_parametros_dashboard.py` | D | tudo acima | `municipio_cultura_parametros.{csv,parquet}`, `dashboard/data/parametros_dashboard.json` |
-| 11 | `03b_infill_regiao.py` | C.1b | `parametros_dashboard.json` + malha | `dashboard/data/infill_regiao.json` |
+| 11 | `03b_infill_regiao.py` | C.1b | `parametros_dashboard.json` + malha | `dashboard/data/infill_regiao.json`, `infill_vizinhos.json` |
 | 12 | `06_investimento_municipio.py` | C.7 | SIDRA 6900/6881 e BCB SICOR (online) | `investimento_municipio.csv`, `dashboard/data/investimento_*.json` |
+| 12b | `06b_investimento_heranca.py` | C.7b | `investimento_municipio.csv` | `dashboard/data/investimento_heranca.json` (pop-up de fontes) |
 | 13 | `04a_validar_motor.py` | teste | `lib_motor_npk.py` | sai com erro se o motor divergir do documento oficial |
 | 14 | `04b_checar_trajetoria.py` | teste | `param_*.csv` | sanidade da trajetória plurianual |
+| 14b | `04c_paridade_js_py.py` | teste | `lib_motor_npk.py` + `motor_npk.js` (via node) | sai com erro se JS e Python divergirem |
+| 14c | `08_snapshot_cenarios.js` | teste | `dashboard/js` + `dashboard/data` (node) | razão de todas as linhas em 14 cenários; checa calibração e compara dois snapshots |
 | 15 | `07_empacotar_dashboard.py` | F | `dashboard/` | `dist/estoque-do-solo.html` |
 
 `lib_motor_npk.py` (Python) e `dashboard/js/motor_npk.js` (navegador) implementam o
@@ -43,6 +46,13 @@ relevantes + resto da UF). O painel atual não usa; fica só como histórico.
 - `06_investimento_municipio.py`: internet (API SIDRA do IBGE; BCB SICOR opcional,
   `--sem-bcb` para pular).
 - `02_solo_por_municipio.py`: `rasterio`, e o shapefile de solos (~1 GB).
+
+## Correções de 2026-11
+
+O código foi alinhado à METODOLOGIA revisada em 15/10/2026; cada mudança, valor
+antigo e novo, commit e impacto medido estão em `docs/CORRECOES_2026-11.md`.
+Os scripts 02 e 05 rodam no ambiente com `pyogrio`/`rasterio` (ex.: conda) e
+precisam de `ESTOQUE_DADOS_BRUTOS` apontando para a pasta com os shapefiles.
 
 ## Reprodutibilidade
 
