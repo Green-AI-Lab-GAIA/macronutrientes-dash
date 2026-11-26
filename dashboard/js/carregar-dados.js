@@ -11,6 +11,8 @@
      INVESTIMENTO       investimento_municipio.json           06_investimento_municipio.py
      INVESTIMENTO_META  investimento_meta.json                06_investimento_municipio.py
      INFILL_REGIAO      infill_regiao.json                    03b_infill_regiao.py
+     INFILL_VIZINHOS    infill_vizinhos.json                  03b_infill_regiao.py (pop-up de fontes)
+     INVESTIMENTO_HERANCA investimento_heranca.json           06b_investimento_heranca.py (pop-up de fontes)
 
    INVESTIMENTO (11ª rodada, 2026-09), formato compacto:
        INVESTIMENTO[CD_MUN] = [scoreBrasil, scoreRegiao, origem]
@@ -35,8 +37,10 @@
     INVESTIMENTO: "data/investimento_municipio.json",
     INVESTIMENTO_META: "data/investimento_meta.json",
     INFILL_REGIAO: "data/infill_regiao.json",
+    INFILL_VIZINHOS: "data/infill_vizinhos.json",           // 03b_infill_regiao.py (2026-11)
+    INVESTIMENTO_HERANCA: "data/investimento_heranca.json", // 06b_investimento_heranca.py (2026-11)
   };
-  const SCRIPTS_APP = ["js/infill-regional.js", "js/motor_npk.js", "js/app.js"];
+  const SCRIPTS_APP = ["js/infill-regional.js", "js/motor_npk.js", "js/app.js", "js/fontes.js", "js/popup-fontes.js"];
 
   function mostrarErro(msg) {
     const alvo = document.getElementById("narrator-text");

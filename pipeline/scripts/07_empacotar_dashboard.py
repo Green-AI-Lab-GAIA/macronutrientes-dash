@@ -25,8 +25,10 @@ DADOS = {
     "INVESTIMENTO": "investimento_municipio.json",
     "INVESTIMENTO_META": "investimento_meta.json",
     "INFILL_REGIAO": "infill_regiao.json",
+    "INFILL_VIZINHOS": "infill_vizinhos.json",
+    "INVESTIMENTO_HERANCA": "investimento_heranca.json",
 }
-SCRIPTS_APP = ["js/infill-regional.js", "js/motor_npk.js", "js/app.js"]
+SCRIPTS_APP = ["js/infill-regional.js", "js/motor_npk.js", "js/app.js", "js/fontes.js", "js/popup-fontes.js"]
 
 TAG_CSS = '<link rel="stylesheet" href="css/estoque-do-solo.css">'
 TAG_LOADER = '<script src="js/carregar-dados.js"></script>'

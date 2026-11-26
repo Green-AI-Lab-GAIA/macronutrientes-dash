@@ -56,6 +56,11 @@ tipo "de onde saiu esse resultado?" tenha resposta com um clique.
   (ano, fração aplicada por nutriente, teor no solo, Yrel), cada coluna com fonte.
 - KaTeX via CDN (versão fixa) no GitHub Pages; embutido no `dist/` para
   funcionar offline.
+  - Implementado (2026-11): KaTeX 0.16.9 do cdnjs, com saída MathML (o navegador
+    desenha a fórmula; não precisa de CSS nem de fontes). O `dist/` carrega o
+    KaTeX do mesmo CDN, como já faz com d3 e topojson; sem internet, o pop-up
+    mostra a fórmula em texto LaTeX. Embutir as três bibliotecas no `dist/`
+    fica como pendência, se o uso offline for necessário.
 
 ### Selos (um por item)
 - ✅ oficial — 🔬 pesquisa — 🧪 estimativa do projeto — ⚠ extrapolação.
@@ -100,6 +105,12 @@ tipo "de onde saiu esse resultado?" tenha resposta com um clique.
   regerar `infill_regiao.json`. O mesmo para o índice de investimento herdado
   (`06_investimento_municipio.py`), se viável sem internet; senão, recalcular a
   partir do CSV processado.
+  - Implementado (2026-11): `infill_vizinhos.json` (03b). No investimento, a
+    reconstrução offline dos vizinhos não reproduziu os valores publicados (a
+    tabela veio de uma versão anterior do script); o pop-up mostra o método e a
+    distância média publicada (`investimento_heranca.json`, 06b). O 06 passa a
+    gravar `investimento_vizinhos.json` quando for rodado de novo (precisa de
+    internet).
 
 ### Casos especiais
 - Município sem produção da cultura no PAM 2024: só "sem produção de <cultura>

@@ -649,9 +649,11 @@ function razaoSojaNoMunicipio(mun, c) {
 }
 
 /* ---------- cálculo de cenário por município, para a cultura ativa ------- */
-function calcularResultados() {
-  const cultura = state.cultura;
-  const cenario = {
+// Cenário global montado a partir dos sliders (o mesmo para todos os
+// municípios; o degradê e o escopo são aplicados por linha). Extraído em
+// 2026-11 para o pop-up de fontes usar exatamente a mesma montagem.
+function montarCenarioGlobal() {
+  return {
     cN: state.cN / 100, cP: state.cP / 100, cK: state.cK / 100,
     modo: state.modo, regra: state.regra, horizonte: state.horizonte,
     trajN: state.trajN.slice(0, state.horizonte).map(v => v / 100),
@@ -663,6 +665,41 @@ function calcularResultados() {
     trajMinP: state.trajMinP.slice(0, state.horizonte).map(v => v / 100),
     trajMinK: state.trajMinK.slice(0, state.horizonte).map(v => v / 100),
   };
+}
+
+// Cenário efetivo de uma linha: degradê por investimento dentro do escopo do
+// corte; fora do escopo, tudo em 100% (= baseline).
+function cenarioEfetivoDaLinha(cd, cortarAqui, cenario) {
+  return cortarAqui ? cenarioDoMunicipio(cd, cenario)
+    : {cN:1, cP:1, cK:1, modo: state.modo, regra: state.regra, horizonte: state.horizonte,
+       trajN: Array(state.horizonte).fill(1), trajP: Array(state.horizonte).fill(1), trajK: Array(state.horizonte).fill(1)};
+}
+
+// Parâmetros do motor para uma linha município × cultura (mesmo objeto que o
+// motor recebe no mapa).
+function montarParamsLinha(cultura, mun, c) {
+  return {
+      cultura, // item 15 (3ª rodada): NC de P fixo p/ arroz alagado no Sul
+      argila: c.argila, ctc: c.ctc, mo: c.mo, ef_n: c.ef_n,
+      taxa_lixiviacao_k: c.taxa_lix_k,
+      ymax_att: c.ymax_att, rend_kg_ha: c.rend_kg_ha, prod_t: c.prod_t,
+      r0_p: c.r0_p, r0_k: c.r0_k, nc_k: c.nc_k, alvo_p_pct: c.alvo_p_pct,
+      export_p2o5: c.export_p2o5, export_k2o: c.export_k2o,
+      dose_p2o5_kg_ha: c.dose_p2o5, dose_k2o_kg_ha: c.dose_k2o,
+      metodo_n: c.metodo_n, dose_n_kg_ha: c.dose_n,
+      regiao: c.regiao, // itens 3/5/9/10/15 da revisão externa: P e K no Sul
+                        // (CQFS-RS/SC), crédito de N soja->milho por região
+      tem_soja_no_pam: c.tem_soja, // item 8 (3ª rodada): só credita N se o
+                                   // município tem soja de verdade no PAM
+      // 2026-11: crédito de N soja->milho proporcional à área (motor_npk.js,
+      // creditoNRotacaoMilho) — área de soja ÷ área desta cultura no município
+      razao_soja_milho: razaoSojaNoMunicipio(mun, c),
+  };
+}
+
+function calcularResultados() {
+  const cultura = state.cultura;
+  const cenario = montarCenarioGlobal();
   const limiar = state.limiarT;
   const resultados = {}; // CD_MUN -> {razao, rendKgHaCenario, prodTCenario, ...}
   let totalProdBaseline = 0, totalProdCenario = 0, totalAreaBaseline = 0;
@@ -694,27 +731,8 @@ function calcularResultados() {
     // revisão externa de 3ª rodada (2026-09): cana num município do "Sul"
     // (definido só p/ arroz/soja/milho) não deve herdar a régua do Sul.
     const cortarAqui = estaNoEscopo(cd, mun, c);
-    const cenarioEfetivo = cortarAqui ? cenarioDoMunicipio(cd, cenario)
-      : {cN:1, cP:1, cK:1, modo: state.modo, regra: state.regra, horizonte: state.horizonte,
-         trajN: Array(state.horizonte).fill(1), trajP: Array(state.horizonte).fill(1), trajK: Array(state.horizonte).fill(1)};
-
-    const p = {
-      cultura, // item 15 (3ª rodada): NC de P fixo p/ arroz alagado no Sul
-      argila: c.argila, ctc: c.ctc, mo: c.mo, ef_n: c.ef_n,
-      taxa_lixiviacao_k: c.taxa_lix_k,
-      ymax_att: c.ymax_att, rend_kg_ha: c.rend_kg_ha, prod_t: c.prod_t,
-      r0_p: c.r0_p, r0_k: c.r0_k, nc_k: c.nc_k, alvo_p_pct: c.alvo_p_pct,
-      export_p2o5: c.export_p2o5, export_k2o: c.export_k2o,
-      dose_p2o5_kg_ha: c.dose_p2o5, dose_k2o_kg_ha: c.dose_k2o,
-      metodo_n: c.metodo_n, dose_n_kg_ha: c.dose_n,
-      regiao: c.regiao, // itens 3/5/9/10/15 da revisão externa: P e K no Sul
-                        // (CQFS-RS/SC), crédito de N soja->milho por região
-      tem_soja_no_pam: c.tem_soja, // item 8 (3ª rodada): só credita N se o
-                                   // município tem soja de verdade no PAM
-      // 2026-11: crédito de N soja->milho proporcional à área (motor_npk.js,
-      // creditoNRotacaoMilho) — área de soja ÷ área desta cultura no município
-      razao_soja_milho: razaoSojaNoMunicipio(mun, c),
-    };
+    const cenarioEfetivo = cenarioEfetivoDaLinha(cd, cortarAqui, cenario);
+    const p = montarParamsLinha(cultura, mun, c);
     const r = rodarCenario(p, cenarioEfetivo);
     const conf = calcularConfianca(cultura, c, r, cenarioEfetivo, cd);
     r.confiancaScore = conf.score;
@@ -966,9 +984,17 @@ function onHover(event, d) {
 // item pedido (2026-09): no modo de escopo "municípios", clicar num município
 // do mapa alterna sua presença em state.escopoMunicipios — atalho pro clique
 // substituir a busca por texto quando o usuário já está olhando o mapa.
+//
+// 2026-11 (pop-up de fontes, docs/PLANO_POPUP_FONTES.md): clique simples abre
+// o pop-up "de onde vem este número"; no modo "municípios" a seleção passou
+// para Ctrl+clique (⌘+clique no Mac).
 function onClickMunicipio(event, d) {
-  if (state.escopoModo !== "municipios") return;
   const cd = d.properties.CD_MUN;
+  const selecionar = state.escopoModo === "municipios" && (event.ctrlKey || event.metaKey);
+  if (!selecionar) {
+    if (typeof abrirPopupFontes === "function") abrirPopupFontes(cd);
+    return;
+  }
   if (state.escopoMunicipios.has(cd)) state.escopoMunicipios.delete(cd);
   else state.escopoMunicipios.add(cd);
   atualizarChipsMunicipios();
@@ -1165,6 +1191,7 @@ function onHoverAgregado(event, f) {
     const pct = ((agr.somaRazaoPond/agr.peso - 1) * 100).toFixed(1);
     html += "<br>cenário: " + (pct>=0?"+":"") + pct + "%";
   }
+  html += "<br><span style='opacity:.7'>desligue a agregação para ver as fontes do município</span>";
   tooltip.innerHTML = html;
   tooltip.style.opacity = 1;
   const wrapWidth = svg.node().parentNode.clientWidth;
@@ -2032,7 +2059,7 @@ function atualizarResumoEscopo() {
   } else if (state.escopoModo === "municipios") {
     el.textContent = state.escopoMunicipios.size
       ? state.escopoMunicipios.size + " município(s) selecionado(s)."
-      : "Nenhum município selecionado — busque acima ou clique no mapa.";
+      : "Nenhum município selecionado — busque acima ou use Ctrl+clique no mapa.";
   } else {
     el.textContent = "Corte aplicado no Brasil inteiro.";
   }

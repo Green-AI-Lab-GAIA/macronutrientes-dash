@@ -216,7 +216,7 @@
               <input type="text" id="municipioBusca" placeholder="Buscar município...">
               <div class="municipio-sugestoes" id="municipioSugestoes"></div>
               <div class="municipio-chips" id="municipioChips"></div>
-              <p class="sub-note">Ou, com este modo ativo, clique direto nos municípios no mapa para adicionar/remover.</p>
+              <p class="sub-note">Ou, com este modo ativo, use Ctrl+clique (⌘+clique no Mac) nos municípios do mapa para adicionar/remover. O clique simples abre as fontes do município.</p>
             </div>
 
             <p class="sub-note" id="escopoResumo">Corte aplicado no Brasil inteiro.</p>
@@ -261,7 +261,7 @@
         <div class="map-wrap">
           <svg id="map" viewBox="0 0 960 860"></svg>
           <div class="map-tooltip" id="tooltip"></div>
-          <span class="zoom-hint" id="zoomHint">🔍 scroll para zoom · arraste para navegar</span>
+          <span class="zoom-hint" id="zoomHint">🔍 scroll para zoom · arraste para navegar · clique num município para ver as fontes</span>
         </div>
         <div class="legend-bar">
           <span id="legendLeft" hidden>−30% ou mais</span>
@@ -322,8 +322,27 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<!-- KaTeX (2026-11): fórmulas do pop-up de fontes, renderizadas como MathML (sem CSS/fontes extras) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <!-- Carrega dashboard/data/*.json e depois js/infill-regional.js, js/motor_npk.js e js/app.js -->
 <script src="js/carregar-dados.js"></script>
+<!-- Pop-up "de onde vem este número" (2026-11, docs/PLANO_POPUP_FONTES.md) -->
+<div class="fontes-overlay" id="fontesOverlay" hidden>
+  <div class="fontes-modal" role="dialog" aria-modal="true" aria-labelledby="fontesTitulo">
+    <header class="fontes-cabecalho">
+      <div>
+        <h2 id="fontesTitulo"></h2>
+        <p class="fontes-sub" id="fontesSub"></p>
+      </div>
+      <div class="fontes-acoes">
+        <button class="region-chip" id="fontesCopiar">copiar como texto</button>
+        <button class="region-chip" id="fontesImprimir">imprimir / PDF</button>
+        <button class="fontes-fechar" id="fontesFechar" aria-label="Fechar">✕</button>
+      </div>
+    </header>
+    <div class="fontes-corpo" id="fontesCorpo"></div>
+  </div>
+</div>
 <script>
 // Só estética: pinta a parte "preenchida" de cada slider (--pct) na cor do
 // nutriente. Observa os rótulos de valor (#valN, #valMinP, ...), que o app.js
