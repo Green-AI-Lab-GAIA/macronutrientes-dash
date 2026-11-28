@@ -37,6 +37,7 @@ estoque-do-solo/
 │   │   ├── carregar-dados.js  lê dashboard/data/*.json e inicia o app
 │   │   ├── infill-regional.js preenchimento regional por vizinhança (aplicado no boot)
 │   │   ├── motor_npk.js       motor agronômico NPK (paridade com lib_motor_npk.py)
+│   │   ├── receita.js         perda de receita: regra do excedente e valoração
 │   │   └── app.js             mapas, controles, estatísticas, score de confiança
 │   └── data/                  dados consumidos pelo painel (saída do pipeline)
 ├── pipeline/
@@ -61,6 +62,7 @@ estoque-do-solo/
 | `infill_regiao.json` | região herdada por vizinhança onde o recorte deixou a linha genérica | `03b_infill_regiao.py` |
 | `investimento_municipio.json` | índice de investimento agrícola (degradê do corte) | `06_investimento_municipio.py` |
 | `investimento_meta.json` | fontes e contagens do índice acima | `06_investimento_municipio.py` |
+| `receita.json` | preço ao produtor, exportação de 2024 em equivalente PAM e FOB por cultura (perda de receita) | `gerar_param_receita.py` |
 
 Não edite esses arquivos à mão: mude o script e rode o pipeline.
 
@@ -75,6 +77,7 @@ make pipeline           # tudo (precisa de mapshaper e de internet para SIDRA/BC
 make validar            # teste de aceite do motor
 node pipeline/scripts/09_cenarios_relatorio.js   # reproduz as Tabelas 8 a 13 do relatório
 node pipeline/scripts/10_validar_perenes.js      # café e laranja: base, calibração, propriedades
+node pipeline/scripts/11_validar_receita.js      # perda de receita: parâmetros, regra do excedente, Tabela R3
 ```
 
 Se os shapefiles já estiverem em outra pasta, aponte para ela em vez de copiar:
@@ -89,6 +92,7 @@ Detalhes em [`pipeline/README.md`](pipeline/README.md).
 
 - [`docs/METODOLOGIA.md`](docs/METODOLOGIA.md): relatório técnico de 11/11/2026 (transcrição), a referência do código: método, resultados, fontes, limitações e decisões
 - [`docs/METODOLOGIA_PERENES.md`](docs/METODOLOGIA_PERENES.md): adendo do café e da laranja (lógica de perenes, pesquisa, decisões, sensibilidade)
+- [`docs/METODOLOGIA_RECEITA.md`](docs/METODOLOGIA_RECEITA.md): adendo da perda de receita (mercado interno e exportação, regra do excedente, preços e fatores de conversão)
 - [`docs/NOTA_METODOLOGICA.md`](docs/NOTA_METODOLOGICA.md): resumo do pipeline e lacunas abertas
 - [`docs/PLANO.md`](docs/PLANO.md) e [`docs/informacoes/`](docs/informacoes/): documentos de desenho e fichas por cultura e por solo, históricos (a referência é a METODOLOGIA)
 - [`docs/historico/`](docs/historico/): METODOLOGIA de 15/10/2026 e as respostas da revisão interna, substituídas pelo relatório

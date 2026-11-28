@@ -2,7 +2,7 @@
 
 **Adendo ao relatório técnico de 11/11/2026 (`docs/METODOLOGIA.md`)**
 
-Escrito em 2026-11-29. O relatório de 11/11/2026 está em revisão e não foi alterado: este
+Escrito em 2026-11-28. O relatório de 11/11/2026 está em revisão e não foi alterado: este
 documento descreve só o que o simulador faz a mais para café e laranja. Tudo o que não é
 dito aqui vale como no relatório (balanço anual, lei do mínimo, razão contra o baseline, área
 fixa, Equações 1 a 14). Numeração própria: Tabelas P1 a P8, Decisões P1 a P12.

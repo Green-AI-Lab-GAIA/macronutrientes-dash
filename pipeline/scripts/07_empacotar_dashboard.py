@@ -28,8 +28,9 @@ DADOS = {
     "INFILL_REGIAO": "infill_regiao.json",
     "INFILL_VIZINHOS": "infill_vizinhos.json",
     "INVESTIMENTO_HERANCA": "investimento_heranca.json",
+    "RECEITA": "receita.json",
 }
-SCRIPTS_APP = ["js/infill-regional.js", "js/motor_npk.js", "js/app.js", "js/fontes.js", "js/popup-fontes.js"]
+SCRIPTS_APP = ["js/infill-regional.js", "js/motor_npk.js", "js/receita.js", "js/app.js", "js/fontes.js", "js/popup-fontes.js"]
 
 # aceita o CSS com ou sem "?v=..." (cache-busting, 2026-11)
 RE_CSS = re.compile(r'<link rel="stylesheet" href="css/estoque-do-solo\.css(\?v=[^"]*)?">')

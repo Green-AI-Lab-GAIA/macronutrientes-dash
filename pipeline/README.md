@@ -35,6 +35,8 @@ Rode da raiz com `make pipeline` / `make pipeline-offline`, ou script a script
 | 6b | `gerar_param_perenes.py` | C | (constantes com fonte no código) | `param_perenes.csv`, `param_regioes_perenes.csv` |
 | 14d | `09_cenarios_relatorio.js` | teste | `dashboard/js` + `dashboard/data` (node) | reproduz as Tabelas 8 a 13 e as contagens das Seções 3.4, 3.6 e 3.7 do relatório de 11/11/2026; sai com erro se algum valor divergir |
 | 14e | `10_validar_perenes.js` | teste | `dashboard/js` + `dashboard/data` (node) | café e laranja: base contra o SIDRA, calibração exata, propriedades e a Tabela P5 de `docs/METODOLOGIA_PERENES.md` |
+| 6c | `gerar_param_receita.py` | C | `dados/brutos/receita/` (SIDRA 5457 valor, Comex Stat via UN Comtrade, BCB, Conab; `--baixar` refaz) | `param_receita.csv`, `dashboard/data/receita.json` |
+| 14f | `11_validar_receita.js` | teste | `dashboard/js` + `dashboard/data` (node) | perda de receita: parâmetros, calibração, regra do excedente e a Tabela R3 de `docs/METODOLOGIA_RECEITA.md` |
 | 15 | `07_empacotar_dashboard.py` | F | `dashboard/` | `dist/estoque-do-solo.html` |
 
 `lib_motor_npk.py` (Python) e `dashboard/js/motor_npk.js` (navegador) implementam o

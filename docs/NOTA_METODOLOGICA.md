@@ -44,7 +44,8 @@ que ele conscientemente não representa. Ver `docs/PLANO.md` para o desenho comp
 | r0 (fertilidade inicial do solo, como múltiplo do nível crítico) | 🧪 premissa de projeto por região — não existe mapa nacional de P/K disponível no solo. Fora das 5 regiões, herdado por vizinhança espacial (§11.1); só 329 linhas ainda usam o fallback nacional. Não é editável na interface |
 | Dose de manutenção oficial | ✅ derivada de `dose = coeficiente de exportação × Ymax_att`, validada contra 2 pontos oficiais (soja 3t→45kg P2O5; milho 7t→35kg P2O5) |
 | Dose praticada | 🔬 cobertura parcial: só soja e milho no Noroeste de Minas (Lacerda et al. 2015) têm dado verificado; resto usa oficial como substituto |
-| Preços (fertilizante e commodity) | 🔬🏭 pesquisa externa, 2024-2025; datados e editáveis |
+| Preços de fertilizante | 🔬🏭 pesquisa externa, 2025; datados e editáveis |
+| Preço ao produtor e exportação por cultura (perda de receita) | ✅ PAM 2024 (valor ÷ quantidade) e Comex Stat 2024; conversões com fonte (`docs/METODOLOGIA_RECEITA.md`) |
 | Investimento agrícola por município (índice do degradê) | ✅ oficial na origem (Censo Agropecuário 2017, tabelas SIDRA 6900 e 6881), 🧪 estimativa do projeto na construção do índice — a escolha de quais despesas entram, o denominador e a forma linear do degradê são decisões daqui, não da fonte |
 
 ## 2. Princípio de calibração (importante para interpretar qualquer número)
@@ -220,7 +221,7 @@ Reprodutibilidade verificada em 2026-09-25 contra o artefato publicado:
 3. Dose praticada regional além de Noroeste de Minas soja/milho — Conab não expõe
    composição física de fertilizante na maioria das planilhas públicas acessíveis.
 4. Curva de K sem validação oficial (estrutural, não é falta de busca).
-5. Preços de commodity sem série CEPEA anual fechada (usado ponto médio de notícias).
+5. Preços de commodity: desde 2026-11-28 vêm do valor da produção do PAM 2024 (ver `docs/METODOLOGIA_RECEITA.md`); continuam fixos, sem formação de preço.
 6. Máscara agrícola para a camada de solo (hoje é o município inteiro).
 7. Máscara de biomas como barreira do preenchimento espacial — hoje a
    propagação é só por distância e pode atravessar fronteira de bioma

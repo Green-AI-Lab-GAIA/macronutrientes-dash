@@ -6,6 +6,10 @@ Preço por nutriente (R$/kg N, P2O5, K2O) e preço por cultura (R$/t), para a
 camada econômica do plano §6. Fontes: pesquisa externa (agente "Pesquisar doses
 NPK e preços", 2026-09-08) — Conab, CEPEA/ESALQ, IMEA, CONSECANA-SP.
 
+Desde 2026-11-28 o painel NÃO usa os preços por cultura deste arquivo: a perda de
+receita usa o preço ao produtor do PAM 2024 (gerar_param_receita.py,
+docs/METODOLOGIA_RECEITA.md). Os preços de nutrientes continuam valendo.
+
 Datas de referência declaradas por linha — preço de fertilizante é volátil e o
 resultado é sensível a ele (plano §6, "ambos com data de referência explícita
 e editáveis"). Nada aqui foi inventado: onde a pesquisa não fechou um número

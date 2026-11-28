@@ -744,6 +744,11 @@ function calcularResultados() {
   const resultados = {}; // CD_MUN -> {razao, rendKgHaCenario, prodTCenario, ...}
   let totalProdBaseline = 0, totalProdCenario = 0, totalAreaBaseline = 0;
   let economiaAdubo = 0; // plano §6: só existe no modo 'dose' — no modo 'teor' não há decisão de compra
+  // perda de produção (t) por ano do horizonte, para a perda de receita
+  // (js/receita.js, docs/METODOLOGIA_RECEITA.md). No modo 'teor' não há
+  // trajetória: só o ano exibido conta.
+  const anosReceita = state.modo === "teor" ? 1 : state.horizonte;
+  const perdaTPorAno = Array(anosReceita).fill(0);
   const porUfAbaixoLimiar = {};  // item 1/4: só os abaixo do limiar, para a agregação opt-in
   const porRegiao = {};          // item 5: reusado pelo narrador e pelo card de região
   let nMunicipiosCortados = 0, nMunicipiosCensurados = 0; // item 1 (3ª rodada):
@@ -799,6 +804,8 @@ function calcularResultados() {
     totalProdBaseline += c.prod_t;
     totalProdCenario += r.prodTCenario;
     totalAreaBaseline += c.area_ha;
+    if (anosReceita === 1) perdaTPorAno[0] += c.prod_t - r.prodTCenario;
+    else for (let i = 0; i < anosReceita; i++) perdaTPorAno[i] += c.prod_t * (1 - r.razaoPorAno[i]);
 
     if (state.modo === "dose") {
       // dose de N de referência (kg/ha): 0 para soja (FBN), Nf calculado para
@@ -832,7 +839,11 @@ function calcularResultados() {
     }
   }
 
-  return {resultados, totalProdBaseline, totalProdCenario, totalAreaBaseline, economiaAdubo,
+  const receita = {anos: anosReceita, perdaTPorAno,
+    ano: receitaDoAno(cultura, perdaTPorAno[anosReceita - 1]),
+    acumulada: receitaAcumulada(cultura, perdaTPorAno)};
+
+  return {resultados, totalProdBaseline, totalProdCenario, totalAreaBaseline, economiaAdubo, receita,
            porUfAbaixoLimiar, porRegiao, nMunicipiosCortados, nMunicipiosCensurados,
            censuraPorNutriente, nMunicipiosCurvaSulPBaixa,
            nMunGradiente, nMunInvHerdado, nMunInvSemDado};
@@ -1394,11 +1405,79 @@ function gerarNarrativa(calc) {
 }
 
 /* ---------- stat strip ---------- */
-// Preço por cultura (R$/t), pesquisa externa (Conab/CEPEA/IMEA/CONSECANA
-// 2024-25 via agente, ver param_precos_culturas.csv). Algodão é estimativa
-// derivada (pluma+caroço), não cotação direta — ver footnote/metodologia.
-const PRECOS_CULTURAS = { soja: 2095, milho: 866, arroz: 1309.20, cana: 161.46, algodao: 4266.71,
-  cafe: 23500, laranja: 1716 }; // café e laranja: ordem de grandeza de 2024 (param_precos_culturas.csv)
+// Preço por cultura (R$/t): preço ao produtor do PAM 2024 (valor da produção ÷
+// quantidade, Brasil), o mesmo da perda de receita (data/receita.json,
+// docs/METODOLOGIA_RECEITA.md). Substitui, em 2026-11-28, os preços de notícia
+// de param_precos_culturas.csv.
+const PRECOS_CULTURAS = Object.fromEntries(
+  Object.entries(RECEITA.culturas).map(([cul, p]) => [cul, p.preco_produtor_rs_t]));
+
+// Perda de receita (2026-11-28, pedido do gestor do projeto): a partir da perda
+// de produção, dividida em exportação e mercado interno pela regra do excedente
+// (a perda sai primeiro da exportação). Contas em js/receita.js.
+const NOME_CULTURA_MINUSC = {soja: "soja", milho: "milho", arroz: "arroz", cana: "cana", algodao: "algodão",
+  cafe: "café", laranja: "laranja"};
+const UNIDADE_EQ = {soja: "grão", milho: "grão", arroz: "arroz em casca", cana: "cana", algodao: "algodão em caroço",
+  cafe: "café beneficiado", laranja: "laranja"};
+function atualizarReceita(calc) {
+  const rc = calc.receita;
+  const cultura = state.cultura;
+  const p = RECEITA.culturas[cultura];
+  const fmtT = t => (Math.abs(t) >= 1e6 ? (t / 1e6).toLocaleString("pt-BR", {maximumFractionDigits: 1}) + " milhões de t"
+    : Math.round(t).toLocaleString("pt-BR") + " t");
+  const fmtPct = v => (v > 0.05 ? "+" : v < -0.05 ? "−" : "") + Math.abs(v).toLocaleString("pt-BR", {minimumFractionDigits: 1, maximumFractionDigits: 1}) + "%";
+  const fmtTCurto = t => Math.abs(t) >= 1e6 ? (t / 1e6).toLocaleString("pt-BR", {maximumFractionDigits: 1}) + " mi t"
+    : Math.abs(t) >= 1e3 ? (t / 1e3).toLocaleString("pt-BR", {maximumFractionDigits: 0}) + " mil t"
+    : Math.round(t).toLocaleString("pt-BR") + " t";
+  const classe = perdaRs => perdaRs > 0.5 ? "neg" : perdaRs < -0.5 ? "pos" : "";
+  // um destino (exportação ou mercado interno): de quanto era para quanto foi
+  const caixa = (nome, d, extra) => {
+    const cls = classe(d.perdaRs);
+    const seta = cls === "neg" ? "▼" : cls === "pos" ? "▲" : "Δ";
+    const delta = (d.perdaRs > 0.5 ? "−" : d.perdaRs < -0.5 ? "+" : "") + fmtDinheiro(Math.abs(d.perdaRs));
+    return `
+      <div class="destino ${cls}">
+        <div class="destino-nome">${nome}</div>
+        <div class="destino-valor">${fmtDinheiro(d.antesRs)} <span class="stat-arrow">→</span> <span class="destino-novo">${fmtDinheiro(d.depoisRs)}</span></div>
+        <div class="stat-delta ${cls}">${seta} ${delta} (${fmtPct(d.pct)})</div>
+        <div class="destino-vol">${fmtTCurto(d.antesT)} → ${fmtTCurto(d.depoisT)}${extra || ""}</div>
+      </div>`;
+  };
+  const tile = (rotulo, a, anos) => {
+    const d = receitaPorDestino(cultura, calc.totalProdBaseline, a, anos);
+    const cls = classe(d.total.perdaRs);
+    const ganho = cls === "pos";
+    const pctExp = a.perdaT > 0 ? Math.round(100 * a.exportacaoT / a.perdaT) : null;
+    const fob = Math.abs(a.usdFob) > 0.5
+      ? ` · ${ganho ? "+" : "−"}${fmtDinheiro(Math.abs(a.usdFob), "US$")} FOB` : "";
+    return `
+    <div class="stat-tile receita-tile ${cls}">
+      <div class="receita-topo">
+        <div>
+          <div class="stat-label">${ganho ? rotulo.replace("Perda", "Ganho") : rotulo}</div>
+          <div class="stat-value-nominal"><span class="stat-novo">${fmtDinheiro(Math.abs(d.total.perdaRs))}</span>
+            <span class="receita-total-pct">${fmtPct(d.total.pct)} da receita${anos > 1 ? ` de ${anos} safras` : ""}</span></div>
+        </div>
+        ${pctExp !== null ? `<div class="receita-divisao">da perda: <b>${pctExp}%</b> exportação · <b>${100 - pctExp}%</b> mercado interno</div>` : ""}
+      </div>
+      <div class="destinos">
+        ${caixa("Exportação", d.exportacao, fob)}
+        ${caixa("Mercado interno", d.interno)}
+      </div>
+    </div>`;
+  };
+  const n = rc.anos;
+  const tiles = [tile(n > 1 ? `Perda de receita no ano ${n}` : "Perda de receita no ano", rc.ano, 1)];
+  if (n > 1) tiles.push(tile(`Perda de receita acumulada (anos 1 a ${n})`, rc.acumulada, n));
+  document.getElementById("receitaStrip").innerHTML = tiles.join("");
+  document.getElementById("receitaNota").innerHTML =
+    `Preço ao produtor de ${NOME_CULTURA_MINUSC[cultura]} no PAM 2024: R$ ${Math.round(p.preco_produtor_rs_t).toLocaleString("pt-BR")}/t. ` +
+    `O Brasil exportou ${fmtT(p.export_t)} (equivalente em ${UNIDADE_EQ[cultura]}), ` +
+    `${(100 * p.parcela_exportada).toLocaleString("pt-BR", {maximumFractionDigits: 0})}% da produção de 2024; ` +
+    `como só se exporta o excedente, a perda sai primeiro da exportação e só passa para o mercado interno acima desse volume. ` +
+    `As duas parcelas são valoradas ao preço ao produtor; o valor em US$ é o FOB de exportação (Comex Stat 2024)` +
+    (cultura === "laranja" ? ", safra 2023/24 da CitrusBR" : "") + `. Método e fontes: docs/METODOLOGIA_RECEITA.md.`;
+}
 
 // 5ª rodada de feedback: tiles de dinheiro (economia de adubo, valor líquido)
 // removidos por enquanto — o cálculo continua existindo em calcularResultados
@@ -1443,6 +1522,7 @@ function atualizarStats(calc) {
       <div class="stat-delta ${cls}">${d.sign>0 ? '▲' : d.sign<0 ? '▼' : 'Δ'} ${d.delta}</div>
     </div>`;
   }).join("");
+  atualizarReceita(calc);
 
   // aviso automático se produtividade e produção alguma vez divergirem em %
   // (hoje é matematicamente impossível, ver comentário acima — fica como

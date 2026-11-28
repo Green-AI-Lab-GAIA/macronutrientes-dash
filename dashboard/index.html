@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Estoque do Solo</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/estoque-do-solo.css?v=2026-11-29d">
+<link rel="stylesheet" href="css/estoque-do-solo.css?v=2026-11-28u">
 </head>
 <body>
 
@@ -239,6 +239,8 @@
 
     <main class="stage">
       <section class="stat-strip stat-strip-detalhe" id="statStrip"></section>
+      <section class="stat-strip stat-strip-detalhe receita-strip" id="receitaStrip"></section>
+      <p class="sub-note receita-nota" id="receitaNota"></p>
       <p class="stat-warn" id="statDivergenciaNota" hidden></p>
       <p class="stat-warn" id="statCensuraNota" hidden></p>
       <p class="stat-warn" id="statCurvaSulNota" hidden></p>
@@ -317,7 +319,7 @@
     </main>
   </div>
 
-  <p class="footnote">Baseline: IBGE PAM 2024 (tabela 5457). Solo: mapa pedológico IBGE. Método de resposta a P: Embrapa Cerrados CT33 (2016); a curva reproduz dois pontos da tabela oficial, sem validação contra dados de campo. Curvas de K são estimativa do projeto, sem tabela oficial brasileira equivalente. Regiões: rotuladas pelo pipeline onde há produção acima do limiar; nos demais municípios, herdadas por vizinhança espacial a partir dos centróides (k=7, peso 1/d², corte em 150/400 km) — 329 linhas (0,2% da produção) permanecem sem âncora e são as únicas que usam parâmetro genérico nacional. Premissas, fontes e limitações de cada número: relatório técnico de 11/11/2026 (docs/METODOLOGIA.md). Café e laranja, culturas perenes, seguem o adendo docs/METODOLOGIA_PERENES.md: nível crítico de P e K de patamar, curva com k = 5 ajustada a duas séries de campo e defasagem de um ano (peso 0,5, decisão do projeto).</p>
+  <p class="footnote">Baseline: IBGE PAM 2024 (tabela 5457). Solo: mapa pedológico IBGE. Método de resposta a P: Embrapa Cerrados CT33 (2016); a curva reproduz dois pontos da tabela oficial, sem validação contra dados de campo. Curvas de K são estimativa do projeto, sem tabela oficial brasileira equivalente. Regiões: rotuladas pelo pipeline onde há produção acima do limiar; nos demais municípios, herdadas por vizinhança espacial a partir dos centróides (k=7, peso 1/d², corte em 150/400 km) — 329 linhas (0,2% da produção) permanecem sem âncora e são as únicas que usam parâmetro genérico nacional. Premissas, fontes e limitações de cada número: relatório técnico de 11/11/2026 (docs/METODOLOGIA.md). Café e laranja, culturas perenes, seguem o adendo docs/METODOLOGIA_PERENES.md: nível crítico de P e K de patamar, curva com k = 5 ajustada a duas séries de campo e defasagem de um ano (peso 0,5, decisão do projeto). Perda de receita (adendo docs/METODOLOGIA_RECEITA.md): perda de produção × preço ao produtor do PAM 2024 (valor da produção ÷ quantidade, IBGE), dividida pela regra do excedente: como o Brasil exporta o que sobra do consumo interno, a perda sai primeiro da exportação (volume de 2024 do Comex Stat/MDIC, convertido para a unidade do PAM com fatores da Conab, do CONSECANA, da OIC e da CitrusBR) e só chega ao mercado interno acima desse volume. A parcela exportada também aparece em US$ FOB (câmbio médio de 2024, BCB). Preço e exportação ficam fixos em 2024: o modelo não representa a alta de preço que uma quebra de safra provocaria.</p>
 </div>
 
 <!-- Pop-up "de onde vem este número" (2026-11, docs/PLANO_POPUP_FONTES.md) -->
@@ -343,7 +345,7 @@
 <!-- KaTeX (2026-11): fórmulas do pop-up de fontes, renderizadas como MathML (sem CSS/fontes extras) -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <!-- Carrega dashboard/data/*.json e depois js/infill-regional.js, js/motor_npk.js e js/app.js -->
-<script src="js/carregar-dados.js?v=2026-11-29d"></script>
+<script src="js/carregar-dados.js?v=2026-11-28u"></script>
 <script>
 // Só estética: pinta a parte "preenchida" de cada slider (--pct) na cor do
 // nutriente. Observa os rótulos de valor (#valN, #valMinP, ...), que o app.js

@@ -7,7 +7,7 @@ correções de valores (ver `CORRECOES_2026-11.md`); o pop-up é construído dep
 > Nota de 2026-11-28: o catálogo de fontes e o pop-up seguem o relatório técnico de 11/11/2026
 > (`docs/METODOLOGIA.md`); as referências a METODOLOGIA/RESPOSTAS abaixo são da versão de 15/10.
 
-> Nota de 2026-11-29: o pop-up cobre também café e laranja (espécie do café no título, nível crítico de
+> Nota de 2026-11-28: o pop-up cobre também café e laranja (espécie do café no título, nível crítico de
 > patamar, k = 5, passo da defasagem de um ano, tabelas de N), com fontes em `docs/METODOLOGIA_PERENES.md`.
 
 ## Objetivo
@@ -52,7 +52,9 @@ tipo "de onde saiu esse resultado?" tenha resposta com um clique.
   7. Horizonte multi-ano e balanço do estoque (só se horizonte > 1)
   8. Degradê por investimento (só se ligado)
 - Economia (adubo economizado, receita perdida) fica fora: não entra no número
-  exibido no mapa.
+  exibido no mapa. (Atualizado em 2026-11-28: a perda de receita entrou como seção 10,
+  com a perda de produção e de receita do município, o preço ao produtor e a regra do
+  excedente; ver `docs/METODOLOGIA_RECEITA.md`.)
 
 ### Fórmulas
 - LaTeX (KaTeX). Forma geral, depois lista de variáveis no formato

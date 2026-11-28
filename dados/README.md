@@ -10,6 +10,7 @@
 | `solos_ibge/pedo_area.*` | IBGE, mapa pedológico do Brasil (shapefile) | **não** (~1 GB) |
 | `investimento/censo_agro_despesas_municipio.csv` | extrato do Censo Agropecuário 2017 (SIDRA 6900): adubos e soma dos insumos | sim |
 | `investimento/censo_agro_despesas_municipio_detalhado.csv` | mesmo extrato com adubos, agrotóxicos, sementes, máquinas e total | sim |
+| `receita/` | perda de receita: PAM 2024 Brasil, quantidade e valor da produção (SIDRA 5457); exportações de 2024 por código SH e importação de arroz (Comex Stat/MDIC, via API do UN Comtrade); PTAX média de 2024 (BCB); pluma e caroço de algodão (Conab). `gerar_param_receita.py --baixar` refaz | sim |
 | `regioes_produtoras/regioes_agricolas_brasil.md` | notas de pesquisa sobre as regiões produtoras | sim |
 
 ### Baixar o que não está no git

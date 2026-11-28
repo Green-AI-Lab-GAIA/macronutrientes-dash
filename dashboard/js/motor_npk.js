@@ -535,6 +535,11 @@ function rodarCenario(p, cenario, comRastro = false) {
       yrelBaseN: base.yrelN, yrelBaseP: base.yrelP, yrelBaseK: base.yrelK,
       yrelCenario, yrelBaseline} : undefined,
     razao, razaoN, razaoP, razaoK, censuraMinimo, avisoCurvaSulPFaixaBaixa,
+    // razão cenário/baseline de cada ano do horizonte (o último é igual a `razao`).
+    // Só para somar a perda de receita ao longo dos anos (docs/METODOLOGIA_RECEITA.md);
+    // não entra em nenhum outro cálculo, por isso não existe na referência Python.
+    // No modo 'teor' não há trajetória: um ano só, igual a `razao`.
+    razaoPorAno: cen.porAno ? cen.porAno.map((v, i) => v / base.porAno[i]) : [razao],
     yrelN: cen.yrelN, yrelP: cen.yrelP, yrelK: cen.yrelK,
     rendKgHaCenario: p.rend_kg_ha * razao,
     prodTCenario: p.prod_t * razao,

@@ -13,6 +13,7 @@
      INFILL_REGIAO      infill_regiao.json                    03b_infill_regiao.py
      INFILL_VIZINHOS    infill_vizinhos.json                  03b_infill_regiao.py (pop-up de fontes)
      INVESTIMENTO_HERANCA investimento_heranca.json           06b_investimento_heranca.py (pop-up de fontes)
+     RECEITA            receita.json                          gerar_param_receita.py (perda de receita)
 
    INVESTIMENTO (11ª rodada, 2026-09), formato compacto:
        INVESTIMENTO[CD_MUN] = [scoreBrasil, scoreRegiao, origem]
@@ -39,10 +40,11 @@
     INFILL_REGIAO: "data/infill_regiao.json",
     INFILL_VIZINHOS: "data/infill_vizinhos.json",           // 03b_infill_regiao.py (2026-11)
     INVESTIMENTO_HERANCA: "data/investimento_heranca.json", // 06b_investimento_heranca.py (2026-11)
+    RECEITA: "data/receita.json",                           // gerar_param_receita.py (perda de receita)
   };
   // Muda a cada versão publicada: força o navegador a baixar JS/JSON novos.
-  const VERSAO = "2026-11-29d";
-  const SCRIPTS_APP = ["js/infill-regional.js", "js/motor_npk.js", "js/app.js", "js/fontes.js", "js/popup-fontes.js"];
+  const VERSAO = "2026-11-28u";
+  const SCRIPTS_APP = ["js/infill-regional.js", "js/motor_npk.js", "js/receita.js", "js/app.js", "js/fontes.js", "js/popup-fontes.js"];
 
   function mostrarErro(msg) {
     const alvo = document.getElementById("narrator-text");

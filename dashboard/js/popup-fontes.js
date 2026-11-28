@@ -118,11 +118,18 @@
     const usaP = entra("P"), usaK = entra("K"), usaN = entra("N");
     if (usaP || usaK) {
       solo.push(item({rotulo: "Argila", valor: f1(c.argila) + "%", selo: "estimativa", fontes: ["est_argila"],
-        nota: "Entra no nível crítico de P (Cerrado) e na capacidade tampão de P (CTP)."}));
+        nota: PERENE(cultura)
+          ? "Entra no nível crítico de P (classes da CFSEMG por argila) e na capacidade tampão de P (CTP)."
+          : "Entra no nível crítico de P (Cerrado) e na capacidade tampão de P (CTP)."}));
     }
-    if (usaK) {
+    // a CTC só entra no nível crítico de K quando a cultura não tem valor próprio
+    // (café e laranja sempre têm)
+    const temNcKProprio = c.nc_k !== null && c.nc_k !== undefined && c.nc_k !== "" && Number(c.nc_k) > 0;
+    if (usaK && !temNcKProprio) {
       solo.push(item({rotulo: "CTC a pH 7,0", valor: f1(c.ctc) + " cmolc/dm³", selo: "estimativa", fontes: ["est_ctc_mo"],
         nota: "Entra na classe do nível crítico de K quando a cultura não tem valor próprio."}));
+    }
+    if (usaK) {
       if (modoDose) solo.push(item({rotulo: "Lixiviação de K", valor: pct(c.taxa_lix_k, 1) + " do estoque por ano", selo: "estimativa",
         fontes: ["est_lix"]}));
     }
@@ -160,7 +167,48 @@
     // ---- 9. degradê ----
     if (gradienteAtivo()) modelo.secoes.push({titulo: "9. Degradê por investimento", itens: itensDegrade(cd, cenarioGlobal, cen)});
 
+    // ---- 10. perda de receita ----
+    modelo.secoes.push({titulo: "10. Perda de receita", itens: itensReceita(r, c, cultura, anosUsados)});
+
     return modelo;
+  }
+
+  // ---------- perda de receita (docs/METODOLOGIA_RECEITA.md) ----------
+  const FONTES_CONVERSAO = {soja: [], milho: [], arroz: ["conab_arroz_casca"], cana: ["consecana_pr", "conab_cana_atr"],
+    algodao: ["conab_graos"], cafe: ["oic_conversao"], laranja: ["citrusbr_export", "citrusbr_rendimento"]};
+  const UNIDADE_EQ_POPUP = {soja: "grão", milho: "grão", arroz: "arroz em casca", cana: "cana",
+    algodao: "algodão em caroço", cafe: "café beneficiado", laranja: "laranja"};
+  function itensReceita(r, c, cultura, anos) {
+    const p = RECEITA.culturas[cultura];
+    const out = [];
+    const preco = p.preco_produtor_rs_t;
+    const perdaAno = c.prod_t - r.prodTCenario;
+    out.push(item({rotulo: "Preço ao produtor (Brasil, 2024)", valor: "R$ " + f2(preco) + "/t", selo: "oficial",
+      tex: "p = \\frac{\\text{valor da produção}}{\\text{quantidade produzida}}",
+      fontes: ["pam5457_valor"], nota: "Média nacional do PAM 2024, a mesma para todos os municípios."}));
+    const linhas = [["Ano " + anos + (anos > 1 ? " (último)" : ""), f0(perdaAno) + " t", fmtDinheiro(perdaAno * preco)]];
+    if (anos > 1) {
+      const acum = r.razaoPorAno.slice(0, anos).reduce((s, x) => s + c.prod_t * (1 - x), 0);
+      linhas.push([`Acumulado, anos 1 a ${anos}`, f0(acum) + " t", fmtDinheiro(acum * preco)]);
+    }
+    out.push(item({rotulo: "Perda de produção e de receita neste município", selo: "estimativa",
+      tex: "\\Delta R = (Y_{obs} - Y_{cen}) \\cdot p", tabela: {cab: ["", "Perda de produção", "Perda de receita"], linhas},
+      fontes: ["est_receita_preco"], nota: "Valor negativo é ganho (dose acima de 100%)."}));
+    const nac = window.__ultimoResultado && window.__ultimoResultado.receita;
+    const a = nac && nac.ano;
+    const pctExp = a && a.perdaT > 0 ? f0(100 * a.exportacaoT / a.perdaT) + "%" : "100%";
+    out.push(item({rotulo: "Exportação e mercado interno", selo: "estimativa",
+      valor: `no total do país, neste cenário, ${pctExp} da perda do ano ${anos} sai da exportação`,
+      tex: "\\Delta Q_{exp} = \\min(\\Delta Q,\\ E), \\quad \\Delta Q_{int} = \\Delta Q - \\Delta Q_{exp}",
+      vars: [["E", `exportação de 2024, em equivalente ${UNIDADE_EQ_POPUP[cultura]}; conversão: ${p.conversao}`, f0(p.export_t) + " t (" + f0(100 * p.parcela_exportada) + "% da produção)",
+        ["comexstat2024"].concat(FONTES_CONVERSAO[cultura])],
+        ["\\Delta Q", "perda de produção do país no ano", a ? f0(a.perdaT) + " t" : "–", []]],
+      fontes: ["est_receita_excedente"],
+      nota: "A divisão é feita no total do país, não por município: a exportação é nacional. O Brasil exporta o excedente, então a perda sai primeiro da exportação."}));
+    out.push(item({rotulo: "Exportação em dólares (FOB)", valor: "US$ " + f2(p.fob_usd_por_t) + " por t equivalente", selo: "oficial",
+      fontes: (cultura === "laranja" ? ["citrusbr_export"] : ["comexstat2024"]).concat(["bcb_ptax"]),
+      nota: `Divisas que deixam de entrar por tonelada exportada a menos (valor FOB ÷ volume equivalente). Câmbio médio de 2024: R$ ${f4(RECEITA.cambio_rs_usd)}/US$ (só para comparação).`}));
+    return out;
   }
 
   // ---------- região ----------
@@ -254,7 +302,8 @@
       fontes: [fonte === "perene" ? "est_curva_perene" : "est_curva_p"],
       nota: cultura === "algodao" ? "Algodão: NC90 do CT33 com k = ln 5, em qualquer região; a curva devolve 80% no nível crítico (Decisão 11, pendente)." : null}));
     out.push(item({rotulo: "P inicial", valor: f2(b.p0) + " mg/dm³", selo: "estimativa", tex: "P_0 = r_{0,P} \\cdot NC",
-      vars: [["r_{0,P}", "fertilidade inicial da região", f1(c.r0_p), ["est_r0"]]], fontes: ["est_r0"]}));
+      vars: [["r_{0,P}", "fertilidade inicial da região", f1(c.r0_p), [PERENE(cultura) ? "est_r0_perenes" : "est_r0"]]],
+      fontes: [PERENE(cultura) ? "est_r0_perenes" : "est_r0"]}));
     if (modoDose) {
       out.push(item({rotulo: "Dose de manutenção de P₂O₅", valor: f1(c.dose_p2o5) + " kg/ha", selo: "estimativa",
         tex: "D_P = e_P \\cdot Y_{obs}", vars: [["e_P", "exportação de P₂O₅ por t", f3(c.export_p2o5) + " kg/t", PERENE(cultura) ? ["est_export_perenes"] : exportFonte(cultura, "P")],
@@ -301,7 +350,8 @@
       vars: [["X", "K trocável (cmolc/dm³)", "ver balanço", []], ["NC_K", "nível crítico", f3(b.ncPotassio), []]],
       fontes: [perK ? "est_curva_perene" : "est_curva_k"]}));
     out.push(item({rotulo: "K inicial", valor: f3(b.k0) + " cmolc/dm³", selo: "estimativa", tex: "K_0 = r_{0,K} \\cdot NC_K",
-      vars: [["r_{0,K}", "fertilidade inicial da região", f1(c.r0_k), ["est_r0"]]], fontes: ["est_r0"]}));
+      vars: [["r_{0,K}", "fertilidade inicial da região", f1(c.r0_k), [PERENE(cultura) ? "est_r0_perenes" : "est_r0"]]],
+      fontes: [PERENE(cultura) ? "est_r0_perenes" : "est_r0"]}));
     if (modoDose) {
       out.push(item({rotulo: "Dose de manutenção de K₂O", valor: f1(c.dose_k2o) + " kg/ha", selo: "estimativa",
         tex: "D_K = e_K \\cdot Y_{obs}", vars: [["e_K", "exportação de K₂O por t", f3(c.export_k2o) + " kg/t", PERENE(cultura) ? ["est_export_perenes"] : exportFonte(cultura, "K")],

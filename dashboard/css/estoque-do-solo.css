@@ -430,6 +430,26 @@
   .stat-delta.pos{background:var(--accent-soft); border-color:var(--accent-soft-border);}
   .stat-warn, .aviso-investimento{border-radius:12px; padding:10px 14px;}
 
+  /* perda de receita (2026-11-28): exportação e mercado interno */
+  .receita-strip{grid-template-columns:1fr; margin-top:-8px;}
+  .receita-topo{display:flex; justify-content:space-between; align-items:flex-end; gap:12px 24px; flex-wrap:wrap;}
+  .receita-total-pct{font-size:14px; font-weight:500; color:var(--ink-muted); margin-left:10px; letter-spacing:0;}
+  .receita-divisao{font-size:13px; color:var(--ink-muted); padding-bottom:4px;}
+  .receita-divisao b{color:var(--ink); font-family:var(--font-mono); font-variant-numeric:tabular-nums;}
+  .destinos{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:16px;}
+  .destino{background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:14px 16px;
+    border-top:3px solid var(--border);}
+  .destino.neg{border-top-color:var(--loss);} .destino.pos{border-top-color:var(--accent);}
+  .destino-nome{font-size:12px; text-transform:uppercase; letter-spacing:.1em; font-weight:700; color:var(--ink);}
+  .destino-valor{font-family:var(--font-mono); font-size:22px; font-weight:600; margin-top:6px; line-height:1.2;
+    font-variant-numeric:tabular-nums;}
+  .destino.neg .destino-novo{color:var(--loss);} .destino.pos .destino-novo{color:var(--accent);}
+  .destino .stat-delta{margin-top:10px;}
+  .destino-vol{font-size:12px; color:var(--ink-muted); margin-top:8px; font-family:var(--font-mono);
+    font-variant-numeric:tabular-nums;}
+  @media (max-width:760px){ .destinos{grid-template-columns:1fr;} .destino-valor{font-size:18px;} }
+  .receita-nota{margin:-10px 2px 0; max-width:110ch;}
+
   /* painéis de mapa */
   .map-panel{border-radius:var(--radius);}
   .map-toolbar{padding:14px 18px;}
