@@ -54,6 +54,17 @@ from config import DASHBOARD_DATA
 
 REGIOES = ["MATOPIBA", "Cerrado Consolidado", "Sul", "Sudeste Canavieiro", "Nordeste Canavieiro"]
 LETRA = {"soja": "s", "milho": "m", "arroz": "a", "cana": "c", "algodao": "g"}
+# Culturas perenes (2026-11-28): letra própria e lista de regiões própria, indexada
+# dentro da cultura (o índice de 1 dígito do código é por cultura). Só a passada 1 (âncora
+# da mesma cultura) vale para elas; a passada 2 (região do próprio município por outra
+# cultura) não, porque as regiões das perenes não se misturam com as das anuais.
+LETRA_PERENES = {"cafe": "f", "laranja": "l"}
+REGIOES_PERENES = {
+    "cafe": ["Café consolidado", "Café capixaba", "Café de fronteira"],
+    "laranja": ["Citricultura paulista", "Citricultura do Nordeste", "Citricultura do Sul"],
+}
+LETRA_TODAS = {**LETRA, **LETRA_PERENES}
+REGIOES_DA = {**{c: REGIOES for c in LETRA}, **REGIOES_PERENES}
 K = 7
 CORTE_VIZINHANCA_KM = 150.0
 CORTE_MAXIMO_KM = 400.0
@@ -126,16 +137,16 @@ def main() -> None:
 
     # Âncoras por cultura (linhas com região nomeada pelo pipeline).
     ancoras = {}
-    for cul in LETRA:
-        linhas = [(pos[cd], REGIOES.index(m["culturas"][cul]["regiao"])) for cd, m in params.items()
+    for cul in LETRA_TODAS:
+        linhas = [(pos[cd], REGIOES_DA[cul].index(m["culturas"][cul]["regiao"])) for cd, m in params.items()
                   if cul in m["culturas"] and m["culturas"][cul]["regiao"] != GENERICO]
         ancoras[cul] = (np.array([a for a, _ in linhas]), np.array([r for _, r in linhas]))
 
     # Âncoras no nível município: região da cultura de maior produção.
     mun_idx, mun_reg = [], []
     for cd, m in params.items():
-        nomeadas = [(c["prod_t"], REGIOES.index(c["regiao"])) for c in m["culturas"].values()
-                    if c["regiao"] != GENERICO]
+        nomeadas = [(c["prod_t"], REGIOES.index(c["regiao"])) for cul, c in m["culturas"].items()
+                    if cul in LETRA and c["regiao"] != GENERICO]
         if nomeadas:
             mun_idx.append(pos[cd])
             mun_reg.append(max(nomeadas)[1])
@@ -146,7 +157,7 @@ def main() -> None:
     contagem = collections.Counter()
     for cd, m in params.items():
         partes = []
-        for cul in LETRA:  # ordem fixa: soja, milho, arroz, cana, algodao
+        for cul in LETRA_TODAS:  # ordem fixa: soja, milho, arroz, cana, algodao, cafe, laranja
             c = m["culturas"].get(cul)
             if c is None or c["regiao"] != GENERICO:
                 continue
@@ -161,6 +172,8 @@ def main() -> None:
                 origem = 1 if d0 <= CORTE_VIZINHANCA_KM else 2
                 dist = d0
                 usados = [(idx_a[k], d[k]) for k in ordem]
+            elif cul in LETRA_PERENES:
+                reg, origem, dist = 9, 4, min(d0, 999.0)
             else:
                 idx_m, reg_m = mun_idx, mun_reg
                 dm, ordem_m = vizinhos(cd, idx_m)
@@ -171,9 +184,9 @@ def main() -> None:
                 else:
                     reg, origem, dist = 9, 4, min(d0, 999.0)
             contagem[origem] += 1
-            partes.append(f"{LETRA[cul]}{reg}{origem}{min(round(dist), 999):03d}")
+            partes.append(f"{LETRA_TODAS[cul]}{reg}{origem}{min(round(dist), 999):03d}")
             if usados is not None:
-                tabela_viz.setdefault(cd, {})[LETRA[cul]] = [
+                tabela_viz.setdefault(cd, {})[LETRA_TODAS[cul]] = [
                     [cds[int(i)], round(float(dk), 1)] for i, dk in usados]
         if partes:
             tabela[cd] = "".join(partes)

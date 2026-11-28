@@ -254,8 +254,15 @@ def centroides() -> pd.DataFrame:
     return out
 
 
+REGIOES_PERENES = ["Café consolidado", "Café capixaba", "Café de fronteira",
+                   "Citricultura paulista", "Citricultura do Nordeste", "Citricultura do Sul"]
+
+
 def regiao_por_municipio() -> pd.Series:
     df = pd.read_csv(PROC / "municipios_regiao.csv", dtype={"CD_MUN": str})
+    # só as cinco regiões das culturas anuais: o índice de investimento (e o ranking
+    # de E6) não muda com a entrada de café e laranja (docs/METODOLOGIA_PERENES.md §5)
+    df = df[~df["regiao"].isin(REGIOES_PERENES)]
     # um município pode aparecer em mais de uma cultura; a região é a mesma
     s = df.drop_duplicates("CD_MUN").set_index("CD_MUN")["regiao"]
     s.index.name = "CD_MUN"

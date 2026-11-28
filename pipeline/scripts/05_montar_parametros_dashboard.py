@@ -15,6 +15,12 @@ do rendimento observado dentro do estrato (macrorregião IBGE x classe textural
 dominante), capado pelo Ymax oficial quando ele existe (nunca deixa o "teto
 observado" passar do teto agronômico do Cerrado).
 
+Culturas perenes (café e laranja, 2026-11-28; docs/METODOLOGIA_PERENES.md): entram
+como linhas a mais, a partir de `baseline_perenes.parquet` (01b), `param_perenes.csv` e
+`param_regioes_perenes.csv` (gerar_param_perenes.py). O café usa a linha de arábica ou
+de conilon conforme a espécie dominante do município (`frac_canephora`). Nenhuma linha
+das cinco culturas anuais muda: as chaves novas do JSON só existem nas linhas perenes.
+
 Saída:
   dados/processados/municipio_cultura_parametros.parquet (+.csv)
   dashboard/data/parametros_dashboard.json (versão compacta p/ o navegador)
@@ -58,6 +64,11 @@ def interp_textura(argila_pct: float, param_textura: pd.DataFrame, campo: str) -
 def main():
     print("Carregando Fase A (baseline) e Fase B (solo)...")
     baseline = pd.read_parquet(OUT_DIR / "baseline_municipio_cultura.parquet")
+    perenes_pq = OUT_DIR / "baseline_perenes.parquet"
+    if perenes_pq.exists():
+        baseline = pd.concat([baseline, pd.read_parquet(perenes_pq)], ignore_index=True)
+    else:
+        baseline["frac_canephora"] = np.nan
     solo = pd.read_parquet(OUT_DIR / "solo_por_municipio.parquet")
 
     print("Carregando macrorregião IBGE (NM_REGIAO) por município...")
@@ -69,6 +80,20 @@ def main():
     param_textura = pd.read_csv(OUT_DIR / "param_textura.csv")
     param_culturas = pd.read_csv(OUT_DIR / "param_culturas.csv")
     param_regioes = pd.read_csv(OUT_DIR / "param_regioes.csv")
+    param_perenes = pd.read_csv(OUT_DIR / "param_perenes.csv") if (OUT_DIR / "param_perenes.csv").exists() else None
+    if param_perenes is not None:
+        param_regioes = pd.concat([param_regioes, pd.read_csv(OUT_DIR / "param_regioes_perenes.csv")],
+                                  ignore_index=True)
+    # chave de parâmetros: a cultura, exceto o café, que usa a linha da espécie dominante
+    # do município (canéfora > 50% da produção => conilon; senão arábica)
+    param_culturas["param_key"] = param_culturas["cultura"]
+    if param_perenes is not None:
+        param_perenes["param_key"] = param_perenes["cultura"]
+        param_todos = pd.concat([param_culturas, param_perenes.drop(
+            columns=["cultura_base", "especie", "ymax_metodo", "obs"])], ignore_index=True)
+    else:
+        param_todos = param_culturas
+    param_todos = param_todos.drop(columns=["cultura"])
     municipios_regiao = pd.read_csv(OUT_DIR / "municipios_regiao.csv", dtype={"CD_MUN": str})
 
     # Região é atributo de (município, CULTURA), não só de município: §11 define
@@ -95,6 +120,10 @@ def main():
     df = df.merge(mun_attrs[["CD_MUN", "NM_MUN", "SIGLA_UF", "NM_REGIAO"]], on="CD_MUN", how="left")
     df = df.merge(reg_por_cultura, on=["CD_MUN", "cultura"], how="left")
     df["regiao"] = df["regiao"].fillna("BRASIL_DEFAULT")
+    df["param_key"] = np.where(
+        df["cultura"] == "cafe",
+        np.where(df["frac_canephora"] > 0.5, "cafe_conilon", "cafe_arabica"),
+        df["cultura"])
 
     # Município tem soja registrada no PAM 2024? Usado pelo motor (item 8 da
     # revisão externa de 3ª rodada, 2026-09) pra só aplicar o crédito de N de
@@ -156,30 +185,30 @@ def main():
     # --- Ymax_att por (macrorregião x classe textural x cultura) ------------------
     print(f"Calculando Ymax_att (percentil {PERCENTIL_YMAX_ATT:.0%} do observado "
           f"por estrato região x textura)...")
-    ymax_oficial = param_culturas.set_index("cultura")["ymax_kg_ha"].to_dict()
+    ymax_oficial = param_todos.set_index("param_key")["ymax_kg_ha"].to_dict()
 
     def pct92(s):
         s = s[s > 0]
         return s.quantile(PERCENTIL_YMAX_ATT) if len(s) >= 5 else np.nan
 
     estratos = df[df["rendimento_kg_ha"] > 0].groupby(
-        ["cultura", "NM_REGIAO", "classe_textural"]
+        ["param_key", "NM_REGIAO", "classe_textural"]
     )["rendimento_kg_ha"].apply(pct92).rename("ymax_att_estrato").reset_index()
 
     # fallback para estrato com poucos municípios: percentil nacional da cultura
-    nacional = df[df["rendimento_kg_ha"] > 0].groupby("cultura")["rendimento_kg_ha"].apply(pct92)
+    nacional = df[df["rendimento_kg_ha"] > 0].groupby("param_key")["rendimento_kg_ha"].apply(pct92)
     estratos["ymax_att_estrato"] = estratos.apply(
         lambda r: r["ymax_att_estrato"] if pd.notna(r["ymax_att_estrato"])
-        else nacional.get(r["cultura"], np.nan), axis=1)
+        else nacional.get(r["param_key"], np.nan), axis=1)
 
-    df = df.merge(estratos, on=["cultura", "NM_REGIAO", "classe_textural"], how="left")
+    df = df.merge(estratos, on=["param_key", "NM_REGIAO", "classe_textural"], how="left")
     df["ymax_att_estrato"] = df.apply(
         lambda r: r["ymax_att_estrato"] if pd.notna(r["ymax_att_estrato"])
-        else nacional.get(r["cultura"], r["rendimento_kg_ha"]), axis=1)
+        else nacional.get(r["param_key"], r["rendimento_kg_ha"]), axis=1)
 
     # teto de sanidade: Ymax_att nunca passa do Ymax oficial, quando existe (plano §2.2)
     def aplica_teto(row):
-        teto = ymax_oficial.get(row["cultura"])
+        teto = ymax_oficial.get(row["param_key"])
         if pd.isna(teto) or teto == "":
             return row["ymax_att_estrato"]
         return min(row["ymax_att_estrato"], float(teto))
@@ -193,7 +222,7 @@ def main():
     # exatamente que ele existe para conter.
 
     # --- junta parâmetros de cultura e de região ----------------------------------
-    df = df.merge(param_culturas, on="cultura", how="left", suffixes=("", "_cultura"))
+    df = df.merge(param_todos, on="param_key", how="left", suffixes=("", "_cultura"))
     df = df.merge(param_regioes, on="regiao", how="left", suffixes=("", "_regiao"))
 
     df["nc_k_cmolc_dm3"] = df.apply(calc_nc_k, axis=1)
@@ -249,12 +278,27 @@ def main():
     # fonte já estava lida e citada (§13) desde a 3ª/4ª rodadas; a correção
     # nunca tinha sido feita porque a nota apontava pra uma entrada de §12
     # que não chegou a ser escrita — ver METODOLOGIA.md §12.1.
+    # N das perenes, por produtividade esperada (= Ymax_att, como na cana e no algodão),
+    # interpolado nos pontos médios das classes das tabelas oficiais:
+    #  - café: Prezotti et al. (2007), adaptada em Embrapa (2020), Tabela 2 (conilon):
+    #    <20, 21-30, 31-50, 51-70 e >70 sc/ha => 200, 260, 320, 380 e 440 kg N/ha
+    #  - laranja: Magalhães e Souza (2009), em Embrapa (2020), Tabela 4, coluna de N
+    #    foliar adequado (23-27 g/kg): <15, 16-20, 21-25, 26-35, 36-40 e >40 t/ha
+    #    => 80, 100, 120, 140, 160 e 180 kg N/ha
+    _ANC_N_CAFE_SC = [15, 25, 40, 60, 80]
+    _N_CAFE = [200, 260, 320, 380, 440]
+    _ANC_N_CITROS_T = [10, 17.5, 23, 30.5, 38, 45]
+    _N_CITROS = [80, 100, 120, 140, 160, 180]
     _ANCORAS_YMAX_ALGODAO = [3000, 4000, 5000, 6000]
     _DOSE_N_ALGODAO = [87.5, 107.5, 127.5, 147.5]  # ponto médio semeadura+cobertura, CT375 Tab.4
 
     def _dose_n(row):
         if row["metodo_n"] in ("formula_balanco_Nf", "fbn_zero_mineral"):
             return float("nan")  # calculado em JS (milho) ou não se aplica (soja)
+        if row["metodo_n"] == "tabela_n_produtividade_cafe":
+            return float(np.interp(row["ymax_att_kg_ha"] / 60.0, _ANC_N_CAFE_SC, _N_CAFE))
+        if row["metodo_n"] == "tabela_n_produtividade_citros":
+            return float(np.interp(row["ymax_att_kg_ha"] / 1000.0, _ANC_N_CITROS_T, _N_CITROS))
         if row["cultura"] == "cana":
             return 1.1 * row["ymax_att_kg_ha"] / 1000.0
         if row["cultura"] == "algodao":
@@ -276,7 +320,11 @@ def main():
         "dose_p2o5_kg_ha", "dose_k2o_kg_ha", "dose_n_kg_ha",
         "dose_n_manutencao_oficial_kg_ha", "metodo_n",
         "r0_p", "r0_k", "frac_area_vinhaca", "tem_soja_no_pam",
+        "param_key", "frac_canephora", "regua_p", "k_p", "k_k", "lag_peso",
     ]
+    for col in ("regua_p", "k_p", "k_k", "lag_peso"):
+        if col not in df:
+            df[col] = np.nan
     final = df[campos_finais].copy()
 
     out_parquet = OUT_DIR / "municipio_cultura_parametros.parquet"
@@ -292,7 +340,7 @@ def main():
         return None if pd.isna(v) else round(float(v), 4)
 
     culturas_meta = {}
-    for _, row in param_culturas.iterrows():
+    for _, row in param_culturas.drop(columns=["param_key"]).iterrows():
         culturas_meta[row["cultura"]] = {
             "alvo_p_pct": nn(row["alvo_p_pct"]) or 80,
             "metodo_n": row["metodo_n"],
@@ -339,6 +387,13 @@ def main():
                 "alvo_p_pct": int(row["alvo_p_pct"]) if pd.notna(row["alvo_p_pct"]) and row["alvo_p_pct"] != "" else 80,
                 "metodo_n": row["metodo_n"],
             }
+            if isinstance(row["regua_p"], str):  # só as perenes carregam estas chaves
+                saida_c = entrada["culturas"][row["cultura"]]
+                saida_c.update({"regua_p": row["regua_p"], "k_p": float(row["k_p"]),
+                                "k_k": float(row["k_k"]), "lag": float(row["lag_peso"])})
+                if row["cultura"] == "cafe":
+                    saida_c["especie"] = "conilon" if row["param_key"] == "cafe_conilon" else "arabica"
+                    saida_c["frac_can"] = round(float(row["frac_canephora"]), 3)
         compacto["municipios"][cd_mun] = entrada
 
     out_json = DASHBOARD_DATA / "parametros_dashboard.json"
@@ -348,7 +403,7 @@ def main():
     print(f"Gravado: {out_json} ({tamanho_mb:.2f} MB)")
 
     print("\n=== Checagem de aceite (Fase D, passo 4) ===")
-    chk = final.merge(param_culturas[["cultura", "ymax_kg_ha"]], on="cultura", suffixes=("", "_chk"))
+    chk = final.merge(param_todos[["param_key", "ymax_kg_ha"]], on="param_key", suffixes=("", "_chk"))
     chk["ymax_kg_ha_chk"] = pd.to_numeric(chk["ymax_kg_ha_chk"], errors="coerce")
     chk_com_teto = chk[chk["ymax_kg_ha_chk"].notna()]
     viola_teto = (chk_com_teto["ymax_att_kg_ha"] > chk_com_teto["ymax_kg_ha_chk"]).sum()
