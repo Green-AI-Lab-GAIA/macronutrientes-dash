@@ -350,10 +350,7 @@ function simularTrajetoria(p, trajN, trajP, trajK, modo, horizonte, regra, basel
   const ncAlvo = arrozAlagadoSul ? NC90_P_SUL_ALAGADO
     : usaSulP ? nc90PSul(p.argila)
     : (p.alvo_p_pct === 90 ? nc90Mehlich1(p.argila) : nc80Mehlich1(p.argila));
-  // 2026-11: alvo de 90% (algodão, NC90 do CT33) também usa LN10 — com LN5 a
-  // curva valia 80% no ponto que a fonte define como 90% (RESPOSTAS B3,
-  // METODOLOGIA.md §3.1/§12.2 rev. 15/10/2026; docs/CORRECOES_2026-11.md).
-  const lnP = (usaSulP || p.alvo_p_pct === 90) ? LN10 : LN5;
+  const lnP = usaSulP ? LN10 : LN5;
   // estoque inicial de P usa o MESMO nível crítico usado como alvo (ncAlvo) —
   // até esta correção usava sempre NC80 do Cerrado, mesmo no Sul/algodão, o
   // que fazia o Yrel do ano 0 variar até 9 pontos conforme a textura para o
