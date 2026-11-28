@@ -11,7 +11,7 @@ const CROPS = [
 // de nomes à mão; ver pipeline/scripts/03_municipios_regiao.py v3. Nordeste
 // Canavieiro adicionada na 8ª rodada de revisão externa, 2026-09, item 1 —
 // Zona da Mata açucareira, sem ela caía toda em "BRASIL_DEFAULT" com premissa
-// de terra de fronteira, ver METODOLOGIA.md §11/§12.1).
+// de terra de fronteira, ver relatório de 11/11/2026, Seção 3.6 e Decisão 5).
 const REGIOES = ["MATOPIBA", "Cerrado Consolidado", "Sul", "Sudeste Canavieiro", "Nordeste Canavieiro"];
 // escopo por estado/município (item pedido, 2026-09): listas montadas uma vez
 // a partir do próprio PARAMS, não precisam de nova fonte de dados.
@@ -21,7 +21,7 @@ const LISTA_MUNICIPIOS = Object.entries(PARAMS.municipios)
   .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
 function normalizaBusca(s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
 const NOTAS_METODO_N = {
-  fbn_zero_mineral: "A soja praticamente não recebe N mineral no Brasil — a fixação biológica (Bradyrhizobium) supre 69–94% do N da planta. Este slider não altera a produção de soja.",
+  fbn_zero_mineral: "A soja não recebe N mineral na recomendação oficial brasileira (Embrapa Soja 2013; Hungria et al. 2006): a fixação biológica supre o N da planta. Este slider não altera a produção de soja.",
   formula_balanco_Nf: "N calculado pela fórmula oficial de balanço (Coelho 2006, Circular Técnica 78; Coelho et al. 2008): Nf = (Ny−Ns)/Ef, por município.",
   tabela_mo_classe_resposta_terras_altas__tabela_sosbai_irrigado: "Dose de referência única (90 kg N/ha; Fageria 1998, citado por Guimarães & Stone 2003). No Sul, o P do arroz irrigado usa o nível crítico de solos alagados da CQFS-RS/SC.",
   tabela_faixa_produtividade_soca__fator_1_1_kg_N_por_t_colmo: "Dose derivada da tabela oficial por faixa de produtividade (IAC Boletim 100, ed. 2022, via Freire et al. 2024), ≈1,1 kg N por tonelada de colmo.",
@@ -254,7 +254,7 @@ const PRECOS_NUTRIENTES = { N: 8.89, P2O5: 9.13, K2O: 5.11 };
    revisado múltiplas vezes a pedido do usuário nesta mesma rodada) --------
    Não é medida estatística de erro (não há verdade de campo pra calibrar
    contra — é simulação, não medição) — é um resumo client-side dos avisos
-   que o próprio motor e a METODOLOGIA.md/AVALIACAO_METODOLOGIA_V8.md já
+   que o próprio motor e o relatório de 11/11/2026 (docs/METODOLOGIA.md) já
    documentam, combinados numa régua. Pesos escolhidos por gravidade
    relativa dos avisos, não calibrados contra erro real.
 
@@ -309,24 +309,24 @@ const PESO_CONFIANCA = {
   regiaoInterpolada: 5,      // idem, entre 150 e 400 km — inferência mais longa
   regiaoSoloVizinho: 8,      // sem âncora da mesma cultura em 400 km: r0 veio do próprio solo do município, régua de fórmula segue genérica
   regiaoSemAncora: 12,       // nenhuma âncora calibrada em 400 km — é o ÚNICO caso que ainda é "parâmetro genérico nacional" de verdade
-  arrozAlagadoSul: 15,       // arroz irrigado do Sul: P/K sem função de resposta validada para solo alagado (§12.2)
-  curvaSulPFaixaBaixa: 15,   // r0_p do município põe o estoque de P na faixa "Baixo"/"Muito baixo" da curva do Sul, não validada (§12.2)
-  algodaoManutencaoExportacao: 8, // "manutenção=exportação" falha no algodão — manutenção oficial é ~1,9x a exportação (§12.2)
-  canaCicloSemiperene: 8,    // cana é semiperene (cana-planta + 4-5 socas); o motor trata como anual (§12.2)
-  milhoSafrinhaSoja: 6,      // soja e milho safrinha do mesmo hectare simulados como campos independentes (§12.2)
-  baselineAtipico2024: 6,    // 2024 (ano-base único) foi climaticamente atípico nesta região (§12.2)
+  arrozAlagadoSul: 15,       // arroz irrigado do Sul: P/K sem função de resposta validada para solo alagado (relatório, Tabela 14)
+  curvaSulPFaixaBaixa: 15,   // r0_p do município põe o estoque de P na faixa "Baixo"/"Muito baixo" da curva do Sul, não validada (relatório, Tabela 14)
+  algodaoManutencaoExportacao: 8, // "manutenção=exportação" falha no algodão — manutenção oficial é ~1,9x a exportação (relatório, Tabela 14)
+  canaCicloSemiperene: 8,    // cana é semiperene (cana-planta + 4-5 socas); o motor trata como anual (relatório, Tabela 14)
+  milhoSafrinhaSoja: 6,      // soja e milho safrinha do mesmo hectare simulados como campos independentes (relatório, Tabela 14)
+  baselineAtipico2024: 6,    // 2024 (ano-base único) foi climaticamente atípico nesta região (relatório, Tabela 14)
 
   // --- EIXO N: só pesa se o N deste município realmente mudou -------------
   doseNReferencia: {
     fbn_zero_mineral: 0,      // soja: FBN, N mineral não limita
-    formula_balanco_Nf: 0,    // milho: fórmula oficial de balanço (Coelho et al. 1992)
+    formula_balanco_Nf: 0,    // milho: fórmula oficial de balanço (Coelho 2006, 2008)
     tabela_mo_classe_resposta_terras_altas__tabela_sosbai_irrigado: 10, // arroz: dose única
     tabela_faixa_produtividade_soca__fator_1_1_kg_N_por_t_colmo: 8,     // cana: fator derivado
     tabela_ct268_375_mais_curva_regional: 10, // algodão: consenso de pesquisa
   },
 
   // --- EIXO P: só pesa se o P deste município realmente mudou -------------
-  razaoPSensivelR0: 8,       // r0_P sozinho move o mesmo cenário de −5% a −17%, sem banda de incerteza
+  razaoPSensivelR0: 8,       // r0_P ±0,2 move soja, P 50%, 3 anos, de −8% a −19% (central −13%; Tabela 14), sem banda de incerteza
   pEnvelhecimentoPorAno: 3,  // envelhecimento/fixação de P no horizonte não modelado — cresce com o nº de anos
   pEnvelhecimentoMax: 12,
 
@@ -489,7 +489,7 @@ function calcularConfianca(cultura, c, r, cenarioEfetivo, cd) {
 
   if (mudouP) {
     deduz(PESO_CONFIANCA.razaoPSensivelR0, "alteracao",
-      "Você alterou P: r0_P (fertilidade inicial) sozinho pode mover o mesmo cenário de −5% a −17%, e não há banda de incerteza nenhuma em volta dele");
+      "Você alterou P: r0_P (fertilidade inicial) deslocado em ±0,2 leva a soja com P a 50% por 3 anos de −8% a −19%, contra −13% no valor central, e não há banda de incerteza nenhuma em volta dele");
     if (state.modo === "dose" && state.horizonte > 1) {
       deduz(Math.min(PESO_CONFIANCA.pEnvelhecimentoPorAno * (state.horizonte - 1), PESO_CONFIANCA.pEnvelhecimentoMax),
         "alteracao", "Você alterou P com horizonte de " + state.horizonte + " anos: envelhecimento/fixação do P ao longo do tempo não é modelado");
@@ -702,7 +702,7 @@ function calcularResultados() {
   const porRegiao = {};          // item 5: reusado pelo narrador e pelo card de região
   let nMunicipiosCortados = 0, nMunicipiosCensurados = 0; // item 1 (3ª rodada):
   // regra "mínimo" + teto Yrel_N=0,90 pode zerar a razão combinada mesmo com
-  // corte real de P/K — ver METODOLOGIA.md §12.2 e rodarCenario.censuraMinimo
+  // corte real de P/K — ver relatório, Seção 3.4 e rodarCenario.censuraMinimo
   // censuraPorNutriente: qual nutriente é o gargalo (r.argmin) nos municípios
   // censurados — a suposição original (é sempre N, pelo teto 0,90) só vale
   // fora da soja; na soja Yrel_N é sempre 1,0 (FBN) e NUNCA pode ser o
@@ -714,7 +714,7 @@ function calcularResultados() {
   // (município fora do índice) — vira aviso fixo acima do mapa.
   let nMunGradiente = 0, nMunInvHerdado = 0, nMunInvSemDado = 0;
   let nMunicipiosCurvaSulPBaixa = 0; // item 4 (3ª rodada): curva de P do Sul
-  // sem validação contra as faixas baixas da CQFS — ver METODOLOGIA.md §5.4/§12
+  // sem validação contra as faixas baixas da CQFS — ver relatório, Seção 3.2 e Tabela 14
 
   for (const cd in PARAMS.municipios) {
     const mun = PARAMS.municipios[cd];
@@ -1408,7 +1408,7 @@ function atualizarStats(calc) {
   // item 1 (3ª rodada de revisão externa, 2026-09): regra "mínimo" pode fazer
   // a razão combinada ficar em 0,0% mesmo com corte real de algum nutriente,
   // quando OUTRO nutriente já era o mais limitante nos dois lados — ver
-  // METODOLOGIA.md §12.2. Só avisa quando a regra é "mínimo" e existe pelo
+  // relatório, Seção 3.4. Só avisa quando a regra é "mínimo" e existe pelo
   // menos 1 município nessa situação, dentro do escopo cortado.
   //
   // O nutriente-gargalo varia por cultura/cenário — a versão anterior desta
@@ -1452,7 +1452,7 @@ function atualizarStats(calc) {
   }
 
   // item 4 (3ª rodada de revisão externa, 2026-09): a curva de P do Sul
-  // (CQFS-RS/SC, §5.4) só foi validada no ponto crítico (90%) — abaixo de
+  // (CQFS-RS/SC; relatório, Seção 3.2) só foi validada no ponto crítico (90%) — abaixo de
   // ~66% desse ponto (faixas "Baixo"/"Muito baixo" da própria CQFS), a curva
   // é sistematicamente otimista (chega a mostrar 53% onde a fonte diz <40%).
   const notaCurvaSul = document.getElementById("statCurvaSulNota");
@@ -1463,7 +1463,7 @@ function atualizarStats(calc) {
       " município(s) da região Sul têm estoque de P numa faixa (\"Baixo\"/\"Muito baixo\" da " +
       "CQFS-RS/SC) onde a curva de resposta não foi validada contra a fonte e tende a ser " +
       "otimista — o impacto real de um corte de P nesses casos pode ser maior do que o número " +
-      "mostrado. Ver METODOLOGIA.md §5.4.";
+      "mostrado. Ver relatório de 11/11/2026, Seção 3.2 e Tabela 14.";
   }
 
   // 11ª rodada: aviso do degradê. Aparece só com o degradê ligado, e diz
@@ -2100,7 +2100,7 @@ function montarTextosConfianca() {
     `calibrado contra erro real, são as lacunas de fonte que a própria metodologia documenta. Contexto que NÃO entra ` +
     `nesta conta porque vale pro projeto inteiro e não muda com o que você altera: o rendimento-base (PAM/IBGE) é ` +
     `atribuição de comitê, não medição de campo, e o modelo não tem pH/calagem/alumínio nem componente hídrico em lugar ` +
-    `nenhum. Ver METODOLOGIA.md §12.2.`;
+    `nenhum. Ver relatório de 11/11/2026, Seção 5 e Tabela 14.`;
 
   // 10ª rodada: os números das pontas viraram campos editáveis
   // (#confMinInput/#confMaxInput); aqui fica só o rótulo da ponta verde.
@@ -2115,13 +2115,13 @@ function montarTextosConfianca() {
     `genérico nacional), arroz irrigado do Sul, curva de P do Sul fora da faixa validada, "manutenção=exportação" no ` +
     `algodão, ciclo semiperene da cana tratado como anual, soja + milho safrinha no mesmo hectare, e 2024 como ano-base ` +
     `atípico em MATOPIBA/Cerrado Consolidado/Sul. ALTERAÇÃO desconta só no eixo que você mexeu: em N, a fonte da dose de ` +
-    `referência da cultura; em P, a sensibilidade a r0_P (−5% a −17% sozinho) e o envelhecimento de P não modelado; ` +
+    `referência da cultura; em P, a sensibilidade a r0_P (±0,2 leva a soja, P 50%, 3 anos, de −8% a −19%, contra −13%) e o envelhecimento de P não modelado; ` +
     `em K, a curva extrapolada por analogia, o balanço só com perdas, a lixiviação reaplicada a cada ano, o nível ` +
     `crítico sem valor oficial da cultivar, o método de resina na cana e a vinhaça; e, em qualquer eixo, o HORIZONTE ` +
     `(cada ano é mais um passo de balanço encadeado realimentando o seguinte — o desconto cresce com o número de anos), ` +
     `censura/inversão de sinal da regra "mínimo" e trajetória com ano acima de 100%. Sem nenhum corte o horizonte não ` +
     `desconta nada: cenário e baseline são idênticos por construção em qualquer número de anos, então não existe ` +
-    `diferença sobre a qual duvidar. Ver METODOLOGIA.md e AVALIACAO_METODOLOGIA_V8.md.`;
+    `diferença sobre a qual duvidar. Ver relatório de 11/11/2026 (Seção 5, Tabela 14 e Decisão 29).`;
 }
 
 /* ---------- boot ---------- */

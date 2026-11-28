@@ -134,7 +134,7 @@
     // ---- 4/5. nutrientes ----
     const naoEntram = [];
     if (soja) naoEntram.push(item({rotulo: "N", valor: "soja: N mineral não limita (fixação biológica); Yrel_N = 1 sempre",
-      selo: "pesquisa", fontes: ["salvagiotti2008"]}));
+      selo: "oficial", fontes: ["embrapa_soja2013", "hungria2006"]}));
     for (const nut of ["N", "P", "K"]) {
       if (nut === "N" && soja) continue;
       if (!entra(nut)) { naoEntram.push(item({rotulo: nut, valor: "não alterado e não limitante: sem efeito neste resultado"})); continue; }
@@ -230,18 +230,19 @@
         vars: [["a", "argila (%)", f1(c.argila), ["est_argila"]]], fontes: ["ct33_2016"].concat(cultura === "arroz" ? ["est_alvo_arroz"] : [])}));
     } else if (fonte === "sul") {
       out.push(item({rotulo: "Nível crítico de P no Sul (90%)", valor: f2(b.ncAlvo) + " mg/dm³, interpolado pela argila (" + f1(c.argila) + "%)",
-        selo: "oficial", fontes: ["cqfs2016", "correcoes"],
-        tabela: {cab: ["Classe de argila", "> 60%", "41–60%", "21–40%", "≤ 20%"], linhas: [["Início da faixa \"Alto\" (mg/dm³)", "9,1", "12,1", "18,1", "30,1"],
-          ["Âncora de argila usada", "65%", "45%", "25%", "10%"]]},
-        nota: "Valores da 11ª ed. (2016) desde 2026-11 (antes 2004). Interpolação linear entre as âncoras."}));
+        selo: "oficial", fontes: ["cqfs2004", "gatiboni2015"], contestado: "pSul",
+        tabela: {cab: ["Argila do solo", "10%", "25%", "45%", "65%"], linhas: [["Nível crítico (mg/dm³)", "21,1", "12,1", "9,1", "6,1"]]},
+        nota: "CQFS-RS/SC, 10ª ed. (2004). Interpolação linear entre as âncoras de argila. A 11ª ed. (2016) eleva os níveis em 40% a 50% (Decisão 12, pendente)."}));
     } else {
       out.push(item({rotulo: "Nível crítico de P, arroz irrigado no Sul", valor: f1(b.ncAlvo) + " mg/dm³ (fixo, sem classe de argila)",
-        selo: "oficial", fontes: ["cqfs2016"]}));
+        selo: "oficial", fontes: ["cqfs2004"], contestado: "arrozSul",
+        nota: "Nível de solo alagado para todo o arroz do Sul; a CQFS-RS/SC considera a diferenciação por argila desnecessária sob inundação (Decisão 13, pendente)."}));
     }
     out.push(item({rotulo: "Curva de resposta a P", selo: "estimativa", tex: "Y_{rel,P} = 1 - e^{-k \\cdot X / NC}",
       vars: [["X", "P no solo (mg/dm³)", "ver balanço", []], ["NC", "nível crítico", f2(b.ncAlvo), []],
-        ["k", b.lnP > 2 ? "ln 10: Y_rel = 90% em X = NC" : "ln 5: Y_rel = 80% em X = NC", f4(b.lnP), b.lnP > 2 ? ["cqfs2016"] : ["ct33_2016"]]],
-      fontes: ["est_curva_p"].concat(cultura === "algodao" ? ["correcoes"] : [])}));
+        ["k", b.lnP > 2 ? "ln 10: Y_rel = 90% em X = NC" : "ln 5: Y_rel = 80% em X = NC", f4(b.lnP), b.lnP > 2 ? ["cqfs2004"] : ["ct33_2016"]]],
+      fontes: ["est_curva_p"], contestado: cultura === "algodao" ? "pAlgodao" : null,
+      nota: cultura === "algodao" ? "Algodão: NC90 do CT33 com k = ln 5, em qualquer região; a curva devolve 80% no nível crítico (Decisão 11, pendente)." : null}));
     out.push(item({rotulo: "P inicial", valor: f2(b.p0) + " mg/dm³", selo: "estimativa", tex: "P_0 = r_{0,P} \\cdot NC",
       vars: [["r_{0,P}", "fertilidade inicial da região", f1(c.r0_p), ["est_r0"]]], fontes: ["est_r0"], contestado: "r0"}));
     if (modoDose) {
@@ -263,19 +264,21 @@
     const b = R.base;
     const mg = b.ncPotassio * 391;
     if (b.fonteNcK === "cultura") {
-      const f = cultura === "soja" ? ["ct33_1996"] : cultura === "milho" ? ["melo1998"] : ["raij1997", "bt100_errata", "correcoes"];
+      const f = cultura === "soja" ? ["ct33_1996"] : cultura === "milho" ? ["wendling2008"] : ["raij1997"];
       out.push(item({rotulo: "Nível crítico de K da cultura", valor: f2(b.ncPotassio) + " cmolc/dm³ (" + f0(mg) + " mg/dm³)",
         selo: cultura === "milho" ? "pesquisa" : "oficial", fontes: f,
-        nota: cultura === "cana" ? "Ponto de 90% da produção relativa (topo de \"baixo\", 1,5 mmolc/dm³) desde 2026-11; antes 0,30 (100%)."
-          : cultura === "milho" ? "⚠ fonte não verificada." : null}));
+        contestado: cultura === "milho" ? "kMilho" : cultura === "cana" ? "kCana" : null,
+        nota: cultura === "cana" ? "0,30 cmolc/dm³ por resina, topo da classe média, tratado como o ponto de 90% (Decisão 16, pendente)."
+          : cultura === "milho" ? "Wendling et al. (2008), plantio direto no Paraguai, citado em Melo et al. (2021); a fonte oficial brasileira mais próxima dá 0,18 (Decisão 17, pendente)." : null}));
     } else if (b.fonteNcK === "sul") {
       out.push(item({rotulo: "Nível crítico de K no Sul, por CTC", valor: f0(mg) + " mg/dm³ (CTC " + f1(c.ctc) + " cmolc/dm³)", selo: "oficial",
-        fontes: ["cqfs2016", "correcoes"], tabela: {cab: ["CTC pH 7 (cmolc/dm³)", "≤ 7,5", "7,6–15", "15,1–30", "> 30"],
-          linhas: [["Teor crítico (mg/dm³)", "60", "90", "120", "135"]]}}));
+        fontes: ["cqfs2004"], contestado: "pSul", tabela: {cab: ["CTC pH 7 (cmolc/dm³)", "≤ 5,0", "5,1–15,0", "> 15,0"],
+          linhas: [["Teor crítico (mg/dm³)", "45", "60", "90"]]},
+        nota: "CQFS-RS/SC, 10ª ed. (2004), item 5.3.2; usado por arroz e algodão no Sul (Decisões 12 e 14)."}));
     } else {
       out.push(item({rotulo: "Nível crítico de K (Cerrado, culturas anuais)", valor: f0(mg) + " mg/dm³ (CTC " + f1(c.ctc) + " cmolc/dm³)",
-        selo: "oficial", fontes: ["ct375", "correcoes"],
-        nota: c.ctc <= 4 ? "CTC ≤ 4: ponto médio de 31–40 (35,5 mg/dm³)." : "Limite inferior da faixa \"Adequado\" 51–80 (desde 2026-11; antes ponto médio 65,5)."}));
+        selo: "oficial", fontes: ["ct375"], contestado: "kArrozAlgodao",
+        nota: "Ponto médio da faixa \"Adequado\" do CT375: 35,5 mg/dm³ para CTC ≤ 4 (faixa de 31 a 40) e 65,5 para CTC > 4 (faixa de 51 a 80) (Decisão 15, pendente)."}));
     }
     out.push(item({rotulo: "Curva de resposta a K", selo: "estimativa", tex: "Y_{rel,K} = 1 - e^{-\\ln 10 \\cdot X / NC_K}",
       vars: [["X", "K trocável (cmolc/dm³)", "ver balanço", []], ["NC_K", "nível crítico", f3(b.ncPotassio), []]],
@@ -285,9 +288,10 @@
     if (modoDose) {
       out.push(item({rotulo: "Dose de manutenção de K₂O", valor: f1(c.dose_k2o) + " kg/ha", selo: "estimativa",
         tex: "D_K = e_K \\cdot Y_{obs}", vars: [["e_K", "exportação de K₂O por t", f3(c.export_k2o) + " kg/t", exportFonte(cultura, "K")],
-          ["Y_{obs}", "rendimento observado", f3(c.rend_kg_ha / 1000) + " t/ha", ["pam5457"]]], fontes: ["est_dose_manut"]}));
+          ["Y_{obs}", "rendimento observado", f3(c.rend_kg_ha / 1000) + " t/ha", ["pam5457"]]], fontes: ["est_dose_manut"], contestado: (cultura === "soja" || cultura === "cana") ? "exportacaoK" : null}));
       out.push(item({rotulo: "Conversão de K₂O em teor no solo", valor: "9,4 kg K₂O/ha = +0,01 cmolc/dm³ (0–20 cm)", selo: "oficial",
-        fontes: ["sousa_lobato_k"], contestado: "kNaoTrocavel"}));
+        fontes: ["sousa_lobato_k"], contestado: "kNaoTrocavel",
+        nota: "O balanço de K não libera K não trocável (Decisão 18) e a dose de referência não repõe a lixiviação (Decisão 26, pendente)."}));
     } else {
       out.push(item({rotulo: "Teor no solo (modo teor)", valor: f3(R.cen.anos[0].xK) + " cmolc/dm³", selo: "usuario",
         tex: "X_K = r_{0,K} \\cdot NC_K \\cdot c_K", vars: [["c_K", "multiplicador do slider", f2(R.cen.anos[0].cK), []]], fontes: ["metodologia"]}));
@@ -311,7 +315,7 @@
       vars: [["MO", "matéria orgânica (%)", f1(c.mo), ["est_ctc_mo"]]], fontes: ["coelho2006", "coelho2008"]}));
     if (n.metodo === "formula_balanco_Nf") {
       out.push(item({rotulo: "Crédito de N após soja", valor: f1(n.credito) + " kg N/ha", selo: "estimativa",
-        tex: "C = 25 \\text{ se região} \\in \\{\\text{MATOPIBA}, \\text{Cerrado consolidado}\\} \\text{ e há soja no município; senão } 0",
+        tex: "C = 25\\ \\text{(só em MATOPIBA e Cerrado consolidado, com soja no município; senão } 0\\text{)}",
         fontes: ["est_credito_n"]}));
       out.push(item({rotulo: "Demanda de N do milho (Ny)", valor: f1(n.ny) + " kg N/ha", selo: "oficial",
         tex: "N_y = 0{,}014 \\cdot Y_{att} + 0{,}010 \\cdot \\frac{Y_{att}(1 - IC)}{IC}",
@@ -343,7 +347,7 @@
     const minimo = cen.regra === "minimo";
     out.push(item({rotulo: "Regra de combinação", valor: minimo ? "mínimo (Liebig): o nutriente mais limitante manda" : "multiplicativa (Mitscherlich-Baule)",
       selo: "pesquisa", tex: minimo ? "Y_{rel} = \\min(Y_{rel,N}, Y_{rel,P}, Y_{rel,K})" : "Y_{rel} = Y_{rel,N} \\cdot Y_{rel,P} \\cdot Y_{rel,K}",
-      fontes: ["metodologia"], nota: "Escolha no painel (Configurações avançadas); METODOLOGIA §3.2."}));
+      fontes: ["metodologia"], nota: "Escolha no painel (Configurações avançadas); relatório, Seção 3.4 e Decisão 25."}));
     out.push(item({rotulo: "Rendimento relativo por nutriente (último ano)", selo: "estimativa",
       tabela: {cab: ["", "N", "P", "K", "Combinado"], linhas: [
         ["Baseline (100%)", soja ? "1 (FBN)" : f4(yb.N), f4(yb.P), f4(yb.K), f4(R.yrelBaseline)],
@@ -428,8 +432,8 @@
     if (f.est !== undefined) {
       const base = (f.base || []).map(b => fonteHtml(b)).join("");
       return `<li class="fonte est"><span class="selo selo-estimativa">🧪</span> <b>${esc(f.origem || ORIGEM_CLAUDE)}</b> ${esc(f.est)}` +
-        (f.secao ? ` <span class="fonte-sec">METODOLOGIA ${esc(f.secao)}</span>` : "") +
-        (f.correcao ? ` <span class="fonte-sec">correção 2026-11, ${esc(f.correcao)}</span>` : "") + extra +
+        (f.secao ? ` <span class="fonte-sec">Relatório ${esc(f.secao)}</span>` : "") +
+        extra +
         (base ? `<ul class="fontes-base">${base}</ul>` : "") + "</li>";
     }
     const link = f.url ? ` <a href="${esc(f.url)}" target="_blank" rel="noopener">abrir fonte ↗</a>` : "";
@@ -490,7 +494,7 @@
     if (m.conferido === false) h += `<p class="fitem-contestado">Aviso: o número recalculado aqui difere do mapa. Recarregue a página.</p>`;
     h += `<p class="fontes-legenda">${Object.values(SELOS).map(s => s.ic + " " + s.txt).join(" · ")} · (C) = premissa contestada, clique para ver os motivos</p>`;
     for (const s of m.secoes) h += `<section class="fsecao"><h3>${esc(s.titulo)}</h3><ul class="fitens">${s.itens.map(itemHtml).join("")}</ul></section>`;
-    h += `<p class="fontes-rodape">Gerado pelo painel Estoque do Solo a partir do próprio cálculo do mapa. Fontes: METODOLOGIA.md (revisão de 15/10/2026), RESPOSTAS_origem_dos_numeros_2026-10-15.md e docs/CORRECOES_2026-11.md.</p>`;
+    h += `<p class="fontes-rodape">Gerado pelo painel Estoque do Solo a partir do próprio cálculo do mapa. Fonte: relatório técnico de cenários do simulador Estoque do Solo, primeira versão, 11/11/2026 (docs/METODOLOGIA.md).</p>`;
     return h;
   }
 
@@ -502,7 +506,7 @@
     if (jaCitadas.has(id)) return [`${pad}- ${curta(id)}`];
     jaCitadas.add(id);
     if (f.est !== undefined) {
-      const out = [`${pad}- 🧪 ${f.origem || ORIGEM_CLAUDE} ${f.est}${f.secao ? " (METODOLOGIA " + f.secao + ")" : ""}${f.correcao ? " (correção 2026-11, " + f.correcao + ")" : ""}`];
+      const out = [`${pad}- 🧪 ${f.origem || ORIGEM_CLAUDE} ${f.est}${f.secao ? " (Relatório " + f.secao + ")" : ""}`];
       (f.base || []).forEach(b => out.push(...fonteMd(b, nivel + 1)));
       return out;
     }
@@ -533,7 +537,7 @@
         }
       }
     }
-    L.push("", "_Gerado pelo painel Estoque do Solo a partir do próprio cálculo do mapa. Fontes: METODOLOGIA.md (revisão de 15/10/2026), RESPOSTAS_origem_dos_numeros_2026-10-15.md e docs/CORRECOES_2026-11.md._");
+    L.push("", "_Gerado pelo painel Estoque do Solo a partir do próprio cálculo do mapa. Fonte: relatório técnico de cenários do simulador Estoque do Solo, primeira versão, 11/11/2026 (docs/METODOLOGIA.md)._");
     return L.join("\n");
   }
 
