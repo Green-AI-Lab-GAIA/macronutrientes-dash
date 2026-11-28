@@ -645,13 +645,6 @@ function estaNoEscopo(cd, mun, c) {
   }
 }
 
-// área de soja ÷ área da cultura da linha, no mesmo município (PAM 2024); só
-// é lida pelo crédito de N do milho. 0 quando o município não tem soja.
-function razaoSojaNoMunicipio(mun, c) {
-  const soja = mun.culturas.soja;
-  return (soja && c.area_ha > 0) ? soja.area_ha / c.area_ha : 0;
-}
-
 /* ---------- cálculo de cenário por município, para a cultura ativa ------- */
 // Cenário global montado a partir dos sliders (o mesmo para todos os
 // municípios; o degradê e o escopo são aplicados por linha). Extraído em
@@ -695,9 +688,6 @@ function montarParamsLinha(cultura, mun, c) {
                         // (CQFS-RS/SC), crédito de N soja->milho por região
       tem_soja_no_pam: c.tem_soja, // item 8 (3ª rodada): só credita N se o
                                    // município tem soja de verdade no PAM
-      // 2026-11: crédito de N soja->milho proporcional à área (motor_npk.js,
-      // creditoNRotacaoMilho) — área de soja ÷ área desta cultura no município
-      razao_soja_milho: razaoSojaNoMunicipio(mun, c),
   };
 }
 

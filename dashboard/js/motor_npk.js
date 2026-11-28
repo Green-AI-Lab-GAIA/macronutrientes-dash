@@ -135,17 +135,8 @@ const REGIOES_SAFRINHA_APOS_SOJA = new Set(["MATOPIBA", "Cerrado Consolidado"]);
 // linhas de milho (19%) recebiam o crédito num município sem nenhuma soja
 // plantada, onde "milho em sucessão à soja" é impossível por construção
 // (item 8 da revisão externa de 3ª rodada, 2026-09).
-//
-// 2026-11 (METODOLOGIA.md §7.2 / RESPOSTAS B8.2-3, rev. 15/10/2026): deixa de
-// valer só em MATOPIBA/Cerrado Consolidado e passa a ser proporcional à área,
-// em todas as regiões: crédito = 25 × min(1, área de soja ÷ área de milho)
-// no município (PAM 2024) — a fração do milho que pode vir depois de soja é
-// limitada pela área de soja. Sem soja no município, crédito 0. O argumento
-// `regiao` fica só por compatibilidade de assinatura. Ver
-// docs/CORRECOES_2026-11.md.
-function creditoNRotacaoMilho(regiao, temSoja, razaoSojaMilho) {
-  if (!temSoja || !(razaoSojaMilho > 0)) return 0;
-  return 25 * Math.min(1, razaoSojaMilho);
+function creditoNRotacaoMilho(regiao, temSoja) {
+  return (REGIOES_SAFRINHA_APOS_SOJA.has(regiao) && temSoja) ? 25 : 0;
 }
 
 function nDemandaBalanco(ymaxAttKgHa, nsKgHa, ef, pctNPalhada = 0.010, pctNGrao = 0.014, indiceColheita = 0.5) {
@@ -249,7 +240,7 @@ function efeitoFertilizanteRefN(p) {
     // crédito de rotação soja->milho (item 10) soma direto a Ns — é N que o
     // solo entrega além da mineralização da MO, mesma categoria de "sempre
     // disponível, não escala com cN" (plano §1.2/§7.1).
-    const ns = nsBase + creditoNRotacaoMilho(p.regiao, p.tem_soja_no_pam, p.razao_soja_milho);
+    const ns = nsBase + creditoNRotacaoMilho(p.regiao, p.tem_soja_no_pam);
     // Nf já é líquido de Ns por construção (Nf=(Ny-Ns)/Ef) — o efeito em
     // unidades de N-planta é Ef*Nf = Ny-Ns.
     const nf = nDemandaBalanco(p.ymax_att, ns, p.ef_n);
@@ -268,8 +259,7 @@ function detalheN(p) {
   const out = {metodo: p.metodo_n, mo: p.mo, nsBase: nsDaMateriaOrganica(p.mo), credito: 0};
   if (p.metodo_n === "fbn_zero_mineral") return Object.assign(out, {ns: out.nsBase, efeito: 0});
   if (p.metodo_n === "formula_balanco_Nf") {
-    out.credito = creditoNRotacaoMilho(p.regiao, p.tem_soja_no_pam, p.razao_soja_milho);
-    out.razaoSojaMilho = p.razao_soja_milho;
+    out.credito = creditoNRotacaoMilho(p.regiao, p.tem_soja_no_pam);
     out.ns = out.nsBase + out.credito;
     out.ymaxAtt = p.ymax_att; out.ef = p.ef_n;
     out.massaPalhada = p.ymax_att / 0.5 * (1 - 0.5);

@@ -180,8 +180,7 @@ def ns_da_materia_organica(mo_pct: float) -> float:
 REGIOES_SAFRINHA_APOS_SOJA = {"MATOPIBA", "Cerrado Consolidado"}
 
 
-def credito_n_rotacao_milho(regiao: str, tem_soja_no_pam: bool = True,
-                            razao_soja_milho: float | None = None) -> float:
+def credito_n_rotacao_milho(regiao: str, tem_soja_no_pam: bool = True) -> float:
     """🧪 Crédito de N (kg/ha) somado a Ns quando o milho é cultivado em
     sucessão à soja — resíduos de soja (baixa relação C/N) mineralizam rápido
     e liberam N extra para a cultura seguinte, mecanismo bem documentado (não
@@ -198,12 +197,7 @@ def credito_n_rotacao_milho(regiao: str, tem_soja_no_pam: bool = True,
     critério era só regional, e 19% das linhas de milho recebiam o crédito
     num município sem nenhuma soja registrada no PAM, onde a premissa de
     sucessão é impossível por construção."""
-    # 2026-11 (METODOLOGIA.md §7.2 / RESPOSTAS B8.2-3): proporcional à área, em
-    # todas as regiões — 25 × min(1, área soja ÷ área milho) do município (PAM
-    # 2024); sem soja, 0. `regiao` mantido só por compatibilidade.
-    if not tem_soja_no_pam or razao_soja_milho is None or not razao_soja_milho > 0:
-        return 0.0
-    return 25.0 * min(1.0, razao_soja_milho)
+    return 25.0 if (regiao in REGIOES_SAFRINHA_APOS_SOJA and tem_soja_no_pam) else 0.0
 
 
 def yrel_n_mitscherlich(n_disponivel_kg_ha: float, n_demanda_kg_ha: float,

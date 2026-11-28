@@ -311,8 +311,8 @@
       vars: [["MO", "matéria orgânica (%)", f1(c.mo), ["est_ctc_mo"]]], fontes: ["coelho2006", "coelho2008"]}));
     if (n.metodo === "formula_balanco_Nf") {
       out.push(item({rotulo: "Crédito de N após soja", valor: f1(n.credito) + " kg N/ha", selo: "estimativa",
-        tex: "C = 25 \\cdot \\min\\left(1, \\frac{A_{soja}}{A_{milho}}\\right)",
-        vars: [["A_{soja}/A_{milho}", "razão de áreas no município", f2(n.razaoSojaMilho || 0), ["pam5457"]]], fontes: ["est_credito_n", "correcoes"]}));
+        tex: "C = 25 \\text{ se região} \\in \\{\\text{MATOPIBA}, \\text{Cerrado consolidado}\\} \\text{ e há soja no município; senão } 0",
+        fontes: ["est_credito_n"]}));
       out.push(item({rotulo: "Demanda de N do milho (Ny)", valor: f1(n.ny) + " kg N/ha", selo: "oficial",
         tex: "N_y = 0{,}014 \\cdot Y_{att} + 0{,}010 \\cdot \\frac{Y_{att}(1 - IC)}{IC}",
         vars: [["Y_{att}", "rendimento atingível (kg/ha)", f0(n.ymaxAtt), ["est_ymax_att"]], ["IC", "índice de colheita", "0,5", ["coelho2008"]]],
