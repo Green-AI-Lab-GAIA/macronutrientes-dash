@@ -537,7 +537,3 @@
     .fonte a::after{content:" (" attr(href) ")"; font-weight:400; word-break:break-all;}
   }
   .fonte-repetida{color:var(--ink-muted);}
-  .botao-c{border:1px solid var(--loss-soft-border); background:var(--loss-soft); color:var(--loss-ink); border-radius:6px;
-    padding:0 5px; font-size:11px; font-weight:700; cursor:pointer; line-height:1.5;}
-  .botao-c[aria-expanded="true"]{background:var(--loss); color:var(--surface);}
-  @media print{ .fitem-contestado[hidden]{display:block !important;} .botao-c{display:none;} }

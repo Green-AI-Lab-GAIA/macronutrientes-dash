@@ -230,7 +230,7 @@
         vars: [["a", "argila (%)", f1(c.argila), ["est_argila"]]], fontes: ["ct33_2016"].concat(cultura === "arroz" ? ["est_alvo_arroz"] : [])}));
     } else if (fonte === "sul") {
       out.push(item({rotulo: "Nível crítico de P no Sul (90%)", valor: f2(b.ncAlvo) + " mg/dm³, interpolado pela argila (" + f1(c.argila) + "%)",
-        selo: "oficial", fontes: ["cqfs2004", "gatiboni2015"],
+        selo: "oficial", fontes: ["cqfs2004", "gatiboni2015", "cqfs2016"],
         tabela: {cab: ["Argila do solo", "10%", "25%", "45%", "65%"], linhas: [["Nível crítico (mg/dm³)", "21,1", "12,1", "9,1", "6,1"]]},
         nota: "CQFS-RS/SC, 10ª ed. (2004). Interpolação linear entre as âncoras de argila. A 11ª ed. (2016) eleva os níveis em 40% a 50% (Decisão 12, pendente)."}));
     } else {
@@ -264,14 +264,14 @@
     const b = R.base;
     const mg = b.ncPotassio * 391;
     if (b.fonteNcK === "cultura") {
-      const f = cultura === "soja" ? ["ct33_1996"] : cultura === "milho" ? ["wendling2008"] : ["raij1997"];
+      const f = cultura === "soja" ? ["ct33_1996"] : cultura === "milho" ? ["wendling2008", "ribeiro1999"] : ["raij1997"];
       out.push(item({rotulo: "Nível crítico de K da cultura", valor: f2(b.ncPotassio) + " cmolc/dm³ (" + f0(mg) + " mg/dm³)",
         selo: cultura === "milho" ? "pesquisa" : "oficial", fontes: f,
         nota: cultura === "cana" ? "0,30 cmolc/dm³ por resina, topo da classe média, tratado como o ponto de 90% (Decisão 16, pendente)."
           : cultura === "milho" ? "Wendling et al. (2008), plantio direto no Paraguai, citado em Melo et al. (2021); a fonte oficial brasileira mais próxima dá 0,18 (Decisão 17, pendente)." : null}));
     } else if (b.fonteNcK === "sul") {
       out.push(item({rotulo: "Nível crítico de K no Sul, por CTC", valor: f0(mg) + " mg/dm³ (CTC " + f1(c.ctc) + " cmolc/dm³)", selo: "oficial",
-        fontes: ["cqfs2004"], tabela: {cab: ["CTC pH 7 (cmolc/dm³)", "≤ 5,0", "5,1–15,0", "> 15,0"],
+        fontes: ["cqfs2004", "cqfs2016"], tabela: {cab: ["CTC pH 7 (cmolc/dm³)", "≤ 5,0", "5,1–15,0", "> 15,0"],
           linhas: [["Teor crítico (mg/dm³)", "45", "60", "90"]]},
         nota: "CQFS-RS/SC, 10ª ed. (2004), item 5.3.2; usado por arroz e algodão no Sul (Decisões 12 e 14)."}));
     } else {
@@ -289,7 +289,7 @@
         tex: "D_K = e_K \\cdot Y_{obs}", vars: [["e_K", "exportação de K₂O por t", f3(c.export_k2o) + " kg/t", exportFonte(cultura, "K")],
           ["Y_{obs}", "rendimento observado", f3(c.rend_kg_ha / 1000) + " t/ha", ["pam5457"]]], fontes: ["est_dose_manut"]}));
       out.push(item({rotulo: "Conversão de K₂O em teor no solo", valor: "9,4 kg K₂O/ha = +0,01 cmolc/dm³ (0–20 cm)", selo: "oficial",
-        fontes: ["sousa_lobato_k"],
+        fontes: ["sousa_lobato_k", "rosolem2012", "steiner2014"],
         nota: "O balanço de K não libera K não trocável (Decisão 18) e a dose de referência não repõe a lixiviação (Decisão 26, pendente)."}));
     } else {
       out.push(item({rotulo: "Teor no solo (modo teor)", valor: f3(R.cen.anos[0].xK) + " cmolc/dm³", selo: "usuario",
@@ -477,7 +477,7 @@
     jaCitadas = new Set();
     let h = `<div class="fontes-resumo">${m.resumo.map(l => `<p>${esc(l)}</p>`).join("")}</div>`;
     if (m.conferido === false) h += `<p class="fitem-contestado">Aviso: o número recalculado aqui difere do mapa. Recarregue a página.</p>`;
-    h += `<p class="fontes-legenda">${Object.values(SELOS).map(s => s.ic + " " + s.txt).join(" · ")} · (C) = premissa contestada, clique para ver os motivos</p>`;
+    h += `<p class="fontes-legenda">${Object.values(SELOS).map(s => s.ic + " " + s.txt).join(" · ")}</p>`;
     for (const s of m.secoes) h += `<section class="fsecao"><h3>${esc(s.titulo)}</h3><ul class="fitens">${s.itens.map(itemHtml).join("")}</ul></section>`;
     h += `<p class="fontes-rodape">Gerado pelo painel Estoque do Solo a partir do próprio cálculo do mapa. Fonte: relatório técnico de cenários do simulador Estoque do Solo, primeira versão, 11/11/2026 (docs/METODOLOGIA.md).</p>`;
     return h;
@@ -542,15 +542,6 @@
     if (focoAntes && focoAntes.focus) focoAntes.focus();
   }
   overlay.addEventListener("click", e => { if (e.target === overlay) fechar(); });
-  // (C): abre/fecha o aviso de premissa contestada
-  document.getElementById("fontesCorpo").addEventListener("click", e => {
-    const b = e.target.closest(".botao-c");
-    if (!b) return;
-    const alvo = document.getElementById(b.dataset.alvo);
-    if (!alvo) return;
-    alvo.hidden = !alvo.hidden;
-    b.setAttribute("aria-expanded", String(!alvo.hidden));
-  });
   document.getElementById("fontesFechar").onclick = fechar;
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !overlay.hidden) fechar(); });
   document.getElementById("fontesImprimir").onclick = () => window.print();

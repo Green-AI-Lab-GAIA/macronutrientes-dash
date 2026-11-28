@@ -67,34 +67,33 @@ tipo "de onde saiu esse resultado?" tenha resposta com um clique.
 
 ### Selos (um por item)
 - ✅ oficial — 🔬 pesquisa — 🧪 estimativa do projeto — ⚠ extrapolação.
-- Estimativa do projeto: uma linha, sem link, no formato
-  "🧪 Estimativa do projeto — definida pelo Claude, revisão de 15/10/2026.
-  Base: <o que foi usado, com os autores citados normalmente>".
+- Estimativa ou decisão do projeto: uma linha, sem link, no formato
+  "🧪 Decisão do projeto (relatório de 11/11/2026, Apêndice B). <o que foi escolhido>"
+  mais a seção ou Decisão do relatório, e a base usada (com os autores citados normalmente).
 - Extrapolação: sempre diz o que está usando para extrapolar. Vizinhança: quais
   vizinhos (nome), o peso de cada um, o que foi herdado (região, parâmetros) e a
   fonte de onde o vizinho tira essa informação.
 - Citação de segunda mão: mostrar a cadeia ("Fageria (1998), citado por
-  Guimarães & Stone (2003)") e o nível de leitura das RESPOSTAS
-  (texto lido / secundário / só resumo).
-- "⚠ contestado": item marcado ABERTO nas RESPOSTAS ou contrariado por dados,
-  com a referência do dado que contradiz, sem texto explicativo.
-- "⚠ fonte não verificada": citação que a revisão não encontrou (ex.: NC_K do
-  milho, Melo et al. 1998).
+  Guimarães & Stone (2003)") e o nível de leitura (texto lido / secundário / só
+  resumo / citado no relatório).
+- Decisões pendentes do relatório (Apêndice B) aparecem na nota do item
+  ("Decisão 12, pendente"). O marcador "(C)" de premissa contestada, que existiu
+  até 2026-11-28, foi removido: com o código alinhado ao relatório, não há mais
+  divergência a sinalizar.
 
 ### Fontes
-- Base das citações: `PROJETO/METODOLOGIA.md` (revisão de 15/10/2026) e
-  `PROJETO/RESPOSTAS_origem_dos_numeros_2026-10-15.md`. São a versão mais correta;
-  o `docs/METODOLOGIA.md` do repositório é a cópia antiga de setembro.
-- Se documento e código divergem, o pop-up descreve o que o código faz. (Depois
-  das correções de 2026-11 as divergências conhecidas foram resolvidas; ver
-  `CORRECOES_2026-11.md`.)
+- Base das citações: o relatório técnico de 11/11/2026, transcrito em
+  `docs/METODOLOGIA.md` (Seção 3, Apêndices A e B). A METODOLOGIA de 15/10/2026 e as
+  RESPOSTAS estão em `docs/historico/`.
+- Se documento e código divergem, o pop-up descreve o que o código faz. Desde
+  2026-11-28 o código reproduz o relatório (`pipeline/scripts/09_cenarios_relatorio.js`).
 - Catálogo único `dashboard/js/fontes.js`: id → {citação completa (autor, ano,
   título, tabela/página), URL verificada, selo, nível de leitura}. Cada etapa do
   cálculo aponta para ids. Pipeline Python não muda por causa do pop-up.
 - Link só para URL oficial verificada. Sem URL: citação por extenso, sem link.
   Nunca inventar URL.
-- Correção feita em 2026-11 (valor alterado no código): citar
-  `docs/CORRECOES_2026-11.md` quando relevante.
+- Os valores alterados em 2026-11 e revertidos em 2026-11-28 estão em
+  `docs/CORRECOES_2026-11.md` (histórico); o pop-up não os cita.
 
 ### Rastro do cálculo
 - O motor (`motor_npk.js`) passa a devolver, opcionalmente, o rastro de cada
