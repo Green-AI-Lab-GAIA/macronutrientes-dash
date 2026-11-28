@@ -40,6 +40,23 @@ function nc90PSul(argilaPct) {
   return NC90_P_SUL[NC90_P_SUL.length - 1];
 }
 
+// P nas culturas perenes (café e laranja; docs/METODOLOGIA_PERENES.md §4.1): classes de P
+// (Mehlich-1) por teor de argila da CFSEMG (Ribeiro et al., 1999; Embrapa, 2020, Tabela 1):
+// nível crítico = limite inferior da classe "alto" (acima dele, não se recomenda P):
+// 30,1 (argila <= 15%), 20,1 (15 a 35%), 12,1 (35 a 60%) e 8,1 mg/dm3 (> 60%), nas âncoras
+// de argila de 10, 25, 45 e 65% do projeto, com interpolação linear entre elas, como no P do
+// Sul. É um nível de patamar (a produção máxima), e não o ponto de 80% ou 90% do CT33.
+const ANCORAS_ARGILA_PERENE = [10, 25, 45, 65];
+const NC_P_PERENE = [30.1, 20.1, 12.1, 8.1];
+function ncPPerene(argilaPct) {
+  const xs = ANCORAS_ARGILA_PERENE, ys = NC_P_PERENE;
+  const x = Math.min(Math.max(argilaPct, xs[0]), xs[xs.length - 1]);
+  for (let i = 0; i < xs.length - 1; i++) {
+    if (x >= xs[i] && x <= xs[i + 1]) return ys[i] + (ys[i + 1] - ys[i]) * (x - xs[i]) / (xs[i + 1] - xs[i]);
+  }
+  return ys[ys.length - 1];
+}
+
 // Arroz irrigado do RS/SC (~70% da produção nacional de arroz): a mesma
 // Tabela 5.3 da CQFS-RS/SC tem uma coluna própria "solos alagados", com nível
 // crítico FIXO (não interpolado por argila) — o texto da fonte diz
@@ -336,12 +353,19 @@ function simularTrajetoria(p, trajN, trajP, trajK, modo, horizonte, regra, basel
   // algodão (alvo 90% já é uma convenção diferente, sem equivalente CQFS) e
   // exceto arroz (solos alagados têm coluna própria da CQFS, NC fixo — item
   // 15, ver METODOLOGIA.md §5.4).
-  const usaSulP = p.regiao === "Sul" && p.alvo_p_pct !== 90;
+  const perene = p.regua_p === "perene";
+  const usaSulP = !perene && p.regiao === "Sul" && p.alvo_p_pct !== 90;
   const arrozAlagadoSul = usaSulP && p.cultura === "arroz";
-  const ncAlvo = arrozAlagadoSul ? NC90_P_SUL_ALAGADO
+  const ncAlvo = perene ? ncPPerene(p.argila)
+    : arrozAlagadoSul ? NC90_P_SUL_ALAGADO
     : usaSulP ? nc90PSul(p.argila)
     : (p.alvo_p_pct === 90 ? nc90Mehlich1(p.argila) : nc80Mehlich1(p.argila));
-  const lnP = usaSulP ? LN10 : LN5;
+  const lnP = perene ? p.k_p : usaSulP ? LN10 : LN5;
+  // constante da curva de K: ln 10 nas culturas anuais; nas perenes, k_k (patamar)
+  const lnK = perene && p.k_k ? p.k_k : LN10;
+  // peso da safra do ano anterior (perenes: a safra de um ano reflete, em parte, a
+  // nutrição do ano anterior). 0 nas culturas anuais: nenhum efeito.
+  const lag = perene && p.lag > 0 ? p.lag : 0;
   // estoque inicial de P usa o MESMO nível crítico usado como alvo (ncAlvo) —
   // até esta correção usava sempre NC80 do Cerrado, mesmo no Sul/algodão, o
   // que fazia o Yrel do ano 0 variar até 9 pontos conforme a textura para o
@@ -353,8 +377,8 @@ function simularTrajetoria(p, trajN, trajP, trajK, modo, horizonte, regra, basel
   if (rastro) {
     const temNcKCultura = p.nc_k !== null && p.nc_k !== undefined && p.nc_k !== "" && Number(p.nc_k) > 0;
     Object.assign(rastro, {
-      modo, horizonte, regra, ncAlvo, lnP, ncPotassio,
-      fonteNcP: arrozAlagadoSul ? "sul_alagado" : usaSulP ? "sul" : (p.alvo_p_pct === 90 ? "nc90" : "nc80"),
+      modo, horizonte, regra, ncAlvo, lnP, lnK, lag, ncPotassio,
+      fonteNcP: perene ? "perene" : arrozAlagadoSul ? "sul_alagado" : usaSulP ? "sul" : (p.alvo_p_pct === 90 ? "nc90" : "nc80"),
       fonteNcK: temNcKCultura ? "cultura" : (p.regiao === "Sul" ? "sul" : "cerrado"),
       p0: p.r0_p * ncAlvo, k0: p.r0_k * ncPotassio, anos: [],
     });
@@ -381,10 +405,10 @@ function simularTrajetoria(p, trajN, trajP, trajK, modo, horizonte, regra, basel
     const yrelN = yrelNDoCenarioMunicipio(p, cN);
     const xP = p.r0_p * ncAlvo * cP;
     if (rastro) rastro.anos.push({cN, cP, cK, xP, xK: p.r0_k * ncPotassio * cK, yrelN,
-      yrelP: yrelMitscherlich(xP, ncAlvo, lnP), yrelK: yrelMitscherlich(p.r0_k * ncPotassio * cK, ncPotassio, LN10)});
+      yrelP: yrelMitscherlich(xP, ncAlvo, lnP), yrelK: yrelMitscherlich(p.r0_k * ncPotassio * cK, ncPotassio, lnK)});
     return {
       yrelN, yrelP: yrelMitscherlich(xP, ncAlvo, lnP),
-      yrelK: yrelMitscherlich(p.r0_k * ncPotassio * cK, ncPotassio, LN10),
+      yrelK: yrelMitscherlich(p.r0_k * ncPotassio * cK, ncPotassio, lnK),
       avisoCurvaSulPFaixaBaixa: usaSulP && (xP / ncAlvo) < RAZAO_SUL_P_LIMITE_FAIXA_BAIXA,
     };
   }
@@ -402,6 +426,14 @@ function simularTrajetoria(p, trajN, trajP, trajK, modo, horizonte, regra, basel
   // realimenta a produção usada na exportação de P/K de cada ano.
   let yrelN, yrelP, yrelK;
   const porAno = [];
+  // estado antes de qualquer corte (ano 0): doses em 100% e estoque inicial r0 x NC. É a
+  // "safra anterior" do ano 1; igual no cenário e no baseline, então a calibração (R = 1
+  // com 100% em tudo) continua exata.
+  let combAnterior = lag > 0
+    ? combinarYrel(yrelNDoCenarioMunicipio(p, 1), yrelMitscherlich(estado.pMgDm3, ncAlvo, lnP),
+                   yrelMitscherlich(estado.kCmolcDm3, ncPotassio, lnK), regra)
+    : null;
+  let combFinal = null;
   for (let ano = 0; ano < horizonte; ano++) {
     const cNAno = trajN[ano];
     const cPAno = trajP[ano];
@@ -414,8 +446,12 @@ function simularTrajetoria(p, trajN, trajP, trajK, modo, horizonte, regra, basel
       producaoAnteriorTHa, det,
     );
     yrelP = yrelMitscherlich(estado.pMgDm3, ncAlvo, lnP);
-    yrelK = yrelMitscherlich(estado.kCmolcDm3, ncPotassio, LN10);
-    const combAno = combinarYrel(yrelN, yrelP, yrelK, regra);
+    yrelK = yrelMitscherlich(estado.kCmolcDm3, ncPotassio, lnK);
+    const combBruto = combinarYrel(yrelN, yrelP, yrelK, regra);
+    // perenes: produtividade do ano = (1 - lag) x deste ano + lag x do ano anterior
+    const combAno = lag > 0 ? (1 - lag) * combBruto + lag * combAnterior : combBruto;
+    if (lag > 0) combAnterior = combBruto;
+    combFinal = combAno;
     porAno.push(combAno);
     if (rastro) rastro.anos.push(Object.assign(det, {cN: cNAno, cP: cPAno, cK: cKAno,
       P: estado.pMgDm3, K: estado.kCmolcDm3, yrelN, yrelP, yrelK, comb: combAno,
@@ -432,7 +468,7 @@ function simularTrajetoria(p, trajN, trajP, trajK, modo, horizonte, regra, basel
     }
   }
   const avisoCurvaSulPFaixaBaixa = usaSulP && (estado.pMgDm3 / ncAlvo) < RAZAO_SUL_P_LIMITE_FAIXA_BAIXA;
-  return { yrelN, yrelP, yrelK, porAno, avisoCurvaSulPFaixaBaixa };
+  return { yrelN, yrelP, yrelK, porAno, avisoCurvaSulPFaixaBaixa, combFinal: lag > 0 ? combFinal : null };
 }
 
 // --- Função de alto nível: roda um cenário completo para uma linha (município x --
@@ -467,8 +503,12 @@ function rodarCenario(p, cenario, comRastro = false) {
   const base = simularTrajetoria(p, Array(h).fill(1), Array(h).fill(1), Array(h).fill(1), cenario.modo, h, cenario.regra, null, rastroBase);
   const cen = simularTrajetoria(p, trajN, trajP, trajK, cenario.modo, h, cenario.regra, base.porAno, rastroCen);
 
-  const yrelCenario = combinarYrel(cen.yrelN, cen.yrelP, cen.yrelK, cenario.regra);
-  const yrelBaseline = combinarYrel(base.yrelN, base.yrelP, base.yrelK, cenario.regra);
+  // com defasagem (perenes), a produtividade do último ano já vem combinada com a do ano
+  // anterior; sem defasagem (culturas anuais) é a combinação direta, como sempre foi
+  const yrelCenario = cen.combFinal !== null && cen.combFinal !== undefined
+    ? cen.combFinal : combinarYrel(cen.yrelN, cen.yrelP, cen.yrelK, cenario.regra);
+  const yrelBaseline = base.combFinal !== null && base.combFinal !== undefined
+    ? base.combFinal : combinarYrel(base.yrelN, base.yrelP, base.yrelK, cenario.regra);
   const razao = yrelCenario / yrelBaseline;
 
   // razão por nutriente (item 1 da revisão externa de 3ª rodada, 2026-09): a
@@ -505,7 +545,7 @@ function rodarCenario(p, cenario, comRastro = false) {
 
 if (typeof module !== "undefined") {
   module.exports = {
-    nc80Mehlich1, nc90Mehlich1, nc90PSul, NC90_P_SUL_ALAGADO, ncKSul, ncKCerrado, ctpMehlich1,
+    nc80Mehlich1, nc90Mehlich1, nc90PSul, ncPPerene, NC_P_PERENE, NC90_P_SUL_ALAGADO, ncKSul, ncKCerrado, ctpMehlich1,
     doseCorrecaoP, yrelMitscherlich,
     nsDaMateriaOrganica, nDemandaBalanco, yrelNMitscherlich, yrelNDoCenario,
     creditoNRotacaoMilho, efeitoFertilizanteRefN, detalheN, yrelNDoCenarioMunicipio, combinarYrel, ncK,

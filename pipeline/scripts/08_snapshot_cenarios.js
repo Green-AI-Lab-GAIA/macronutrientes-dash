@@ -54,6 +54,7 @@ function paramsDaLinha(cultura, c) {
     metodo_n: c.metodo_n, dose_n_kg_ha: c.dose_n,
     regiao: c.regiao,
     tem_soja_no_pam: c.tem_soja,
+    regua_p: c.regua_p, k_p: c.k_p, k_k: c.k_k, lag: c.lag, // só as perenes
   };
 }
 

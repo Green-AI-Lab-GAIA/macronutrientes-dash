@@ -46,13 +46,16 @@ function paramsDaLinha(cultura, c) {
     nc_k: c.nc_k, alvo_p_pct: c.alvo_p_pct, export_p2o5: c.export_p2o5, export_k2o: c.export_k2o,
     dose_p2o5_kg_ha: c.dose_p2o5, dose_k2o_kg_ha: c.dose_k2o, metodo_n: c.metodo_n, dose_n_kg_ha: c.dose_n,
     regiao: c.regiao, tem_soja_no_pam: c.tem_soja,
+    regua_p: c.regua_p, k_p: c.k_p, k_k: c.k_k, lag: c.lag, // só as perenes
   };
 }
 
+// o relatório trata as cinco culturas anuais; café e laranja têm teste próprio (10_validar_perenes.js)
+const CULTURAS_RELATORIO = ["soja", "milho", "arroz", "cana", "algodao"];
 const LINHAS = [];
 for (const cd in ctx.PARAMS.municipios) {
   const m = ctx.PARAMS.municipios[cd];
-  for (const cul in m.culturas) LINHAS.push({cd, cul, nm: m.nm, uf: m.uf, c: m.culturas[cul], p: paramsDaLinha(cul, m.culturas[cul])});
+  for (const cul in m.culturas) if (CULTURAS_RELATORIO.includes(cul)) LINHAS.push({cd, cul, nm: m.nm, uf: m.uf, c: m.culturas[cul], p: paramsDaLinha(cul, m.culturas[cul])});
 }
 
 // cenario por nutriente: valor constante (número) ou trajetória (array), em fração
@@ -92,7 +95,9 @@ const cnt = (nome, esperado, obtido) => chk(nome, esperado, obtido, 0);
 
 // ---------------- Seção 3.6 e Tabela 3: região de cada linha ----------------
 {
-  const st = ctx.window.__infillStats;
+  // só as cinco culturas do relatório (as estatísticas globais do infill incluem café e laranja)
+  const st = {oficial: 0, vizinhanca: 0, interpolado: 0, solo_vizinho: 0, sem_ancora: 0};
+  for (const l of LINHAS) st[l.c.regiao_origem]++;
   cnt("3.6 combinações com região oficial", 4683, st.oficial);
   cnt("3.6 herdadas por vizinhança (até 150 km)", 4128, st.vizinhanca);
   cnt("3.6 herdadas por interpolação (150 a 400 km)", 1751, st.interpolado);

@@ -106,6 +106,24 @@ def nc90_p_sul(argila_pct: float) -> float:
     return _NC90_P_SUL[-1]
 
 
+# P nas culturas perenes (café e laranja; docs/METODOLOGIA_PERENES.md §4.1): classes de P
+# (Mehlich-1) por argila da CFSEMG (Ribeiro et al., 1999; Embrapa, 2020, Tabela 1), nível
+# crítico = limite inferior da classe "alto", em âncoras de argila de 10/25/45/65%.
+# Nível de patamar (produção máxima), não o ponto de 80% ou 90% do CT33.
+_ANCORAS_ARGILA_PERENE = [10, 25, 45, 65]
+_NC_P_PERENE = [30.1, 20.1, 12.1, 8.1]
+
+
+def nc_p_perene(argila_pct: float) -> float:
+    """Porte de ncPPerene (motor_npk.js): interpolação linear entre as âncoras."""
+    xs, ys = _ANCORAS_ARGILA_PERENE, _NC_P_PERENE
+    x = min(max(argila_pct, xs[0]), xs[-1])
+    for i in range(len(xs) - 1):
+        if xs[i] <= x <= xs[i + 1]:
+            return ys[i] + (ys[i + 1] - ys[i]) * (x - xs[i]) / (xs[i + 1] - xs[i])
+    return ys[-1]
+
+
 # Arroz irrigado do RS/SC: a mesma Tabela 5.3 tem uma coluna "solos alagados",
 # com nível crítico FIXO (não interpolado por argila) — a fonte diz que a
 # diferenciação por argila "é desnecessária para solos alagados devido à
@@ -303,6 +321,8 @@ def simular_trajetoria(estado0: EstadoSolo, params: ParametrosMunicipioCultura,
                         nc_alvo_p: float, nc_alvo_k: float,
                         nc_alvo_p_e_sul: bool = False,
                         baseline_por_ano: list[float] | None = None,
+                        ln_p: float | None = None, ln_k: float = LN10,
+                        lag: float = 0.0,
                         ) -> tuple[float, float, float, list[float]]:
     """Porte de referência de simularTrajetoria (motor_npk.js) — mantido em
     paridade, não é chamado pelo dashboard (que roda em JS no navegador).
@@ -324,7 +344,13 @@ def simular_trajetoria(estado0: EstadoSolo, params: ParametrosMunicipioCultura,
 
     nc_alvo_p_e_sul: True quando nc_alvo_p veio de nc90_p_sul()/NC90_P_SUL_ALAGADO
     (região Sul) em vez de nc80/90_mehlich1() — decide se P usa LN10 (90%,
-    CQFS-RS/SC) ou LN5 (80%, CT33). K sempre usa LN10, nas 4 regiões."""
+    CQFS-RS/SC) ou LN5 (80%, CT33). K sempre usa LN10, nas 4 regiões.
+
+    Culturas perenes (docs/METODOLOGIA_PERENES.md): ln_p e ln_k substituem as constantes
+    acima (k = 5, nível crítico de patamar) e lag > 0 liga a defasagem de um ano: a
+    produtividade do ano é (1 - lag) x a do ano + lag x a do ano anterior, com o "ano
+    0" calculado no estoque inicial e nas doses de 100%. Com lag = 0 (culturas anuais),
+    nada muda. por_ano devolve a produtividade já defasada."""
     yrel_n = 1.0 if efeito_fertilizante_ref_n_kg_ha is None else \
         yrel_n_do_cenario(cN, ns_kg_ha, efeito_fertilizante_ref_n_kg_ha)
 
@@ -332,21 +358,31 @@ def simular_trajetoria(estado0: EstadoSolo, params: ParametrosMunicipioCultura,
     # nc90_p_sul()/NC90_P_SUL_ALAGADO com LN10 quando regiao=="Sul" — ver
     # nc90_p_sul()/NC90_P_SUL_ALAGADO acima). K sempre usa LN10 (90%), em
     # qualquer região — correção do item 3, 2ª rodada de revisão externa.
+    k_p = ln_p if ln_p is not None else (LN10 if nc_alvo_p_e_sul else LN5)
     if modo == "teor":
-        yrel_p = yrel_mitscherlich(estado0.p_mg_dm3 * cP, nc_alvo_p, LN10 if nc_alvo_p_e_sul else LN5)
-        yrel_k = yrel_mitscherlich(estado0.k_cmolc_dm3 * cK, nc_alvo_k, LN10)
+        yrel_p = yrel_mitscherlich(estado0.p_mg_dm3 * cP, nc_alvo_p, k_p)
+        yrel_k = yrel_mitscherlich(estado0.k_cmolc_dm3 * cK, nc_alvo_k, ln_k)
         return yrel_n, yrel_p, yrel_k, []
 
     estado = estado0
+    comb_anterior = None
+    if lag > 0:
+        yrel_n_0 = 1.0 if efeito_fertilizante_ref_n_kg_ha is None else \
+            yrel_n_do_cenario(1.0, ns_kg_ha, efeito_fertilizante_ref_n_kg_ha)
+        comb_anterior = combinar_yrel(yrel_n_0, yrel_mitscherlich(estado0.p_mg_dm3, nc_alvo_p, k_p),
+                                      yrel_mitscherlich(estado0.k_cmolc_dm3, nc_alvo_k, ln_k), regra)
     producao_anterior = rend_kg_ha / 1000.0
     yrel_p = yrel_k = None
     por_ano: list[float] = []
     for ano in range(horizonte):
         estado = passo_anual_solo(estado, params, dose_p2o5_kg_ha * cP,
                                    dose_k2o_kg_ha * cK, producao_anterior)
-        yrel_p = yrel_mitscherlich(estado.p_mg_dm3, nc_alvo_p, LN10 if nc_alvo_p_e_sul else LN5)
-        yrel_k = yrel_mitscherlich(estado.k_cmolc_dm3, nc_alvo_k, LN10)
-        comb_ano = combinar_yrel(yrel_n, yrel_p, yrel_k, regra)
+        yrel_p = yrel_mitscherlich(estado.p_mg_dm3, nc_alvo_p, k_p)
+        yrel_k = yrel_mitscherlich(estado.k_cmolc_dm3, nc_alvo_k, ln_k)
+        comb_bruto = combinar_yrel(yrel_n, yrel_p, yrel_k, regra)
+        comb_ano = (1 - lag) * comb_bruto + lag * comb_anterior if lag > 0 else comb_bruto
+        if lag > 0:
+            comb_anterior = comb_bruto
         por_ano.append(comb_ano)
         if baseline_por_ano is None:
             producao_anterior = rend_kg_ha / 1000.0
