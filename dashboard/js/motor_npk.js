@@ -1,4 +1,7 @@
 "use strict";
+// Nota (2026-11-28): as referências "METODOLOGIA.md §x" nos comentários são da versão de
+// 15/10/2026 (docs/historico/). O documento de referência é o relatório técnico de
+// 11/11/2026, transcrito em docs/METODOLOGIA.md (seções e Decisões citadas nos textos da tela).
 // Motor NPK — porte JS de lib_motor_npk.py, para rodar no navegador (plano §4.1:
 // decisão D é calcular no cliente, não pré-computar cenários no servidor).
 // Toda fórmula tem a mesma proveniência dos comentários do arquivo Python original.

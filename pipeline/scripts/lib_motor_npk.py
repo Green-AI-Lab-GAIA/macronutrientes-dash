@@ -6,6 +6,10 @@ completa de cenários (04b_rodar_cenarios.py).
 
 Toda fórmula aqui tem a proveniência comentada — ver plano/PLANO.md §2.3-2.5 e
 informacoes/00-metodo-cenarios-NPK.md.
+
+Nota (2026-11-28): as referências "METODOLOGIA.md §x" nos comentários são da versão de
+15/10/2026 (docs/historico/). O documento de referência é o relatório técnico de 11/11/2026,
+transcrito em docs/METODOLOGIA.md.
 """
 from __future__ import annotations
 
