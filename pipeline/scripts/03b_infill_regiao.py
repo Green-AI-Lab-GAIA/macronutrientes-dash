@@ -39,10 +39,9 @@ Saída:    dashboard/data/infill_regiao.json
             a da mesma cultura; passada 2: a da cultura de maior produção do
             vizinho). Linhas sem_ancora não têm vizinhos.
 
-Regra do Sul (2026-11, METODOLOGIA.md §12.2 / RESPOSTAS B19.2): a região "Sul"
-só pode ser herdada por municípios de RS, SC e PR. Para municípios de outras
-UFs, âncoras rotuladas "Sul" são retiradas da busca de vizinhos (nas duas
-passadas) e o k-NN escolhe entre as demais regiões.
+A herança não respeita a UF (relatório de 11/11/2026, Seção 2.2, Tabela 3, Decisão 4):
+um município herda a região dos vizinhos mais próximos que plantam a mesma cultura,
+em qualquer estado. Limitar a herança do Sul a RS/SC/PR é decisão pendente.
 """
 from __future__ import annotations
 
@@ -60,8 +59,6 @@ CORTE_VIZINHANCA_KM = 150.0
 CORTE_MAXIMO_KM = 400.0
 RAIO_TERRA_KM = 6371.0
 GENERICO = "BRASIL_DEFAULT"
-UFS_SUL = {"RS", "SC", "PR"}
-IDX_SUL = REGIOES.index("Sul")
 
 
 def centroides_topojson(caminho) -> dict[str, tuple[float, float]]:
@@ -144,13 +141,6 @@ def main() -> None:
             mun_reg.append(max(nomeadas)[1])
     mun_idx, mun_reg = np.array(mun_idx), np.array(mun_reg)
 
-    def sem_sul(idx, reg, cd):
-        # regra do Sul: fora de RS/SC/PR, âncoras "Sul" não entram na busca
-        if params[cd]["uf"] in UFS_SUL:
-            return idx, reg
-        manter = reg != IDX_SUL
-        return idx[manter], reg[manter]
-
     tabela: dict[str, str] = {}
     tabela_viz: dict[str, dict[str, list]] = {}
     contagem = collections.Counter()
@@ -160,7 +150,7 @@ def main() -> None:
             c = m["culturas"].get(cul)
             if c is None or c["regiao"] != GENERICO:
                 continue
-            idx_a, reg_a = sem_sul(*ancoras[cul], cd)
+            idx_a, reg_a = ancoras[cul]
             d, ordem = vizinhos(cd, idx_a)
             # sem âncora nenhuma (ex.: cultura cujas âncoras são todas "Sul",
             # para município fora de RS/SC/PR) -> segue para a passada 2
@@ -172,7 +162,7 @@ def main() -> None:
                 dist = d0
                 usados = [(idx_a[k], d[k]) for k in ordem]
             else:
-                idx_m, reg_m = sem_sul(mun_idx, mun_reg, cd)
+                idx_m, reg_m = mun_idx, mun_reg
                 dm, ordem_m = vizinhos(cd, idx_m)
                 dm0 = float(dm[ordem_m[0]]) if len(ordem_m) else float("inf")
                 if dm0 <= CORTE_MAXIMO_KM:
