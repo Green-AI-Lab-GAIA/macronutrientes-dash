@@ -161,21 +161,4 @@ const FONTES = {
     base: ["sidra6900", "sidra6881", "pam5457"], secao: "Decisão 28"},
 };
 
-// Itens contestados (RESPOSTAS marca como ABERTO, ou há dado que contradiz).
-const CONTESTADOS = {
-  r0: {txt: "A fertilidade inicial é premissa por região, não medição, e não foi calibrada contra dado. Fora do Sul, a premissa põe o P pior que o K, como os levantamentos de laboratório do Centro-Oeste (Lins, 2012). No Sul, o ln 10 do P inverte a ordem (0,937 contra 0,900), ao contrário dos levantamentos da região (Tiecher et al., 2016; Brunetto et al., 2005). Relatório, Seção 3.6, Tabela 14 e Decisão 5.", fontes: ["lins2012", "tiecher2016", "brunetto2005"]},
-  k90: {txt: "A calibração de K em 90% (ln 10) vale em todas as culturas e regiões; no Cerrado, o nível crítico de K da soja é o limite inferior da classe adequada, que no P corresponde a 81%, e se o K seguir a mesma lógica o certo fora do Sul seria ln 5. Relatório, Decisão 10 (pendente).", fontes: ["ct33_1996", "ct375"]},
-  nSemEf: {txt: "Não há eficiência do N publicada no formato de Coelho (2006) para arroz, cana e algodão: a dose entra bruta, um corte de N derruba mais a produtividade relativa do que derrubaria com eficiência, e o resultado é um limite superior do dano. Relatório, Decisão 24.", fontes: []},
-  kNaoTrocavel: {txt: "A liberação de K não trocável não é modelada: o K não trocável respondeu por 61% a 78% do K absorvido sem adubação, e a soja ficou acima de 90% do máximo por três a quatro anos sem K. O simulador superestima as perdas nos cortes de K, sobretudo em 3 a 5 anos. Relatório, Decisão 18 e Tabela 14.", fontes: ["rosolem2012", "steiner2014"]},
-  lix2: {txt: "A lixiviação de K por textura não tem taxa publicada; medições de campo dão de 3,6% a 8,1% ao ano em Latossolo argiloso adubado, o que sugere que os 2% da classe argilosa são baixos. Relatório, Decisão 6.", fontes: ["santos_k"]},
-  pAlgodao: {txt: "O algodão usa NC90 com k = ln 5: a curva devolve 80%, e não 90%, no nível crítico, e a cultura aparece mais sensível a um corte de P do que a convenção sustenta; a alternativa é ln 10. Relatório, Decisão 11 (pendente).", fontes: ["ct375"]},
-  pSul: {txt: "Os níveis críticos do Sul usam a 10ª edição da CQFS-RS/SC, sem justificativa registrada para a escolha, também aplicada ao PR; a 11ª edição eleva os níveis de P e de K em 40% a 50%, e atualizar mudaria os resultados do Sul. Relatório, Decisão 12 (pendente).", fontes: ["cqfs2004", "cqfs2016"]},
-  arrozSul: {txt: "A PAM não separa arroz irrigado de terras altas: o arroz do Sul usa parâmetros de terras altas com o nível crítico de P de solo alagado (6,1 mg/dm³). Relatório, Decisão 13 (pendente).", fontes: ["cqfs2004"]},
-  kArrozAlgodao: {txt: "O nível crítico de K de arroz e algodão fora do Sul é o ponto médio da faixa do CT375 (65,5 mg/dm³), 28% acima do valor da soja, que é o limite inferior da mesma classe; o coerente seria 51 mg/dm³, e as duas culturas aparecem menos sensíveis a um corte de K. Relatório, Decisão 15 (pendente).", fontes: ["ct375"]},
-  kCana: {txt: "O nível crítico de K da cana, 0,30 cmolc/dm³ (resina), é o topo da classe média, perto de 100% da produção relativa; o ponto de 90% seria 0,15, e a cana aparece menos sensível a um corte de K. O extrator é resina, e não Mehlich-1, sem fator de conversão confiável. Relatório, Decisão 16 (pendente).", fontes: ["raij1997"]},
-  kMilho: {txt: "O valor de 0,19 cmolc/dm³ vem de Wendling et al. (2008), estudo de plantio direto no Paraguai, citado em Melo et al. (2021); a fonte oficial brasileira mais próxima dá 0,18 (Ribeiro et al., 1999). Trocar a fonte muda a sensibilidade do milho ao K. Relatório, Decisão 17 (pendente).", fontes: ["wendling2008", "ribeiro1999"]},
-  exportacaoK: {txt: "Exportação de K₂O: na soja, adotou-se o CT33 (20 kg/t) por ser a fonte do potencial e do nível crítico, e Pires (2019), via Embrapa (2023), dá 27 kg/t; na cana, a origem do 1,30 não foi localizada (Freire et al., 2024 trazem 1,48 kg/t; Coleti et al., 2006, 1,35). Relatório, Decisão 19 (pendente).", fontes: ["ct33_2016", "doc288"]},
-  lixBaseline: {txt: "A dose de referência de K não repõe a lixiviação: o estoque de K do baseline cai de 1% a 8% ao ano sozinho, e os cortes de K são medidos contra um solo que se empobrece. Incluir a lixiviação na dose tornaria o baseline estacionário. Relatório, Seção 3.7 e Decisão 26 (pendente).", fontes: []},
-};
-
-if (typeof module !== "undefined") module.exports = {FONTES, CONTESTADOS, ORIGEM_CLAUDE};
+if (typeof module !== "undefined") module.exports = {FONTES, ORIGEM_CLAUDE};
