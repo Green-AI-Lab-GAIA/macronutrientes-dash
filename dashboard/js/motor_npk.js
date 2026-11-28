@@ -62,12 +62,8 @@ const NC90_P_SUL_ALAGADO = 6.1;
 // do que a própria fonte citada em §6 sustenta. Item 9 da revisão externa de
 // 3ª rodada (2026-09). Conversão mg/dm³ -> cmolc/dm³: 1 cmolc K/dm³ = 391 mg/dm³
 // (massa molar de K = 39,1 g/mol, carga 1).
-// Atualizado em 2026-11 para a 11ª ed. (2016), Tabela 6.9, p. 96 (grupo 2):
-// teor crítico (topo do "Médio") de 60, 90, 120 e 135 mg/dm³ para CTC pH 7,0
-// <= 7,5, 7,6-15,0, 15,1-30,0 e > 30,0 cmolc/dm³ (os valores 45/60/90 acima
-// são da 10ª ed., 2004). Ver METODOLOGIA.md §6 e docs/CORRECOES_2026-11.md.
 function ncKSul(ctcCmolcDm3) {
-  const mgDm3 = ctcCmolcDm3 <= 7.5 ? 60 : (ctcCmolcDm3 <= 15.0 ? 90 : (ctcCmolcDm3 <= 30.0 ? 120 : 135));
+  const mgDm3 = ctcCmolcDm3 <= 5.0 ? 45 : (ctcCmolcDm3 <= 15.0 ? 60 : 90);
   return mgDm3 / 391;
 }
 
