@@ -329,8 +329,7 @@ confiança: Decisão 29. Limitações: Seção 5, Tabela 14. Origem dos números
 - **Fase 3:** `fontes.js`, `popup-fontes.js`, `app.js`, `index.html` e `?v=`/`VERSAO` (2026-11-28)
   alinhados ao relatório. Fontes novas no catálogo (`cqfs2004`, `gatiboni2015`, `wendling2008`,
   `ribeiro1999`, `embrapa_soja2013`, `hungria2006`, `lins2012`, `brunetto2005`) estão marcadas como
-  "citado no relatório", porque o texto delas não foi aberto nesta tarefa. os avisos "(C)" de premissa contestada foram removidos a pedido do usuário (a divergência código × documento acabou; as decisões pendentes ficam nas notas dos itens e no Apêndice B).
-  decisões pendentes 11, 12, 13, 15, 16, 17, 19 e 26.
+  "citado no relatório", porque o texto delas não foi aberto nesta tarefa. Os avisos "(C)" de premissa contestada foram removidos a pedido do usuário (a divergência código × documento acabou; as decisões pendentes ficam nas notas dos itens e no Apêndice B).
 - **Fase 4:** nova `docs/METODOLOGIA.md` (transcrição); a de 15/10 e o RESPOSTAS foram movidos com
   `git mv` para `docs/historico/`; `CORRECOES_2026-11.md`, READMEs, `NOTA_METODOLOGICA.md` e
   `PLANO_POPUP_FONTES.md` atualizados. Comentários de código ainda citam "METODOLOGIA.md §x" da
