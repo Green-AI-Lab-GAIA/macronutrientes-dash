@@ -7,6 +7,9 @@ correções de valores (ver `CORRECOES_2026-11.md`); o pop-up é construído dep
 > Nota de 2026-11-28: o catálogo de fontes e o pop-up seguem o relatório técnico de 11/11/2026
 > (`docs/METODOLOGIA.md`); as referências a METODOLOGIA/RESPOSTAS abaixo são da versão de 15/10.
 
+> Nota de 2026-11-29: o pop-up cobre também café e laranja (espécie do café no título, nível crítico de
+> patamar, k = 5, passo da defasagem de um ano, tabelas de N), com fontes em `docs/METODOLOGIA_PERENES.md`.
+
 ## Objetivo
 
 Ao clicar num município do mapa principal, abrir um pop-up que mostra todas as

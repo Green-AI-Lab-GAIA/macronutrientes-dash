@@ -5,6 +5,7 @@
 | Caminho | Fonte | No git? |
 |---|---|---|
 | `producao_brasil.xlsx` | IBGE, Produção Agrícola Municipal (PAM) 2024, tabela SIDRA 5457: quantidade produzida e rendimento por município | sim |
+| `pam_perenes_2024.csv` | IBGE, PAM 2024, tabela SIDRA 5457: café (total, arábica, canéfora) e laranja, produção e rendimento por município (baixado pela API; `01b_baseline_perenes.py --baixar` refaz) | sim |
 | `BR_Municipios_2025/` | IBGE, Malha Municipal Digital 2025 (shapefile, SIRGAS 2000) | **não** (~320 MB), só `LEIA-ME.txt` e `.qmd` |
 | `solos_ibge/pedo_area.*` | IBGE, mapa pedológico do Brasil (shapefile) | **não** (~1 GB) |
 | `investimento/censo_agro_despesas_municipio.csv` | extrato do Censo Agropecuário 2017 (SIDRA 6900): adubos e soma dos insumos | sim |

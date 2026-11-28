@@ -57,6 +57,18 @@ PRECOS_CULTURAS = [
              "beneficiamento: 0,39x pluma(R$8.852/t, IMEA-MT) + 0,58x semente"
              "(R$1.404,19/t, IMEA-MT) ≈ R$4.266,71/t. Marcado explicitamente como "
              "estimativa própria do agente de pesquisa, não fonte primária."),
+    # Culturas perenes (2026-11-28). Só alimentam a camada econômica, hoje escondida na tela.
+    dict(cultura="cafe", preco_rs_t=23500, periodo="2024 (ordem de grandeza)",
+         flag="🏭 estimativa a partir de notícias do Cepea/ESALQ, sem média anual fechada",
+         obs="Arábica de cerca de R$ 970/sc em jan/2024 a R$ 2.000/sc em dez/2024 (média mensal de "
+             "jun/2024: R$ 1.349); conilon de R$ 740/sc em dez/2023 a R$ 1.800/sc em dez/2024. "
+             "Usado R$ 1.410/sc (R$ 23.500/t de beneficiado), uma média grosseira entre as duas "
+             "espécies; a variação dentro do ano é maior que o erro desse valor."),
+    dict(cultura="laranja", preco_rs_t=1716, periodo="2024 (ordem de grandeza)",
+         flag="🏭 estimativa a partir de notícias do Cepea/ESALQ, sem média anual fechada",
+         obs="Laranja para a indústria, colhida e posta na fábrica: R$ 57,68/cx de 40,8 kg em "
+             "jan/2024 e R$ 85,00/cx no spot de jun/2024. Usado R$ 70/cx (R$ 1.716/t), ponto "
+             "médio grosseiro."),
 ]
 
 

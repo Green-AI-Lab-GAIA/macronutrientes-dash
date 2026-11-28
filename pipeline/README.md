@@ -31,7 +31,10 @@ Rode da raiz com `make pipeline` / `make pipeline-offline`, ou script a script
 | 14 | `04b_checar_trajetoria.py` | teste | `param_*.csv` | sanidade da trajetória plurianual |
 | 14b | `04c_paridade_js_py.py` | teste | `lib_motor_npk.py` + `motor_npk.js` (via node) | sai com erro se JS e Python divergirem |
 | 14c | `08_snapshot_cenarios.js` | teste | `dashboard/js` + `dashboard/data` (node) | razão de todas as linhas em 14 cenários; checa calibração e compara dois snapshots |
+| 1b | `01b_baseline_perenes.py` | A | SIDRA 5457 (API) ou `dados/brutos/pam_perenes_2024.csv` | `baseline_perenes.{csv,parquet}` (café e laranja) |
+| 6b | `gerar_param_perenes.py` | C | (constantes com fonte no código) | `param_perenes.csv`, `param_regioes_perenes.csv` |
 | 14d | `09_cenarios_relatorio.js` | teste | `dashboard/js` + `dashboard/data` (node) | reproduz as Tabelas 8 a 13 e as contagens das Seções 3.4, 3.6 e 3.7 do relatório de 11/11/2026; sai com erro se algum valor divergir |
+| 14e | `10_validar_perenes.js` | teste | `dashboard/js` + `dashboard/data` (node) | café e laranja: base contra o SIDRA, calibração exata, propriedades e a Tabela P5 de `docs/METODOLOGIA_PERENES.md` |
 | 15 | `07_empacotar_dashboard.py` | F | `dashboard/` | `dist/estoque-do-solo.html` |
 
 `lib_motor_npk.py` (Python) e `dashboard/js/motor_npk.js` (navegador) implementam o

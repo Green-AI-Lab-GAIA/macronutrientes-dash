@@ -1,7 +1,7 @@
 # Estoque do Solo
 
 Painel de cenários do projeto **FGVAgro – Macronutrientes**: o que acontece com a
-produção de soja, milho, arroz, cana e algodão em cada município brasileiro quando
+produção de soja, milho, arroz, cana e algodão (e, como culturas perenes, café e laranja) em cada município brasileiro quando
 se corta a adubação de nitrogênio (N), fósforo (P) e potássio (K), ano a ano.
 
 O painel é a ferramenta que gera os cenários. O centro do projeto são as premissas,
@@ -74,6 +74,7 @@ make pipeline-offline   # tudo menos malha e índice de investimento
 make pipeline           # tudo (precisa de mapshaper e de internet para SIDRA/BCB)
 make validar            # teste de aceite do motor
 node pipeline/scripts/09_cenarios_relatorio.js   # reproduz as Tabelas 8 a 13 do relatório
+node pipeline/scripts/10_validar_perenes.js      # café e laranja: base, calibração, propriedades
 ```
 
 Se os shapefiles já estiverem em outra pasta, aponte para ela em vez de copiar:
@@ -87,6 +88,7 @@ Detalhes em [`pipeline/README.md`](pipeline/README.md).
 ## Documentação
 
 - [`docs/METODOLOGIA.md`](docs/METODOLOGIA.md): relatório técnico de 11/11/2026 (transcrição), a referência do código: método, resultados, fontes, limitações e decisões
+- [`docs/METODOLOGIA_PERENES.md`](docs/METODOLOGIA_PERENES.md): adendo do café e da laranja (lógica de perenes, pesquisa, decisões, sensibilidade)
 - [`docs/NOTA_METODOLOGICA.md`](docs/NOTA_METODOLOGICA.md): resumo do pipeline e lacunas abertas
 - [`docs/PLANO.md`](docs/PLANO.md) e [`docs/informacoes/`](docs/informacoes/): documentos de desenho e fichas por cultura e por solo, históricos (a referência é a METODOLOGIA)
 - [`docs/historico/`](docs/historico/): METODOLOGIA de 15/10/2026 e as respostas da revisão interna, substituídas pelo relatório
