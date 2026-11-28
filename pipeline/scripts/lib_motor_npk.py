@@ -147,9 +147,7 @@ def nc_k_cerrado(ctc_cmolc_dm3: float) -> float:
     # todo município com argila<=10% nesse mesmo valor — com "<", esses
     # municípios caíam no degrau ERRADO (65,5, o mais alto) pro solo mais
     # arenoso do projeto. Item 1, revisão externa de 5ª rodada (2026-09).
-    # 2026-11: 51 mg/dm³ acima de CTC 4 (limite inferior de "Adequado"),
-    # RESPOSTAS B13.3 / METODOLOGIA.md §6; antes 65,5 (ponto médio).
-    mg_dm3 = 35.5 if ctc_cmolc_dm3 <= 4.0 else 51.0
+    mg_dm3 = 35.5 if ctc_cmolc_dm3 <= 4.0 else 65.5  # ponto médio de cada faixa
     return mg_dm3 / 391.0
 
 
