@@ -377,7 +377,7 @@ function simularTrajetoria(p, trajN, trajP, trajK, modo, horizonte, regra, basel
   if (rastro) {
     const temNcKCultura = p.nc_k !== null && p.nc_k !== undefined && p.nc_k !== "" && Number(p.nc_k) > 0;
     Object.assign(rastro, {
-      modo, horizonte, regra, ncAlvo, lnP, lnK, lag, ncPotassio,
+      modo, horizonte, regra, ncAlvo, lnP, lnK, lag: modo === "teor" ? 0 : lag, ncPotassio,
       fonteNcP: perene ? "perene" : arrozAlagadoSul ? "sul_alagado" : usaSulP ? "sul" : (p.alvo_p_pct === 90 ? "nc90" : "nc80"),
       fonteNcK: temNcKCultura ? "cultura" : (p.regiao === "Sul" ? "sul" : "cerrado"),
       p0: p.r0_p * ncAlvo, k0: p.r0_k * ncPotassio, anos: [],
@@ -454,7 +454,7 @@ function simularTrajetoria(p, trajN, trajP, trajK, modo, horizonte, regra, basel
     combFinal = combAno;
     porAno.push(combAno);
     if (rastro) rastro.anos.push(Object.assign(det, {cN: cNAno, cP: cPAno, cK: cKAno,
-      P: estado.pMgDm3, K: estado.kCmolcDm3, yrelN, yrelP, yrelK, comb: combAno,
+      P: estado.pMgDm3, K: estado.kCmolcDm3, yrelN, yrelP, yrelK, comb: combAno, combBruto,
       combBase: baselinePorAno === null ? null : baselinePorAno[ano]}));
     if (baselinePorAno === null) {
       // esta É a trajetória-baseline: sem corte, sem desconto — a produção

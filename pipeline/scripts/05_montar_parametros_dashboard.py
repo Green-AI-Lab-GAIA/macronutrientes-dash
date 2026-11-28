@@ -347,6 +347,11 @@ def main():
             "ymax_kg_ha": nn(row["ymax_kg_ha"]),
         }
 
+    if param_perenes is not None:
+        for _, row in param_perenes.drop_duplicates("cultura_base").iterrows():
+            culturas_meta[row["cultura_base"]] = {
+                "alvo_p_pct": 80, "metodo_n": row["metodo_n"], "ymax_kg_ha": None, "perene": True}
+
     compacto = {
         "municipios": {}, "gerado_em": "pipeline Fase D",
         "percentil_ymax_att": PERCENTIL_YMAX_ATT, "culturas": culturas_meta,

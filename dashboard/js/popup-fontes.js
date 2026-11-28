@@ -14,8 +14,9 @@
    HTML (com LaTeX via KaTeX, saída MathML) e em Markdown (botão "copiar").
    ====================================================================== */
 (function () {
-  const LETRA_CULTURA = {soja: "s", milho: "m", arroz: "a", cana: "c", algodao: "g"};
-  const NOME_CULTURA = {soja: "Soja", milho: "Milho", arroz: "Arroz", cana: "Cana", algodao: "Algodão"};
+  const LETRA_CULTURA = {soja: "s", milho: "m", arroz: "a", cana: "c", algodao: "g", cafe: "f", laranja: "l"};
+  const NOME_CULTURA = {soja: "Soja", milho: "Milho", arroz: "Arroz", cana: "Cana", algodao: "Algodão", cafe: "Café", laranja: "Laranja"};
+  const PERENE = cultura => cultura === "cafe" || cultura === "laranja";
   const SELOS = {
     oficial: {ic: "✅", txt: "oficial"},
     pesquisa: {ic: "🔬", txt: "pesquisa"},
@@ -51,7 +52,9 @@
     const cultura = state.cultura;
     const mun = PARAMS.municipios[cd];
     const c = mun && mun.culturas[cultura];
-    const modelo = {titulo: mun ? mun.nm + " / " + mun.uf : cd, sub: NOME_CULTURA[cultura], resumo: [], secoes: []};
+    const modelo = {titulo: mun ? mun.nm + " / " + mun.uf : cd,
+      sub: NOME_CULTURA[cultura] + (c && c.especie ? " (" + (c.especie === "conilon" ? "conilon" : "arábica") + ")" : ""),
+      resumo: [], secoes: []};
 
     if (!c) {
       modelo.resumo.push("Sem produção de " + NOME_CULTURA[cultura].toLowerCase() + " no PAM 2024.");
@@ -183,7 +186,7 @@
     }
     usosRegiao.push("fertilidade inicial r0");
     if (org === "oficial") {
-      out.push(item({rotulo: "Região", valor: c.regiao + " (definida pelo pipeline)", selo: "estimativa", fontes: ["est_regioes"],
+      out.push(item({rotulo: "Região", valor: c.regiao + " (definida pelo pipeline)", selo: "estimativa", fontes: [PERENE(cultura) ? "est_regioes_perenes" : "est_regioes"],
         nota: "Determina: " + usosRegiao.join("; ") + "."}));
     } else if (org === "sem_ancora") {
       out.push(item({rotulo: "Região", valor: "nenhuma: sem município de referência num raio de 400 km; parâmetros genéricos nacionais",
@@ -210,11 +213,12 @@
         tabela: {cab: ["Município", "Distância", "Peso", passada2 ? "Região (cultura de maior produção)" : "Região (" + NOME_CULTURA[cultura].toLowerCase() + ")"],
           linhas: linhas.map(l => [nomeMun(l.cdv), f1(l.d) + " km", pct(l.w / somaW, 1),
             (l.reg || "–") + (passada2 ? " (" + ((regiaoDoVizinhoMunicipio(l.cdv) || {}).cul || "") + ")" : "")])},
-        fontes: ["est_regioes"],
+        fontes: [PERENE(cultura) ? "est_regioes_perenes" : "est_regioes"],
         nota: "Cada vizinho tem a região definida pelo pipeline a partir da produção dele na PAM 2024 (regra abaixo)."}));
     }
     out.push(item({rotulo: "Fertilidade inicial (r0)", valor: r0 + (org === "sem_ancora" ? " (genérico nacional)" : ""), selo: "estimativa",
-      fontes: ["est_r0"], nota: "Estoque inicial = r0 × nível crítico."}));
+      fontes: [PERENE(cultura) ? "est_r0_perenes" : "est_r0"],
+      nota: PERENE(cultura) ? "Estoque inicial = r0 × nível crítico de patamar (o teor que dá o rendimento máximo)." : "Estoque inicial = r0 × nível crítico."}));
     return out;
   }
 
@@ -228,6 +232,11 @@
       out.push(item({rotulo: "Nível crítico de P (" + (is90 ? "90" : "80") + "% do rendimento)", valor: f2(b.ncAlvo) + " mg/dm³ (Mehlich-1)",
         selo: "oficial", tex: is90 ? "NC_{90} = 32 - 0{,}40 \\cdot a" : "NC_{80} = 23 - 0{,}28 \\cdot a",
         vars: [["a", "argila (%)", f1(c.argila), ["est_argila"]]], fontes: ["ct33_2016"].concat(cultura === "arroz" ? ["est_alvo_arroz"] : [])}));
+    } else if (fonte === "perene") {
+      out.push(item({rotulo: "Nível crítico de P (patamar de rendimento máximo)", valor: f2(b.ncAlvo) + " mg/dm³ (Mehlich-1), interpolado pela argila (" + f1(c.argila) + "%)",
+        selo: "oficial", fontes: [cultura === "cafe" ? "veloso2020" : "borges_citros", "ribeiro1999"],
+        tabela: {cab: ["Argila do solo", "10%", "25%", "45%", "65%"], linhas: [["Nível crítico (mg/dm³)", "30,1", "20,1", "12,1", "8,1"]]},
+        nota: "Limite inferior da classe \"alto\" da CFSEMG por argila (Ribeiro et al. 1999): acima dele não se recomenda P. Vale para café e laranja (METODOLOGIA_PERENES, Decisão P1). No SP citrícola, o IAC usa resina, sem classe de argila."}));
     } else if (fonte === "sul") {
       out.push(item({rotulo: "Nível crítico de P no Sul (90%)", valor: f2(b.ncAlvo) + " mg/dm³, interpolado pela argila (" + f1(c.argila) + "%)",
         selo: "oficial", fontes: ["cqfs2004", "gatiboni2015", "cqfs2016"],
@@ -240,14 +249,15 @@
     }
     out.push(item({rotulo: "Curva de resposta a P", selo: "estimativa", tex: "Y_{rel,P} = 1 - e^{-k \\cdot X / NC}",
       vars: [["X", "P no solo (mg/dm³)", "ver balanço", []], ["NC", "nível crítico", f2(b.ncAlvo), []],
-        ["k", b.lnP > 2 ? "ln 10: Y_rel = 90% em X = NC" : "ln 5: Y_rel = 80% em X = NC", f4(b.lnP), b.lnP > 2 ? ["cqfs2004"] : ["ct33_2016"]]],
-      fontes: ["est_curva_p"],
+        ["k", fonte === "perene" ? "k = 5: Y_rel = 99,3% em X = NC (nível de patamar)" : b.lnP > 2 ? "ln 10: Y_rel = 90% em X = NC" : "ln 5: Y_rel = 80% em X = NC", f4(b.lnP),
+          fonte === "perene" ? ["est_curva_perene"] : b.lnP > 2 ? ["cqfs2004"] : ["ct33_2016"]]],
+      fontes: [fonte === "perene" ? "est_curva_perene" : "est_curva_p"],
       nota: cultura === "algodao" ? "Algodão: NC90 do CT33 com k = ln 5, em qualquer região; a curva devolve 80% no nível crítico (Decisão 11, pendente)." : null}));
     out.push(item({rotulo: "P inicial", valor: f2(b.p0) + " mg/dm³", selo: "estimativa", tex: "P_0 = r_{0,P} \\cdot NC",
       vars: [["r_{0,P}", "fertilidade inicial da região", f1(c.r0_p), ["est_r0"]]], fontes: ["est_r0"]}));
     if (modoDose) {
       out.push(item({rotulo: "Dose de manutenção de P₂O₅", valor: f1(c.dose_p2o5) + " kg/ha", selo: "estimativa",
-        tex: "D_P = e_P \\cdot Y_{obs}", vars: [["e_P", "exportação de P₂O₅ por t", f3(c.export_p2o5) + " kg/t", exportFonte(cultura, "P")],
+        tex: "D_P = e_P \\cdot Y_{obs}", vars: [["e_P", "exportação de P₂O₅ por t", f3(c.export_p2o5) + " kg/t", PERENE(cultura) ? ["est_export_perenes"] : exportFonte(cultura, "P")],
           ["Y_{obs}", "rendimento observado", f3(c.rend_kg_ha / 1000) + " t/ha", ["pam5457"]]], fontes: ["est_dose_manut"]}));
       out.push(item({rotulo: "Capacidade tampão de P (CTP)", valor: f2(R.base.anos[0] ? R.base.anos[0].ctp : NaN) + " kg P₂O₅/ha por mg/dm³",
         selo: "oficial", tex: "CTP = 2{,}43 \\cdot e^{0{,}0483 \\cdot a}", vars: [["a", "argila (%)", f1(c.argila), ["est_argila"]]], fontes: ["ct33_2016"]}));
@@ -264,10 +274,16 @@
     const b = R.base;
     const mg = b.ncPotassio * 391;
     if (b.fonteNcK === "cultura") {
-      const f = cultura === "soja" ? ["ct33_1996"] : cultura === "milho" ? ["wendling2008", "ribeiro1999"] : ["raij1997"];
+      const f = cultura === "soja" ? ["ct33_1996"] : cultura === "milho" ? ["wendling2008", "ribeiro1999"]
+        : cultura === "cafe" ? (c.especie === "conilon" ? ["paye2022", "veloso2020"] : ["silva2001"])
+        : cultura === "laranja" ? ["quaggio2011"] : ["raij1997"];
       out.push(item({rotulo: "Nível crítico de K da cultura", valor: f2(b.ncPotassio) + " cmolc/dm³ (" + f0(mg) + " mg/dm³)",
-        selo: cultura === "milho" ? "pesquisa" : "oficial", fontes: f,
-        nota: cultura === "cana" ? "0,30 cmolc/dm³ por resina, topo da classe média, tratado como o ponto de 90% (Decisão 16, pendente)."
+        selo: cultura === "milho" || (cultura === "cafe" && c.especie !== "conilon") ? "pesquisa" : "oficial", fontes: f,
+        nota: PERENE(cultura)
+          ? (cultura === "laranja" ? "2,7 mmolc/dm³ (resina, 0-20 cm): a produção acompanha o K do solo até esse teor e há efeito depressivo acima de 2,9 (IAC; METODOLOGIA_PERENES, Decisão P1)."
+            : c.especie === "conilon" ? "200 mg/dm³ (Mehlich-1): acima disso não se recomenda K em produtividades até 70 sc/ha (Prezotti et al. 2007)."
+            : "130 mg/dm³ (Mehlich-1), ponto médio da faixa de 110 a 156 mg/dm³ de produção máxima em safra alta (Silva et al. 2001; Guimarães 1986; Malavolta 1986).")
+          : cultura === "cana" ? "0,30 cmolc/dm³ por resina, topo da classe média, tratado como o ponto de 90% (Decisão 16, pendente)."
           : cultura === "milho" ? "Wendling et al. (2008), plantio direto no Paraguai, citado em Melo et al. (2021); a fonte oficial brasileira mais próxima dá 0,18 (Decisão 17, pendente)." : null}));
     } else if (b.fonteNcK === "sul") {
       out.push(item({rotulo: "Nível crítico de K no Sul, por CTC", valor: f0(mg) + " mg/dm³ (CTC " + f1(c.ctc) + " cmolc/dm³)", selo: "oficial",
@@ -279,14 +295,16 @@
         selo: "oficial", fontes: ["ct375"],
         nota: "Ponto médio da faixa \"Adequado\" do CT375: 35,5 mg/dm³ para CTC ≤ 4 (faixa de 31 a 40) e 65,5 para CTC > 4 (faixa de 51 a 80) (Decisão 15, pendente)."}));
     }
-    out.push(item({rotulo: "Curva de resposta a K", selo: "estimativa", tex: "Y_{rel,K} = 1 - e^{-\\ln 10 \\cdot X / NC_K}",
+    const perK = PERENE(cultura);
+    out.push(item({rotulo: "Curva de resposta a K", selo: "estimativa",
+      tex: perK ? "Y_{rel,K} = 1 - e^{-5 \\cdot X / NC_K}" : "Y_{rel,K} = 1 - e^{-\\ln 10 \\cdot X / NC_K}",
       vars: [["X", "K trocável (cmolc/dm³)", "ver balanço", []], ["NC_K", "nível crítico", f3(b.ncPotassio), []]],
-      fontes: ["est_curva_k"]}));
+      fontes: [perK ? "est_curva_perene" : "est_curva_k"]}));
     out.push(item({rotulo: "K inicial", valor: f3(b.k0) + " cmolc/dm³", selo: "estimativa", tex: "K_0 = r_{0,K} \\cdot NC_K",
       vars: [["r_{0,K}", "fertilidade inicial da região", f1(c.r0_k), ["est_r0"]]], fontes: ["est_r0"]}));
     if (modoDose) {
       out.push(item({rotulo: "Dose de manutenção de K₂O", valor: f1(c.dose_k2o) + " kg/ha", selo: "estimativa",
-        tex: "D_K = e_K \\cdot Y_{obs}", vars: [["e_K", "exportação de K₂O por t", f3(c.export_k2o) + " kg/t", exportFonte(cultura, "K")],
+        tex: "D_K = e_K \\cdot Y_{obs}", vars: [["e_K", "exportação de K₂O por t", f3(c.export_k2o) + " kg/t", PERENE(cultura) ? ["est_export_perenes"] : exportFonte(cultura, "K")],
           ["Y_{obs}", "rendimento observado", f3(c.rend_kg_ha / 1000) + " t/ha", ["pam5457"]]], fontes: ["est_dose_manut"]}));
       out.push(item({rotulo: "Conversão de K₂O em teor no solo", valor: "9,4 kg K₂O/ha = +0,01 cmolc/dm³ (0–20 cm)", selo: "oficial",
         fontes: ["sousa_lobato_k", "rosolem2012", "steiner2014"],
@@ -300,6 +318,7 @@
 
   function exportFonte(cultura, nut) {
     const t = {
+      cafe: {P: [], K: []}, laranja: {P: [], K: []},
       soja: {P: ["ct33_2016"], K: ["ct33_2016"]}, milho: {P: ["ct33_2016"], K: ["doc288"]},
       arroz: {P: ["doc288"], K: ["doc288"]}, cana: {P: ["ct29"], K: ["doc288"]}, algodao: {P: ["ct375"], K: ["doc288"]},
     };
@@ -324,12 +343,15 @@
         vars: [["E_f", "eficiência do N do fertilizante", f2(n.ef), ["est_ef"]]], fontes: ["coelho2006", "coelho2007"]}));
       out.push(item({rotulo: "Efeito do fertilizante na planta", valor: f1(n.efeito) + " kg N/ha", selo: "oficial", tex: "E = E_f \\cdot N_f", fontes: ["coelho2006"]}));
     } else {
-      const fonteDose = cultura === "arroz" ? ["guimaraes_stone2003"] : cultura === "cana" ? ["freire2024", "dematte2004", "est_ymax_att"] : ["ct375", "est_ymax_att"];
+      const fonteDose = PERENE(cultura) ? ["est_n_perenes"] : cultura === "arroz" ? ["guimaraes_stone2003"] : cultura === "cana" ? ["freire2024", "dematte2004", "est_ymax_att"] : ["ct375", "est_ymax_att"];
       const tex = cultura === "cana" ? "D_N = 1{,}1 \\cdot Y_{att} / 1000" : null;
       out.push(item({rotulo: "Dose de N de referência", valor: f1(n.doseRef) + " kg N/ha",
         selo: cultura === "arroz" ? "pesquisa" : "oficial", tex,
-        vars: cultura === "cana" ? [["Y_{att}", "rendimento atingível (kg/ha)", f0(p.ymax_att), ["est_ymax_att"]]] : [],
-        nota: cultura === "algodao" ? "Interpolação linear nos pontos médios da Tabela 4 (87,5 / 107,5 / 127,5 / 147,5 kg N/ha para 3.000 / 4.000 / 5.000 / 6.000 kg/ha), pelo rendimento atingível de " + f0(p.ymax_att) + " kg/ha." : null,
+        vars: cultura === "cana" || PERENE(cultura) ? [["Y_{att}", "rendimento atingível (kg/ha)", f0(p.ymax_att), ["est_ymax_att"]]] : [],
+        tabela: cultura === "cafe" ? {cab: ["Produtividade esperada (sc/ha)", "< 20", "21–30", "31–50", "51–70", "> 70"], linhas: [["N (kg/ha)", "200", "260", "320", "380", "440"]]}
+          : cultura === "laranja" ? {cab: ["Produtividade esperada (t/ha)", "< 15", "16–20", "21–25", "26–35", "36–40", "> 40"], linhas: [["N (kg/ha), N foliar 23–27 g/kg", "80", "100", "120", "140", "160", "180"]]} : null,
+        nota: PERENE(cultura) ? "Interpolação linear nos pontos médios das classes, pelo rendimento atingível (percentil 92 do estrato, " + f0(p.ymax_att) + " kg/ha). O N entra bruto, sem eficiência (Decisão P5)."
+          : cultura === "algodao" ? "Interpolação linear nos pontos médios da Tabela 4 (87,5 / 107,5 / 127,5 / 147,5 kg N/ha para 3.000 / 4.000 / 5.000 / 6.000 kg/ha), pelo rendimento atingível de " + f0(p.ymax_att) + " kg/ha." : null,
         fontes: fonteDose}));
       out.push(item({rotulo: "Efeito do fertilizante na planta", valor: f1(n.efeito) + " kg N/ha (dose inteira)", selo: "estimativa",
         fontes: ["est_n_sem_ef"]}));
@@ -351,6 +373,15 @@
       tabela: {cab: ["", "N", "P", "K", "Combinado"], linhas: [
         ["Baseline (100%)", soja ? "1 (FBN)" : f4(yb.N), f4(yb.P), f4(yb.K), f4(R.yrelBaseline)],
         ["Cenário", soja ? "1 (FBN)" : f4(yc.N), f4(yc.P), f4(yc.K), f4(R.yrelCenario)]]}, fontes: []}));
+    if (R.cen.lag > 0 && cen.modo === "dose") {
+      const ult = R.cen.anos[R.cen.anos.length - 1], ub = R.base.anos[R.base.anos.length - 1];
+      out.push(item({rotulo: "Defasagem de um ano (cultura perene)", selo: "estimativa",
+        tex: "Y_{rel,t} = (1 - w)\\,Y^{\\text{ano}}_{rel,t} + w\\,Y^{\\text{ano}}_{rel,t-1}",
+        vars: [["w", "peso da safra do ano anterior", f2(R.cen.lag), ["est_lag_perene"]],
+          ["Y^{ano}_{rel,t}", "combinação dos nutrientes deste ano (cenário / baseline)", f4(ult.combBruto) + " / " + f4(ub.combBruto), []]],
+        fontes: ["est_lag_perene"],
+        nota: "No ano 1, o ano anterior é o estado antes do corte (estoque inicial, doses em 100%). Por isso o primeiro ano mostra só parte do efeito de um corte, e a calibração continua exata: com 100% em tudo, cenário e baseline têm a mesma defasagem."}));
+    }
     out.push(item({rotulo: "Número exibido", valor: `${pctDelta(r.razao)}: ${f0(c.rend_kg_ha)} → ${f0(r.rendKgHaCenario)} kg/ha; ${f0(c.prod_t)} → ${f0(r.prodTCenario)} t`,
       selo: "estimativa", tex: "\\text{razão} = \\frac{Y_{rel}^{cen}}{Y_{rel}^{base}},\\quad Y_{cen} = Y_{obs} \\cdot \\text{razão}",
       vars: [["\\text{razão}", "cenário ÷ baseline", f4(r.razao), []]], fontes: ["est_razao"],
@@ -373,12 +404,17 @@
     const cab = ["Ano", "c_N", "c_P", "c_K", "Y_{t−1} (t/ha)"];
     if (usaP) cab.push("P (mg/dm³)");
     if (usaK) cab.push("K (cmolc/dm³)");
-    cab.push("Yrel N", "Yrel P", "Yrel K", "Comb. cenário", "Comb. baseline", "Razão do ano");
+    const comLag = R.cen.lag > 0;
+    cab.push("Yrel N", "Yrel P", "Yrel K");
+    if (comLag) cab.push("Comb. do ano (sem defasagem)");
+    cab.push(comLag ? "Comb. cenário (com defasagem)" : "Comb. cenário", "Comb. baseline", "Razão do ano");
     const linhas = R.cen.anos.map((a, i) => {
       const l = [String(i + 1), pct(a.cN, 0), pct(a.cP, 0), pct(a.cK, 0), f3(a.producaoAnteriorTHa)];
       if (usaP) l.push(f2(a.P));
       if (usaK) l.push(f3(a.K));
-      l.push(f3(a.yrelN), f3(a.yrelP), f3(a.yrelK), f4(a.comb), f4(a.combBase), f4(a.comb / a.combBase));
+      l.push(f3(a.yrelN), f3(a.yrelP), f3(a.yrelK));
+      if (comLag) l.push(f4(a.combBruto));
+      l.push(f4(a.comb), f4(a.combBase), f4(a.comb / a.combBase));
       return l;
     });
     out.push(item({rotulo: "Trajetória do cenário", selo: "estimativa", tabela: {cab, linhas}, fontes: []}));

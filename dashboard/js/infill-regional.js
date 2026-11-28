@@ -52,15 +52,27 @@
    âncora.
    ====================================================================== */
 const INFILL_REGIOES = ["MATOPIBA", "Cerrado Consolidado", "Sul", "Sudeste Canavieiro", "Nordeste Canavieiro"];
+// Culturas perenes (2026-11-28, docs/METODOLOGIA_PERENES.md §3): cada uma tem a sua lista de
+// regiões, e o índice de 1 dígito do código é por cultura (letra "f" = café, "l" = laranja).
+const INFILL_REGIOES_PERENES = {
+  cafe: ["Café consolidado", "Café capixaba", "Café de fronteira"],
+  laranja: ["Citricultura paulista", "Citricultura do Nordeste", "Citricultura do Sul"],
+};
 const INFILL_R0 = { // r0_p / r0_k por região — os mesmos valores que as linhas já rotuladas carregam
   "MATOPIBA": [0.9, 0.8],
   "Cerrado Consolidado": [1.3, 1.1],
   "Sul": [1.2, 1.0],
   "Sudeste Canavieiro": [1.3, 1.1],
   "Nordeste Canavieiro": [1.3, 1.1],
+  "Café consolidado": [1.2, 1.0],
+  "Café capixaba": [1.0, 0.9],
+  "Café de fronteira": [0.8, 0.7],
+  "Citricultura paulista": [1.2, 1.0],
+  "Citricultura do Nordeste": [0.8, 0.7],
+  "Citricultura do Sul": [1.0, 0.9],
 };
 const INFILL_ORIGEM = ["oficial", "vizinhanca", "interpolado", "solo_vizinho", "sem_ancora"];
-const INFILL_CULTURA_LETRA = { s: "soja", m: "milho", a: "arroz", c: "cana", g: "algodao" };
+const INFILL_CULTURA_LETRA = { s: "soja", m: "milho", a: "arroz", c: "cana", g: "algodao", f: "cafe", l: "laranja" };
 
 
 // Aplica a tabela INFILL_REGIAO (data/infill_regiao.json) sobre PARAMS, uma vez, antes de qualquer cálculo.
@@ -91,7 +103,7 @@ const INFILL_CULTURA_LETRA = { s: "soja", m: "milho", a: "arroz", c: "cana", g: 
         c.regiao_origem = "sem_ancora"; c.regiao_dist_km = null; c.regiao_inferida = null;
         n.sem_ancora++; continue;
       }
-      const nome = INFILL_REGIOES[e.reg];
+      const nome = (INFILL_REGIOES_PERENES[cul] || INFILL_REGIOES)[e.reg];
       c.regiao_origem = INFILL_ORIGEM[e.org];
       c.regiao_dist_km = e.dist;
       c.regiao_inferida = nome;

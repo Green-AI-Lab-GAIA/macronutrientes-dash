@@ -5,7 +5,10 @@
 const CROPS = [
   {id:"soja", label:"Soja"}, {id:"milho", label:"Milho"}, {id:"arroz", label:"Arroz"},
   {id:"cana", label:"Cana"}, {id:"algodao", label:"Algodão"},
+  // culturas perenes (2026-11-28, docs/METODOLOGIA_PERENES.md)
+  {id:"cafe", label:"Café", perene: true}, {id:"laranja", label:"Laranja", perene: true},
 ];
+const PERENES = new Set(CROPS.filter(c => c.perene).map(c => c.id));
 // 5 macrorregiões (2026-09, 3ª rodada — reduzido a pedido do usuário de 14 para
 // 4, cada uma definida por UF x cultura x limiar de produção real, não lista
 // de nomes à mão; ver pipeline/scripts/03_municipios_regiao.py v3. Nordeste
@@ -13,6 +16,13 @@ const CROPS = [
 // Zona da Mata açucareira, sem ela caía toda em "BRASIL_DEFAULT" com premissa
 // de terra de fronteira, ver relatório de 11/11/2026, Seção 3.6 e Decisão 5).
 const REGIOES = ["MATOPIBA", "Cerrado Consolidado", "Sul", "Sudeste Canavieiro", "Nordeste Canavieiro"];
+// café e laranja têm regiões próprias (METODOLOGIA_PERENES.md §3); a lista mostrada nos
+// botões de zoom e no escopo do corte depende da cultura selecionada
+const REGIOES_PERENES = {
+  cafe: ["Café consolidado", "Café capixaba", "Café de fronteira"],
+  laranja: ["Citricultura paulista", "Citricultura do Nordeste", "Citricultura do Sul"],
+};
+function regioesDaCultura(cultura) { return REGIOES_PERENES[cultura] || REGIOES; }
 // escopo por estado/município (item pedido, 2026-09): listas montadas uma vez
 // a partir do próprio PARAMS, não precisam de nova fonte de dados.
 const UFS = [...new Set(Object.values(PARAMS.municipios).map(m => m.uf))].sort();
@@ -26,6 +36,8 @@ const NOTAS_METODO_N = {
   tabela_mo_classe_resposta_terras_altas__tabela_sosbai_irrigado: "Dose de referência única (90 kg N/ha; Fageria 1998, citado por Guimarães & Stone 2003). No Sul, o P do arroz irrigado usa o nível crítico de solos alagados da CQFS-RS/SC.",
   tabela_faixa_produtividade_soca__fator_1_1_kg_N_por_t_colmo: "Dose derivada da tabela oficial por faixa de produtividade (IAC Boletim 100, ed. 2022, via Freire et al. 2024), ≈1,1 kg N por tonelada de colmo.",
   tabela_ct268_375_mais_curva_regional: "Dose interpolada na Tabela 4 do CT375 (Embrapa Algodão) pela produtividade do município (87,5 a 147,5 kg N/ha).",
+  tabela_n_produtividade_cafe: "Dose de N por produtividade esperada (200 a 440 kg N/ha), da tabela do café conilon (Prezotti et al. 2007; Embrapa 2020), interpolada; a tabela oficial do arábica não foi conferida.",
+  tabela_n_produtividade_citros: "Dose de N por produtividade esperada (80 a 180 kg N/ha), da Tabela 4 de Magalhães e Souza (Embrapa 2020) com N foliar adequado, interpolada.",
 };
 
 // horizonte máximo suportado pela UI (também o tamanho fixo dos arrays de
@@ -323,9 +335,12 @@ const PESO_CONFIANCA = {
     tabela_mo_classe_resposta_terras_altas__tabela_sosbai_irrigado: 10, // arroz: dose única
     tabela_faixa_produtividade_soca__fator_1_1_kg_N_por_t_colmo: 8,     // cana: fator derivado
     tabela_ct268_375_mais_curva_regional: 10, // algodão: consenso de pesquisa
+    tabela_n_produtividade_cafe: 10,   // café: tabela do conilon usada também no arábica; dose bruta, sem eficiência
+    tabela_n_produtividade_citros: 8,  // laranja: tabela por produtividade, dose bruta, sem eficiência
   },
 
   // --- EIXO P: só pesa se o P deste município realmente mudou -------------
+  perenePCurva: 10,          // café e laranja: não há curva de resposta a P em lavoura adulta; k = 5 por analogia com o K
   razaoPSensivelR0: 8,       // r0_P ±0,2 move soja, P 50%, 3 anos, de −8% a −19% (central −13%; Tabela 14), sem banda de incerteza
   pEnvelhecimentoPorAno: 3,  // envelhecimento/fixação de P no horizonte não modelado — cresce com o nº de anos
   pEnvelhecimentoMax: 12,
@@ -338,6 +353,12 @@ const PESO_CONFIANCA = {
   curvaKExtrapolacaoAnalogia: 6, // a forma exponencial da curva de K é extrapolação por analogia, sem validação brasileira
   canaMetodoK: 8,            // NC_K da cana (Boletim 100/IAC) quase certamente medido por resina, não Mehlich-1
   vinhacaKCana: 10,          // cana com área relevante de vinhaça: K registrado subestima o real
+
+  // --- PERENES (café e laranja; METODOLOGIA_PERENES.md §4 e §7) --------------
+  perenesDefasagem: 8,       // peso 0,5 da safra do ano anterior: decisão do projeto, sem calibração
+  perenesBienalidade: 6,     // café: ano-base único (PAM 2024) pode ser safra alta ou baixa em cada município
+  perenesBaseline2024: 6,    // laranja: 2024 foi o ano de menor produtividade da série recente (−9,5% sobre 2023)
+  cafeEspecieMista: 4,       // município com as duas espécies: parâmetros da espécie dominante
 
   // --- GERAL da alteração --------------------------------------------------
   // 🧪 10ª rodada (pergunta do usuário: "se eu vou extrapolando para vários
@@ -428,7 +449,9 @@ function calcularConfianca(cultura, c, r, cenarioEfetivo, cd) {
       "Nenhum município calibrado que plante esta cultura em 400 km: a fertilidade inicial (r0) veio da região de solo deste município (\"" + c.regiao_inferida + "\", âncora a " + dist + " km), mas a régua de fórmula continua a nacional");
   } else if (origem === "sem_ancora") {
     deduz(PESO_CONFIANCA.regiaoSemAncora, "contexto",
-      "Sem nenhuma região calibrada num raio de 400 km — este é um dos 329 casos (0,2% da produção) que realmente usam parâmetro genérico nacional");
+      PERENES.has(cultura)
+        ? "Sem nenhuma região calibrada para esta cultura num raio de 400 km: usa a fertilidade inicial genérica nacional"
+        : "Sem nenhuma região calibrada num raio de 400 km — este é um dos 329 casos (0,2% da produção) que realmente usam parâmetro genérico nacional");
   }
 
   // 🧪 degradê por investimento (11ª rodada): as deduções abaixo só existem
@@ -452,6 +475,19 @@ function calcularConfianca(cultura, c, r, cenarioEfetivo, cd) {
     }
   }
 
+  if (PERENES.has(cultura)) {
+    if (cultura === "cafe") {
+      deduz(PESO_CONFIANCA.perenesBienalidade, "contexto",
+        "Café tem safra alta e baixa alternadas: o rendimento de 2024 (PAM, ano-base único) pode estar acima ou abaixo da média deste município");
+      if (c.frac_can > 0.1 && c.frac_can < 0.9) {
+        deduz(PESO_CONFIANCA.cafeEspecieMista, "contexto",
+          "Município com arábica e canéfora (" + Math.round(c.frac_can * 100) + "% da produção é canéfora): usa os parâmetros da espécie dominante (" + c.especie + ")");
+      }
+    } else {
+      deduz(PESO_CONFIANCA.perenesBaseline2024, "contexto",
+        "2024 foi o ano de menor produtividade da laranja na série recente (−9,5% sobre 2023, PAM), então o ano-base subestima o rendimento normal");
+    }
+  }
   if (cultura === "arroz" && c.regiao === "Sul") {
     deduz(PESO_CONFIANCA.arrozAlagadoSul, "contexto",
       "Arroz irrigado do Sul: resposta a P/K não validada para solo alagado");
@@ -472,7 +508,7 @@ function calcularConfianca(cultura, c, r, cenarioEfetivo, cd) {
     deduz(PESO_CONFIANCA.milhoSafrinhaSoja, "contexto",
       "Município também produz soja — PAM soma 1ª/2ª safra por área, e o motor simula milho e soja como campos de solo independentes");
   }
-  if (REGIOES_BASELINE_ATIPICO_2024.has(c.regiao)) {
+  if (!PERENES.has(cultura) && REGIOES_BASELINE_ATIPICO_2024.has(c.regiao)) {
     deduz(PESO_CONFIANCA.baselineAtipico2024, "contexto",
       "2024 (único ano-base do projeto) foi climaticamente atípico aqui — " +
       (c.regiao === "Sul" ? "enchente histórica (abr-mai/2024)" : "El Niño (safra 2023/24, produtividade nacional de grãos −8%)"));
@@ -487,6 +523,10 @@ function calcularConfianca(cultura, c, r, cenarioEfetivo, cd) {
     deduz(malusN, "alteracao", "Você cortou N e esta cultura não tem fórmula de N calibrada: " + desc);
   }
 
+  if (mudouP && PERENES.has(cultura)) {
+    deduz(PESO_CONFIANCA.perenePCurva, "alteracao",
+      "Você alterou P em " + (cultura === "cafe" ? "café" : "laranja") + ": não há curva de resposta ao P em lavoura adulta, a constante da curva (k = 5) é por analogia com o K e o efeito depende do P acumulado, que é premissa regional");
+  }
   if (mudouP) {
     deduz(PESO_CONFIANCA.razaoPSensivelR0, "alteracao",
       "Você alterou P: r0_P (fertilidade inicial) deslocado em ±0,2 leva a soja com P a 50% por 3 anos de −8% a −19%, contra −13% no valor central, e não há banda de incerteza nenhuma em volta dele");
@@ -519,6 +559,10 @@ function calcularConfianca(cultura, c, r, cenarioEfetivo, cd) {
     }
   }
 
+  if (PERENES.has(cultura) && alterados.length && state.modo === "dose") {
+    deduz(PESO_CONFIANCA.perenesDefasagem, "alteracao",
+      "A safra de um ano reflete em parte a nutrição do ano anterior; o peso de 0,5 que o modelo usa para essa defasagem é decisão do projeto, sem calibração em dado");
+  }
   // horizonte: cada ano a mais é um passo a mais de balanço de solo e de
   // realimentação produção->exportação, nenhum dos dois validado em série
   // temporal. Só conta se houve alteração (ver comentário em PESO_CONFIANCA).
@@ -688,6 +732,8 @@ function montarParamsLinha(cultura, mun, c) {
                         // (CQFS-RS/SC), crédito de N soja->milho por região
       tem_soja_no_pam: c.tem_soja, // item 8 (3ª rodada): só credita N se o
                                    // município tem soja de verdade no PAM
+      // só café e laranja (undefined nas outras culturas, que seguem o caminho de sempre)
+      regua_p: c.regua_p, k_p: c.k_p, k_k: c.k_k, lag: c.lag,
   };
 }
 
@@ -1333,6 +1379,10 @@ function gerarNarrativa(calc) {
       (state.gradienteBase === "regiao" ? "ranqueados dentro de cada região" : "ranqueados no Brasil inteiro") +
       ". O mapa mostra o resultado dessa distribuição, não de um corte único.");
   }
+  if (PERENES.has(cultura) && (state.cN !== 100 || state.cP !== 100 || state.cK !== 100)) {
+    partes.push("<span class='warn'>" + (cultura === "cafe" ? "O café" : "A laranja") +
+      " é perene: o solo tem um estoque grande de P e de K, então um corte de P quase não aparece em cinco anos e o de K demora a aparecer; a safra de um ano reflete em parte a nutrição do ano anterior (modelada com peso 0,5). O modelo não representa alternância de safra, poda, vinhaça nem doenças.</span>");
+  }
   if (cultura === "algodao" && state.cN > 100) {
     partes.push("Excesso de N no algodão atrasa o ciclo e piora a qualidade da fibra — o modelo aqui só representa rendimento, não fibra.");
   }
@@ -1347,7 +1397,8 @@ function gerarNarrativa(calc) {
 // Preço por cultura (R$/t), pesquisa externa (Conab/CEPEA/IMEA/CONSECANA
 // 2024-25 via agente, ver param_precos_culturas.csv). Algodão é estimativa
 // derivada (pluma+caroço), não cotação direta — ver footnote/metodologia.
-const PRECOS_CULTURAS = { soja: 2095, milho: 866, arroz: 1309.20, cana: 161.46, algodao: 4266.71 };
+const PRECOS_CULTURAS = { soja: 2095, milho: 866, arroz: 1309.20, cana: 161.46, algodao: 4266.71,
+  cafe: 23500, laranja: 1716 }; // café e laranja: ordem de grandeza de 2024 (param_precos_culturas.csv)
 
 // 5ª rodada de feedback: tiles de dinheiro (economia de adubo, valor líquido)
 // removidos por enquanto — o cálculo continua existindo em calcularResultados
@@ -1490,6 +1541,23 @@ function atualizarStats(calc) {
         : "Todos os " + calc.nMunGradiente.toLocaleString("pt-BR") + " municípios atingidos têm investimento próprio no índice.");
   }
 }
+function montarEscopoRegioes() {
+  const regioesBox = document.getElementById("escopoRegioesBox");
+  regioesBox.innerHTML = `<div class="escopo-checklist">` + regioesDaCultura(state.cultura).map(r =>
+    `<label><input type="checkbox" data-regiao="${r}"> ${r}</label>`).join("") + `</div>`;
+  regioesBox.querySelectorAll("input").forEach(cb => cb.onchange = () => {
+    if (cb.checked) state.escopoRegioes.add(cb.dataset.regiao); else state.escopoRegioes.delete(cb.dataset.regiao);
+    atualizarResumoEscopo();
+    render();
+  });
+}
+function montarChipsRegioes() {
+  document.getElementById("regionChips").innerHTML = regioesDaCultura(state.cultura).map(r =>
+    `<button class="region-chip" data-regiao="${r}">${r}</button>`).join("") +
+    `<button class="region-chip" id="chipReset">todas</button>`;
+  document.querySelectorAll(".region-chip[data-regiao]").forEach(chip => chip.onclick = () => zoomToRegion(chip.dataset.regiao));
+  document.getElementById("chipReset").onclick = resetZoom;
+}
 function cultureLabel(id){ return CROPS.find(c=>c.id===id).label; }
 
 /* ---------- zoom regional + card de estatísticas (item 5) ---------------- */
@@ -1611,18 +1679,24 @@ function montarControles() {
   document.getElementById("cropTabs").innerHTML = CROPS.map(c =>
     `<button class="crop-tab ${c.id===state.cultura?'active':''}" data-crop="${c.id}">${c.label}</button>`).join("");
   document.querySelectorAll(".crop-tab").forEach(btn => btn.onclick = () => {
+    const culturaAnterior = state.cultura;
     state.cultura = btn.dataset.crop;
     document.querySelectorAll(".crop-tab").forEach(b=>b.classList.toggle("active", b===btn));
+    // café e laranja têm regiões próprias: zoom e escopo por região não valem de uma cultura
+    // para a outra quando a lista de regiões muda
+    if (regioesDaCultura(culturaAnterior) !== regioesDaCultura(state.cultura)) {
+      if (state.regiaoAtiva) resetZoom();
+      state.escopoRegioes = new Set();
+      montarChipsRegioes();
+      montarEscopoRegioes();
+      atualizarResumoEscopo();
+    }
     colorSeq.domain(calcularDominioSequencial(state.cultura));
     atualizarNotaN();
     render();
   });
 
-  document.getElementById("regionChips").innerHTML = REGIOES.map(r =>
-    `<button class="region-chip" data-regiao="${r}">${r}</button>`).join("") +
-    `<button class="region-chip" id="chipReset">todas</button>`;
-  document.querySelectorAll(".region-chip[data-regiao]").forEach(chip => chip.onclick = () => zoomToRegion(chip.dataset.regiao));
-  document.getElementById("chipReset").onclick = resetZoom;
+  montarChipsRegioes();
 
   montarEscopoControles();
 
@@ -1981,14 +2055,7 @@ function montarEscopoControles() {
     render();
   });
 
-  const regioesBox = document.getElementById("escopoRegioesBox");
-  regioesBox.innerHTML = `<div class="escopo-checklist">` + REGIOES.map(r =>
-    `<label><input type="checkbox" data-regiao="${r}"> ${r}</label>`).join("") + `</div>`;
-  regioesBox.querySelectorAll("input").forEach(cb => cb.onchange = () => {
-    if (cb.checked) state.escopoRegioes.add(cb.dataset.regiao); else state.escopoRegioes.delete(cb.dataset.regiao);
-    atualizarResumoEscopo();
-    render();
-  });
+  montarEscopoRegioes();
 
   const estadosBox = document.getElementById("escopoEstadosBox");
   estadosBox.innerHTML = `<div class="uf-grid">` + UFS.map(uf =>
