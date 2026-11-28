@@ -4,6 +4,9 @@ Especificação fechada com o usuário em 2026-11-25 (sessão de perguntas e res
 Este arquivo é a referência para construir o pop-up. Ele foi escrito antes das
 correções de valores (ver `CORRECOES_2026-11.md`); o pop-up é construído depois delas.
 
+> Nota de 2026-11-28: o catálogo de fontes e o pop-up seguem o relatório técnico de 11/11/2026
+> (`docs/METODOLOGIA.md`); as referências a METODOLOGIA/RESPOSTAS abaixo são da versão de 15/10.
+
 ## Objetivo
 
 Ao clicar num município do mapa principal, abrir um pop-up que mostra todas as

@@ -1,3 +1,5 @@
+> Substituído pelo relatório técnico de 11/11/2026 (`docs/METODOLOGIA.md`). Mantido como histórico.
+
 # Respostas ao arquivo "Origem dos números do simulador e perguntas para quem fez a metodologia"
 
 Projeto: FGVAgro Macronutrientes, simulador Estoque do Solo

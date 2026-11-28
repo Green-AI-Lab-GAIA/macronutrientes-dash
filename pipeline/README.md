@@ -31,6 +31,7 @@ Rode da raiz com `make pipeline` / `make pipeline-offline`, ou script a script
 | 14 | `04b_checar_trajetoria.py` | teste | `param_*.csv` | sanidade da trajetória plurianual |
 | 14b | `04c_paridade_js_py.py` | teste | `lib_motor_npk.py` + `motor_npk.js` (via node) | sai com erro se JS e Python divergirem |
 | 14c | `08_snapshot_cenarios.js` | teste | `dashboard/js` + `dashboard/data` (node) | razão de todas as linhas em 14 cenários; checa calibração e compara dois snapshots |
+| 14d | `09_cenarios_relatorio.js` | teste | `dashboard/js` + `dashboard/data` (node) | reproduz as Tabelas 8 a 13 e as contagens das Seções 3.4, 3.6 e 3.7 do relatório de 11/11/2026; sai com erro se algum valor divergir |
 | 15 | `07_empacotar_dashboard.py` | F | `dashboard/` | `dist/estoque-do-solo.html` |
 
 `lib_motor_npk.py` (Python) e `dashboard/js/motor_npk.js` (navegador) implementam o
@@ -47,10 +48,11 @@ relevantes + resto da UF). O painel atual não usa; fica só como histórico.
   `--sem-bcb` para pular).
 - `02_solo_por_municipio.py`: `rasterio`, e o shapefile de solos (~1 GB).
 
-## Correções de 2026-11
+## Alinhamento ao relatório de 11/11/2026
 
-O código foi alinhado à METODOLOGIA revisada em 15/10/2026; cada mudança, valor
-antigo e novo, commit e impacto medido estão em `docs/CORRECOES_2026-11.md`.
+O código segue o relatório técnico de 11/11/2026 (`docs/METODOLOGIA.md`). Os itens 1 a 8
+de `docs/CORRECOES_2026-11.md` foram revertidos em 2026-11-28 para reproduzir os números do
+relatório; `09_cenarios_relatorio.js` confere isso.
 Os scripts 02 e 05 rodam no ambiente com `pyogrio`/`rasterio` (ex.: conda) e
 precisam de `ESTOQUE_DADOS_BRUTOS` apontando para a pasta com os shapefiles.
 

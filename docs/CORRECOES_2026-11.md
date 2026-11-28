@@ -1,4 +1,20 @@
-# Correções de 2026-11: código alinhado à METODOLOGIA revisada em 15/10/2026
+# Correções de 2026-11
+
+> ## Revertido em 2026-11-28
+>
+> Os itens **1 a 8** da tabela abaixo foram **revertidos** para alinhar o código ao relatório
+> técnico de 11/11/2026 (`docs/METODOLOGIA.md`), que é a referência enviada para revisão. No
+> relatório, esses pontos são "decisão pendente" (Decisões 7, 11, 12, 15, 16, 22 e Seção 2.2/
+> Decisão 4) e **todos os números usam o valor antigo**: com a reversão, o motor reproduz as
+> Tabelas 8 a 13 (`pipeline/scripts/09_cenarios_relatorio.js`, 210 verificações).
+> Os itens **9, 10 e 11** (guarda temporal do índice de investimento, remoção do seletor
+> "Base da dose", citações) e o pop-up de fontes **ficam**; o export de vizinhos do item 8 também.
+> O item 8 foi desfeito à mão: `infill_regiao.json` volta à tabela anterior e `infill_vizinhos.json`
+> é regerado sem a restrição de UF. O restante deste arquivo é histórico.
+> Reversão no branch `alinhamento-relatorio-2026-11-11`; plano em
+> `docs/PLANO_ALINHAMENTO_RELATORIO_2026-11-11.md`.
+
+# (histórico) código alinhado à METODOLOGIA revisada em 15/10/2026
 
 Referência: `PROJETO/METODOLOGIA.md` (revisão de 15/10/2026) e
 `PROJETO/RESPOSTAS_origem_dos_numeros_2026-10-15.md`. A revisão de 15/10 corrigiu

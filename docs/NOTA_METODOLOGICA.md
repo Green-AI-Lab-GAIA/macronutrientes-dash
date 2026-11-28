@@ -2,6 +2,10 @@
 
 Dashboard: https://claude.ai/code/artifact/56163481-e2eb-4567-b1c7-6856e10bc7d5
 
+> Nota de 2026-11-28: este texto é de 2026-09. As referências "METODOLOGIA.md §x" abaixo são da
+> versão de 15/10/2026 (`docs/historico/`). A referência atual é o relatório técnico de
+> 11/11/2026 (`docs/METODOLOGIA.md`).
+
 **v2 (2026-09)**: geometria completa (todos os 5.573 municípios com polígono
 próprio, nada agregado por padrão — 3,1MB), paleta divergente/sequencial
 refeita (ColorBrewer BrBG, tema solo/vegetação), filtro de limiar de produção

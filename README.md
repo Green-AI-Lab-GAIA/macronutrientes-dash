@@ -73,6 +73,7 @@ pip install -r requirements.txt
 make pipeline-offline   # tudo menos malha e índice de investimento
 make pipeline           # tudo (precisa de mapshaper e de internet para SIDRA/BCB)
 make validar            # teste de aceite do motor
+node pipeline/scripts/09_cenarios_relatorio.js   # reproduz as Tabelas 8 a 13 do relatório
 ```
 
 Se os shapefiles já estiverem em outra pasta, aponte para ela em vez de copiar:
@@ -85,14 +86,15 @@ Detalhes em [`pipeline/README.md`](pipeline/README.md).
 
 ## Documentação
 
-- [`docs/METODOLOGIA.md`](docs/METODOLOGIA.md): método completo, fontes, limitações
+- [`docs/METODOLOGIA.md`](docs/METODOLOGIA.md): relatório técnico de 11/11/2026 (transcrição), a referência do código: método, resultados, fontes, limitações e decisões
 - [`docs/NOTA_METODOLOGICA.md`](docs/NOTA_METODOLOGICA.md): resumo do pipeline e lacunas abertas
-- [`docs/PLANO.md`](docs/PLANO.md): plano e decisões do projeto
-- [`docs/informacoes/`](docs/informacoes/): fichas por cultura e por tipo de solo
+- [`docs/PLANO.md`](docs/PLANO.md) e [`docs/informacoes/`](docs/informacoes/): documentos de desenho e fichas por cultura e por solo, históricos (a referência é a METODOLOGIA)
+- [`docs/historico/`](docs/historico/): METODOLOGIA de 15/10/2026 e as respostas da revisão interna, substituídas pelo relatório
+- [`docs/CORRECOES_2026-11.md`](docs/CORRECOES_2026-11.md) e [`docs/PLANO_ALINHAMENTO_RELATORIO_2026-11-11.md`](docs/PLANO_ALINHAMENTO_RELATORIO_2026-11-11.md): o que mudou em 2026-11 e a reversão que alinhou o código ao relatório
 - [`docs/GEOMETRIA.md`](docs/GEOMETRIA.md): histórico da malha do mapa
 
 ## Aviso
 
 É uma ferramenta de simulação, não medição de campo. Cada número traz a marcação de
 origem (✅ oficial, 🔬 pesquisa, 🧪 estimativa do projeto) e o painel mostra um score
-de confiança por município. Ver `docs/METODOLOGIA.md` §12.
+de confiança por município. Ver `docs/METODOLOGIA.md` (Seção 5 e Tabela 14).
