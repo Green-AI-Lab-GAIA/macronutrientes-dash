@@ -15,18 +15,16 @@ function doseCorrecaoP(pAtual, ncAlvo, argilaPct) { return (ncAlvo - pAtual) * c
 
 // P no Sul: CQFS-RS/SC tem tabela própria por classe de argila, calibrada em
 // 90% (não a fórmula contínua do Cerrado, CT33, calibrada em 80%). Fonte:
-// Manual de Calagem e Adubação RS/SC — nível crítico = limite inferior da
-// faixa "Alto" por classe de argila. Atualizado em 2026-11 da 10ª ed. (2004:
-// 6,1/9,1/12,1/21,1) para a 11ª ed. (2016, Tabela 6.4, p. 94, grupo 2 "culturas
-// de grãos"): classe 1 >60%: NC90=9,1; classe 2 41-60%: 12,1; classe 3
-// 21-40%: 18,1; classe 4 <=20%: 30,1 mg/dm3, Mehlich-1 (topo do "Médio" =
-// 9/12/18/30, METODOLOGIA.md §5.4 rev. 15/10/2026; docs/CORRECOES_2026-11.md). As classes batem com as 4 âncoras de textura já usadas no
+// Manual de Calagem e Adubação RS/SC, Tabela 5.3 — nível crítico = limite
+// inferior da faixa "Alto" por classe de argila (classe 1 >60%: NC90=6,1;
+// classe 2 41-60%: 9,1; classe 3 21-40%: 12,1; classe 4 <=20%: 21,1 mg/dm3,
+// Mehlich-1). As classes batem com as 4 âncoras de textura já usadas no
 // projeto (10/25/45/65%) — interpolação linear PIECEWISE entre pontos
 // conhecidos, não um ajuste linear global (a CQFS só publica classes, forçar
 // uma reta única distorceria os pontos do meio). 2ª rodada de revisão
 // externa, item 5 — ver METODOLOGIA.md §5.4.
 const ANCORAS_ARGILA_SUL = [10, 25, 45, 65];
-const NC90_P_SUL = [30.1, 18.1, 12.1, 9.1];
+const NC90_P_SUL = [21.1, 12.1, 9.1, 6.1];
 function nc90PSul(argilaPct) {
   const x = Math.min(Math.max(argilaPct, ANCORAS_ARGILA_SUL[0]), ANCORAS_ARGILA_SUL[ANCORAS_ARGILA_SUL.length - 1]);
   for (let i = 0; i < ANCORAS_ARGILA_SUL.length - 1; i++) {
@@ -39,9 +37,8 @@ function nc90PSul(argilaPct) {
   return NC90_P_SUL[NC90_P_SUL.length - 1];
 }
 
-// Arroz irrigado do RS/SC (~70% da produção nacional de arroz): a tabela de P
-// da CQFS-RS/SC tem (11ª ed. 2016, Tabela 6.6, p. 94: Médio 4,1-6,0, Alto a
-// partir de 6,1 — igual à 10ª ed.) uma coluna própria "solos alagados", com nível
+// Arroz irrigado do RS/SC (~70% da produção nacional de arroz): a mesma
+// Tabela 5.3 da CQFS-RS/SC tem uma coluna própria "solos alagados", com nível
 // crítico FIXO (não interpolado por argila) — o texto da fonte diz
 // explicitamente que a diferenciação por argila "é desnecessária para solos
 // alagados devido à predominância de reações de redução que aumentam o pH e
