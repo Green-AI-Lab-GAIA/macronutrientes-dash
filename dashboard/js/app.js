@@ -1381,7 +1381,7 @@ function gerarNarrativa(calc) {
   }
   if (PERENES.has(cultura) && (state.cN !== 100 || state.cP !== 100 || state.cK !== 100)) {
     partes.push("<span class='warn'>" + (cultura === "cafe" ? "O café" : "A laranja") +
-      " é perene: o solo tem um estoque grande de P e de K, então um corte de P quase não aparece em cinco anos e o de K demora a aparecer; a safra de um ano reflete em parte a nutrição do ano anterior (modelada com peso 0,5). O modelo não representa alternância de safra, poda, vinhaça nem doenças.</span>");
+      " é perene: no modelo, o corte de P quase não aparece em cinco anos (a dose de referência de P é só a manutenção, pequena, e não há curva de resposta ao P em lavoura adulta) e o de K demora a aparecer, porque o estoque de K do solo é grande; a safra de um ano reflete em parte a nutrição do ano anterior (modelada com peso 0,5). O modelo não representa alternância de safra, poda, vinhaça nem doenças.</span>");
   }
   if (cultura === "algodao" && state.cN > 100) {
     partes.push("Excesso de N no algodão atrasa o ciclo e piora a qualidade da fibra — o modelo aqui só representa rendimento, não fibra.");
