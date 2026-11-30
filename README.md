@@ -78,6 +78,7 @@ make validar            # teste de aceite do motor
 node pipeline/scripts/09_cenarios_relatorio.js   # reproduz as Tabelas 8 a 13 do relatório
 node pipeline/scripts/10_validar_perenes.js      # café e laranja: base, calibração, propriedades
 node pipeline/scripts/11_validar_receita.js      # perda de receita: parâmetros, regra do excedente, Tabela R3
+node pipeline/scripts/12_sensibilidades_revisao.js  # sensibilidades da revisão de 2026-11-30 (Tabelas P6d e R6)
 ```
 
 Se os shapefiles já estiverem em outra pasta, aponte para ela em vez de copiar:

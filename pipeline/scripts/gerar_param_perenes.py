@@ -36,7 +36,7 @@ LINHAS = [
         # e 56,0 kg de K2O/t de café beneficiado.
         export_p2o5_kg_t=5.35, export_k2o_kg_t=56.0,
         # Silva et al. (2001): K no solo (Mehlich-1) para a produção máxima em safra
-        # alta, 110,4 e 155,7 mg/dm3 em dois Latossolos; faixa de 112 a 150 em
+        # alta, 155,7 (LV) e 110,4 mg/dm3 (LVA); faixa de 112 a 150 em
         # Guimarães (1986) e de 117 a 156 em Malavolta (1986). Ponto médio ~130 mg/dm3,
         # 130 / 391 = 0,332 cmolc/dm3.
         nc_k_oficial_cmolc_dm3=round(130 / 391, 4),

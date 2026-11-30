@@ -12,6 +12,13 @@ Teste de aceite: `node pipeline/scripts/11_validar_receita.js` (83 verificaçõe
 anuais continuam batendo com o relatório (`09_cenarios_relatorio.js`, 210 de 210) e as perenes
 com o seu adendo (`10_validar_perenes.js`, 35 de 35).
 
+**Revisão de 2026-11-30.** Uma revisão conferiu as contas e as fontes deste adendo. As contas
+batem. O ponto principal é de premissa: a exportação de 2024 não mede o excedente, porque parte
+dela saiu de estoque (§4, Tabela R6). O painel continua com a exportação bruta, que foi a
+escolha feita em 2026-11-28 (Decisão R1); a alternativa está quantificada para decisão. O
+registro está no Apêndice V; as contas novas saem de
+`node pipeline/scripts/12_sensibilidades_revisao.js`.
+
 ## Sumário
 
 **Pergunta.** Quanto de receita o país perde quando a produção cai por falta de N, P e K, e
@@ -47,7 +54,12 @@ produtor. A parcela exportada também é dada em US$ FOB, as divisas que deixam 
   de R$ 22 bilhões (laranja) a R$ 431 bilhões (soja), quase toda de exportação (US$ 104 bilhões
   FOB na soja).
 
-**Principal ressalva.** Preço e exportação ficam fixos nos valores de 2024. Uma quebra grande
+**Principal ressalva.** O volume exportado em 2024 não é o excedente do consumo interno: em
+café, laranja, soja e milho, exportação mais consumo interno passa da produção, porque parte da
+exportação saiu de estoque. No café, a produção menos a exportação dá 5,8 milhões de sacas,
+contra um consumo interno de 21,9 milhões (ABIC). Medido pelo consumo, o excedente do café cai
+de 90% para 61% da produção e o do arroz vai a zero, e o mercado interno passa a perder mais
+cedo (Tabela R6). Preço e exportação ficam fixos nos valores de 2024. Uma quebra grande
 faria o preço subir, o que reduz a perda de receita do produtor, e poderia puxar importação
 e estoques. A camada de receita herda toda a incerteza da perda de produção (relatório,
 Seção 5), e a perda em reais não é mais confiável que a perda em toneladas.
@@ -158,8 +170,8 @@ De onde vem cada conversão:
   importou 1,49 milhão de t em equivalente casca, mais do que exportou: o país foi importador
   líquido. A regra usa a exportação bruta (Decisão R5).
 - **Algodão.** O PAM mede algodão em caroço; o Brasil exporta pluma. Na safra 2023/24, a Conab
-  registra 3.654,0 mil t de pluma e 5.213,0 mil t de caroço: a pluma é 41,21% do algodão em
-  caroço. A exportação em equivalente caroço é a pluma ÷ 0,4121. O caroço que acompanha essa
+  registra 3.654,0 mil t de pluma e 5.213,0 mil t de caroço de algodão (a semente). O algodão em
+  caroço é a soma, 8.867,0 mil t, e a pluma é 41,21% dele (3.654,0 ÷ 8.867,0). A exportação em equivalente caroço é a pluma ÷ 0,4121. O caroço que acompanha essa
   pluma fica no mercado interno (ração, óleo, plantio), mas a tonelada equivalente conta o
   algodão em caroço inteiro.
 - **Cana.** Açúcar e etanol são convertidos em ATR com os fatores do CONSECANA-PR: 1 saco de
@@ -179,7 +191,12 @@ De onde vem cada conversão:
   foram 961.270 t e US$ 2,51 bilhões; o rendimento industrial foi de 298,2 caixas de 40,8 kg
   por tonelada de FCOJ equivalente. Usei a safra, e não o ano civil de 2024 das outras
   culturas, porque converter o NFC em FCOJ exigiria um fator que não achei publicado
-  (Decisão R6). A fruta in natura exportada é desprezível (626 t em 2024).
+  (Decisão R6). A fruta in natura exportada é desprezível (626 t em 2024). Na mesma safra, o
+  suco produzido foi de 898,7 mil t de FCOJ equivalente (267,9 milhões de caixas processadas) e
+  os estoques subiram 31,9 mil t (CitrusBR, 2024). A exportação de 961 mil t passa, portanto, do
+  suco produzido, e os dois números da CitrusBR não fecham entre si; a diferença não foi
+  explicada (Apêndice V). Em fruta, a exportação equivale a 11,7 Mt, mais do que os 10,9 Mt
+  processados.
 - **Soja.** Só o grão. O farelo (23,1 Mt) e o óleo (1,2 Mt) exportados saem do esmagamento
   feito no país, que nesta conta é consumo interno (Decisão R7).
 
@@ -250,7 +267,54 @@ painel e com duas alternativas.
   com a oferta. A regra do excedente é a premissa pedida e a mais próxima do comportamento de
   culturas em que o país é grande exportador; a proporcional é o limite oposto.
 
+- **Excedente medido pelo consumo interno (Tabela R6).** A premissa diz que o consumo interno
+  é atendido primeiro. O painel mede o excedente pela exportação de 2024 ($E$), e o mercado
+  interno implícito é $Q - E$. Em 2024, exportação mais consumo passou da produção em café,
+  laranja, soja e milho (estoque, e diferenças entre o PAM e as outras fontes), e o arroz foi
+  importador líquido. A alternativa usa $E^* = \min(E,\ \max(0,\ Q - C))$, com $C$ o consumo
+  interno, e, na laranja, a fruta do suco produzido na safra.
+
+**Tabela R6.** Perda de receita acumulada em cinco anos (R$ bilhões), com o excedente do painel
+($E$) e com o excedente medido pelo consumo interno ($E^*$). Cana e algodão ficam fora: neles a
+exportação de 2024 não passa da produção menos o consumo.
+
+| Cultura | $E$ (% da produção) | $E^*$ (% da produção) | N, P e K | Perda acumulada | Mercado interno com $E$ | Mercado interno com $E^*$ | Primeiro ano com perda no mercado interno ($E$ → $E^*$) |
+|---|---:|---:|---|---:|---:|---:|---|
+| Soja | 68,4 | 60,6 | 50% | 431,42 | 0,00 | 0,00 | nenhum → nenhum |
+| Soja | 68,4 | 60,6 | 0% | 1.056,60 | 273,36 | 354,33 | 2 → 2 |
+| Milho | 34,7 | 26,6 | 50% | 45,19 | 0,00 | 0,00 | nenhum → nenhum |
+| Milho | 34,7 | 26,6 | 0% | 135,78 | 5,39 | 19,41 | 5 → 2 |
+| Arroz | 13,2 | 0,0 | 50% | 30,52 | 16,44 | 30,52 | 2 → 1 |
+| Arroz | 13,2 | 0,0 | 0% | 81,16 | 66,48 | 81,16 | 1 → 1 |
+| Café | 89,6 | 61,2 | 50% | 58,39 | 0,00 | 0,00 | nenhum → nenhum |
+| Café | 89,6 | 61,2 | 0% | 207,15 | 0,00 | 15,61 | nenhum → 2 |
+| Laranja | 74,3 | 69,5 | 50% | 21,96 | 0,00 | 0,00 | nenhum → nenhum |
+| Laranja | 74,3 | 69,5 | 0% | 75,12 | 0,00 | 0,00 | nenhum → nenhum |
+
+*Consumo interno: soja, cerca de 56,9 Mt em 2023/24 (tabela do Ipea com dados da Conab; o quadro
+oficial da Conab não foi aberto); milho, 84,14 Mt em 2023/24 (Conab, conjuntura do milho); café,
+21,9 milhões de sacas em 2024 (ABIC); arroz, importador líquido em 2024 (1.492 mil t importadas
+contra 1.404 mil t exportadas, em equivalente casca), excedente nulo; laranja, 898,7 mil t de
+FCOJ equivalente × 298,2 caixas × 40,8 kg = 10,9 Mt de fruta. A perda total não muda: só a
+divisão entre exportação e mercado interno.*
+
+Com cortes de 50%, a conclusão do painel se mantém: só o arroz perde no mercado interno, e com o
+excedente nulo a perda dele é toda interna. Com corte total, o mercado interno do milho perde a
+partir do ano 2 (e não só no 5), e o do café passa a perder (R$ 15,6 bilhões, e não zero).
+
 ## 5 Limitações
+
+- **Excedente pela exportação bruta.** A exportação de 2024 inclui estoque e, no arroz, convive
+  com importação maior. O painel subestima a parcela do mercado interno nos cortes grandes
+  (Tabela R6). A alternativa foi calculada, mas não entrou no painel, porque muda a premissa
+  escolhida em 2026-11-28 (Decisão R1).
+- **US$ FOB da laranja.** O FOB por tonelada de fruta (US$ 215) vale menos que o preço ao
+  produtor (R$ 1.814/t, cerca de US$ 336). Parte disso é o período (o suco da safra 2023/24 foi
+  vendido antes da alta da fruta em 2024), parte é a exportação passar do suco produzido (§2.2).
+  O valor em US$ que deixa de entrar na laranja deve ser lido como ordem de grandeza.
+- **Preparações de café.** O SH 2101.12 (preparações à base de extrato) recebeu o fator do
+  solúvel (2,6), mas essas preparações têm menos café que o solúvel puro; a exportação do café
+  fica um pouco superestimada.
 
 - **Preço fixo.** O preço de 2024 vale em todos os cenários e anos. Uma quebra grande no Brasil,
   maior exportador de soja, café, suco de laranja, açúcar e algodão, mexeria no preço
@@ -275,11 +339,11 @@ painel e com duas alternativas.
 
 | # | Decisão | Por quê |
 |---|---|---|
-| R1 | A perda sai primeiro da exportação (regra do excedente) | Premissa pedida pelo gestor do projeto: o Brasil exporta o excedente do consumo interno |
+| R1 | A perda sai primeiro da exportação (regra do excedente), com o excedente medido pela exportação de 2024 **[pendente]** | Premissa pedida pelo gestor do projeto: o Brasil exporta o excedente do consumo interno. A exportação de 2024 passa do excedente em café, laranja, soja e milho; a alternativa medida pelo consumo interno está na Tabela R6 |
 | R2 | A regra é aplicada no total do país, ano a ano, e a acumulada é a soma dos anos | A exportação é nacional e anual; não há como atribuí-la a um município |
 | R3 | Exportação e mercado interno ao preço ao produtor; exportação também em US$ FOB, sem somar | A soma fica na base do valor da produção do IBGE; o FOB inclui frete, beneficiamento e indústria |
 | R4 | Preço ao produtor = valor ÷ quantidade do PAM 2024, Brasil | Fonte oficial, mesmo ano e mesma unidade da produção do simulador; substitui preços de notícia |
-| R5 | Arroz com exportação bruta, sem descontar a importação | A regra mede o que deixa de ser exportado; a importação é citada como limitação |
+| R5 | Arroz com exportação bruta, sem descontar a importação **[pendente]** | A regra mede o que deixa de ser exportado; a importação é citada como limitação. Pela própria premissa, um importador líquido não tem excedente, e a perda seria toda do mercado interno (Tabela R6) |
 | R6 | Laranja com a safra 2023/24 da CitrusBR | É o único dado de exportação já convertido em FCOJ equivalente; converter NFC exigiria fator não publicado |
 | R7 | Soja só em grão; farelo e óleo no mercado interno | O esmagamento é demanda interna; contar o farelo exportado também como exportação de grão dobraria a tonelada |
 
@@ -290,6 +354,7 @@ python3 pipeline/scripts/gerar_param_receita.py            # lê dados/brutos/re
 python3 pipeline/scripts/gerar_param_receita.py --baixar   # baixa de novo SIDRA, Comtrade, BCB e Conab
 node pipeline/scripts/11_validar_receita.js                # 83 verificações
 node pipeline/scripts/11_validar_receita.js --tabela       # imprime a Tabela R3 recalculada
+node pipeline/scripts/12_sensibilidades_revisao.js         # Tabela R6 (excedente pelo consumo interno)
 python3 pipeline/scripts/07_empacotar_dashboard.py         # arquivo único em dist/
 ```
 
@@ -300,7 +365,34 @@ painel ficam em `dashboard/js/receita.js`; o motor só passou a devolver a razã
 ano nas URLs do script, o ATR da cana, os números da CitrusBR e a safra da Conab, e rodar com
 `--baixar`.
 
+## Apêndice V: revisão de 2026-11-30
+
+**Conferido, sem mudança.** As contas das Tabelas R1 a R5 (refeitas à mão a partir de
+`param_receita.csv`): preço = valor ÷ quantidade; $f$ = FOB ÷ $E$; regra do excedente ano a ano;
+razões FOB ÷ preço ao produtor; regra proporcional. A conversão da cana (açúcar e etanol em ATR ÷
+137,4 dá 315 Mt). O fator da CitrusBR de 298,2 caixas por tonelada (comunicado de setembro de
+2024; o número consolidado depois é 298,1). Os fatores da OIC. No código, a receita usa os totais
+nacionais mesmo quando o corte é regional, e a regra é aplicada ano a ano.
+
+**Corrigido.** O texto do algodão (§2.2) e a observação de `param_receita.csv` e do catálogo de
+fontes do pop-up: os 5.213,0 mil t são o caroço (semente), e a pluma é 41,21% do algodão em
+caroço, que é a soma de pluma e caroço.
+
+**Documentado, sem correção no painel.**
+- A exportação de 2024 não é o excedente do consumo (Tabela R6, Decisões R1 e R5). Mudar exige
+  decidir a premissa e fixar uma fonte de consumo interno por cultura (quadros de suprimento da
+  Conab, ABIC, CitrusBR).
+- Na laranja, a exportação da safra 2023/24 (961 mil t, Secex compilada pela CitrusBR, via Revista
+  Cultivar) passa do suco produzido (898,7 mil t) mesmo com os estoques subindo 31,9 mil t no
+  comunicado da CitrusBR. Pode ser diferença de período ou de cobertura (membros e não membros);
+  não foi resolvido.
+- O FOB da laranja abaixo do preço ao produtor e o fator do SH 2101.12 (§5).
+
 ## Referências
+
+- ABIC (2025). Indicadores da indústria de café 2024: consumo interno de 21,9 milhões de sacas
+  (novembro de 2023 a outubro de 2024). Divulgado em Notícias Agrícolas, 2025.
+  https://www.noticiasagricolas.com.br/noticia/393747.
 
 - Banco Central do Brasil. Sistema Gerenciador de Séries Temporais, série 3694: taxa de câmbio
   livre, dólar americano (venda), média anual. https://www3.bcb.gov.br/sgspub/.
@@ -311,6 +403,9 @@ ano nas URLs do script, o ATR da cana, os números da CitrusBR e a safra da Cona
   https://faespsenar.com.br/painel-de-dados/wp-content/uploads/2026/07/2025.04-4o-Levantamento-da-safra-de-cana-de-acucar.pdf).
 - Conab. Levantamento de estoques privados de arroz (fator de equivalência em casca).
   https://antigo.conab.gov.br/estoques/estoques-privados/levantamento-estoques-privados/item/download/557_4202597577106ecb7fd50fb3483e8370.
+- Conab. Análise de conjuntura do milho (safra 2024/25, com o consumo interno de 2023/24 de
+  84,14 milhões de t).
+  https://antigo.conab.gov.br/info-agro/analises-do-mercado-agropecuario-e-extrativista/analises-do-mercado/historico-de-conjunturas-de-milho/item/download/55345_dd75f2916275bcf5d1f86754751721f1.
 - Conab. Série histórica das safras de grãos (SerieHistoricaGraos.txt). Portal de Informações da
   Conab. https://portaldeinformacoes.conab.gov.br/download-arquivos.html.
 - CONSECANA-PR (2021). *Workshop Consecana Paraná. Módulo 2, Anexo II: da formação do preço da
@@ -318,6 +413,9 @@ ano nas URLs do script, o ATR da cana, os números da CitrusBR e a safra da Cona
   https://www.sistemafaep.org.br/wp-content/uploads/2022/01/MODULO-2-Anexo-II-Formacao-do-preco-tonelada-cana.pdf.
 - IBGE (2025). Produção Agrícola Municipal 2024, Tabela 5457 (quantidade produzida e valor da
   produção). SIDRA. https://sidra.ibge.gov.br/tabela/5457.
+- Ipea (2024). Carta de Conjuntura 62, nota 4: agro, mercados e preços de soja e milho (tabela de
+  oferta e demanda de soja 2023/24, consumo doméstico de cerca de 56,9 milhões de t).
+  https://repositorio.ipea.gov.br/bitstream/11058/13585/4/CC_n62_nota_4_agro_mercados_precos_soja_milho_jan_24.pdf.
 - International Coffee Organization. *Conversion factors* (documento-chave das regras
   estatísticas). https://ico.org/documents/Key%20documents/kd-conversion-factors-e.pdf.
 - MDIC/Secex. Comex Stat, exportações e importações por código SH, 2024.

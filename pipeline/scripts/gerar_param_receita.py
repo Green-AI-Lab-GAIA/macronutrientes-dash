@@ -221,7 +221,8 @@ def main() -> None:
     alg_t = t("520100") / rend_pluma
     add("algodao", alg_t, usd("520100"),
         f"pluma ÷ {br(rend_pluma, 4)} (fração de pluma no algodão em caroço, Conab 2023/24: "
-        f"{br(pluma, 1)} mil t de pluma e {br(caroco, 1)} mil t de caroço)",
+        f"{br(pluma, 1)} mil t de pluma e {br(caroco, 1)} mil t de caroço, a semente; "
+        f"algodão em caroço = {br(pluma + caroco, 1)} mil t)",
         "Comex Stat 2024",
         "O caroço (semente) que acompanha a pluma exportada fica no mercado interno; "
         "o equivalente usado conta a tonelada inteira de algodão em caroço.")

@@ -11,20 +11,26 @@ Teste de aceite: `node pipeline/scripts/10_validar_perenes.js` (35 verificaçõe
 culturas anuais continuam batendo com o relatório (`09_cenarios_relatorio.js`, 210 de 210) e
 suas 12.856 linhas de parâmetros não mudaram.
 
+**Revisão de 2026-11-30.** Uma revisão conferiu as fontes primárias e as contas deste adendo.
+Corrigiu a Tabela P3b (LV e LVA estavam trocados) e explicitou de onde vêm os teores de K da
+laranja. Acrescentou a Tabela P6d (novas sensibilidades), o alcance da curva (§4.2) e linhas
+novas na Tabela P7. Nenhum parâmetro do painel mudou. O registro está no Apêndice V; as contas
+novas saem de `node pipeline/scripts/12_sensibilidades_revisao.js`.
+
 ## Sumário
 
 **Pergunta.** O mesmo simulador, aplicado ao café e à laranja, diz quanto a produção cairia com menos N, P e K? Essas duas culturas não são como soja ou milho: a lavoura fica no mesmo lugar por décadas, a safra de um ano depende em parte do ano anterior, o café alterna safras altas e baixas, e a literatura de adubação delas se apoia na análise de folha mais do que na de solo.
 
-**O que foi feito.** Café (arábica e conilon) e laranja entram como duas culturas a mais, com 1.355 e 2.354 municípios (PAM 2024; 3,38 Mt e 15,74 Mt). O motor é o mesmo, com três mudanças que a pesquisa justificou: (1) o nível crítico de P e de K é o teor de rendimento máximo (patamar), e a curva de Mitscherlich usa k = 5, ajustado a duas séries de campo, uma de café e uma de laranja; (2) a produtividade de um ano reflete, em partes iguais, a nutrição deste ano e a do ano anterior; (3) as doses de referência, as exportações e os níveis críticos vêm das tabelas e dos trabalhos de café e citros, por espécie de café.
+**O que foi feito.** Café (arábica e conilon) e laranja entram como duas culturas a mais, com 1.355 e 2.354 municípios (PAM 2024; 3,38 Mt e 15,74 Mt). O motor é o mesmo, com três mudanças que a pesquisa justificou: (1) o nível crítico de P e de K é o teor de rendimento máximo (patamar), e a curva de Mitscherlich usa k = 5, ajustado a dois trabalhos de campo (dois solos de café e dois pomares de laranja, um ponto por série); (2) a produtividade de um ano reflete, em partes iguais, a nutrição deste ano e a do ano anterior; (3) as doses de referência, as exportações e os níveis críticos vêm das tabelas e dos trabalhos de café e citros, por espécie de café.
 
 **Principais achados** (perda nacional da produção com a regra do mínimo; Tabela P5).
 
 - **N é imediato e estável.** Com N a 50%, o café perde 9% no ano 1 e 18% do ano 2 em diante; a laranja, 8% e 16%. O primeiro ano só mostra metade do efeito por causa da defasagem.
 - **K demora, depois pesa.** Com K a 50%, a perda é de 2% no ano 3 e de 20% no ano 5, nas duas culturas, contra 39% no ano 3 e 49% no ano 5 da soja. O estoque de K das lavouras perenes é grande e o corte só aparece quando ele se esgota.
 - **P quase não aparece no modelo, e isso é consequência das premissas, não um achado.** Com P a 50%, a perda em cinco anos é nula nas duas culturas, e com P a zero, 1,2% no café e 0,4% na laranja. Duas coisas produzem isso: a dose de referência de P é só a manutenção (9 a 17 kg de P₂O₅/ha no café, 14 na laranja), então cortá-la mexe pouco no estoque; e não há curva de resposta ao P em lavoura adulta, de modo que o k é o do K, por analogia. A literatura é mista (há resposta linear até 400 kg/ha de P₂O₅ em café irrigado adensado e há trabalhos sem resposta em solo com P acumulado). Com r₀ menor em 0,2, o efeito do P a zero sobe a 3,7% no café.
-- **A ordem das regiões se repete.** Com K a 50% por cinco anos, as regiões de fronteira e de solos pobres perdem mais que as consolidadas, como no MATOPIBA do relatório (café de fronteira, 35%; consolidado, 21%; capixaba, 9%).
+- **A ordem das regiões se repete, mas depende de premissas.** Com K a 50% por cinco anos, as regiões de fronteira e de solos pobres perdem mais que as consolidadas, como no MATOPIBA do relatório (café de fronteira, 35%; consolidado, 21%; capixaba, 9%). Os extremos vêm de premissas: o café de fronteira é sobretudo Rondônia e Bahia, com o maior rendimento das três regiões, e com o r₀ do café capixaba perderia 16% (Tabela P6d); o capixaba perde pouco porque o conilon usa a exportação de K de Covre et al. (2016), e com a de Bragança et al. (2001) perderia 33%.
 
-**Principal ressalva.** Como no relatório, a fertilidade inicial é premissa por região, e aqui ainda mais: não localizei levantamento de teores que a calibre. Com o r₀ deslocado em ±0,2, a perda do café com K a 50% em cinco anos vai de 8% a 37% (contra 20%). A defasagem de 0,5 também é decisão do projeto, sem calibração. A ordem entre nutrientes (N antes, K depois, P quase nada) é mais confiável que o tamanho das perdas.
+**Principal ressalva.** Como no relatório, a fertilidade inicial é premissa por região, e aqui ainda mais: não localizei levantamento de teores que a calibre. Com o r₀ deslocado em ±0,2, a perda do café com K a 50% em cinco anos vai de 8% a 37% (contra 20%). A defasagem de 0,5 também é decisão do projeto, sem calibração. A ordem entre nutrientes (N antes, K depois, P quase nada) é mais confiável que o tamanho das perdas. Cortes fundos de K (25% ou zero) levam o solo abaixo dos teores medidos nas séries de campo que calibraram a curva, e essas perdas são extrapolação (§4.2).
 
 ## 1 Por que perenes pedem uma lógica diferente
 
@@ -106,6 +112,14 @@ Para café e laranja, o nível crítico de P (Mehlich-1) é o limite inferior da
 
 O simulador usa esses valores nas âncoras de argila do projeto (10, 25, 45 e 65%), com interpolação linear entre elas, como no P do Sul (`ncPPerene` em `motor_npk.js`). A tabela do conilon do Embrapa (2020, Tabela 3), por P remanescente, dá limites parecidos (alto a partir de 10, 20 e 30 mg/dm³ para solo argiloso, médio e arenoso). No estado de São Paulo, o IAC usa resina, sem classe de argila; a diferença de extrator não foi convertida (Decisão P1).
 
+*Pendência (revisão de 2026-11-30).* As classes "alto" da Embrapa (2020) são as classes "bom"
+da CFSEMG (Ribeiro et al., 1999). Na convenção da CFSEMG, o nível crítico tende a ficar no
+limite entre "médio" e "bom", associado a cerca de 90% da produção máxima, e não a um patamar.
+Esta revisão não conseguiu abrir o capítulo de interpretação da 5ª Aproximação (Alvarez V. et
+al., 1999) para confirmar. Se a leitura de 90% valer, o P deveria usar k = ln 10. O efeito é
+pequeno nos totais: com P a zero por cinco anos, a perda vai de 1,2% a 5,5% no café e de 0,4%
+a 6,7% na laranja (Tabela P6d).
+
 ### 4.2 Curva: nível crítico de patamar, k = 5
 
 A forma é a Equação 1 do relatório, $Y_{rel} = 1 - \exp(-k\,X/NC)$. Nas culturas anuais, o NC é o ponto em que a fonte declara 80% ou 90%, e k é ln 5 ou ln 10. No café e na laranja, as fontes definem o NC de outro modo: é o teor do solo que dá a produção máxima (nos trabalhos de K) ou acima do qual não se recomenda adubo (nas tabelas). Então k tem de ser maior, e foi ajustado a dados de campo.
@@ -114,16 +128,47 @@ A forma é a Equação 1 do relatório, $Y_{rel} = 1 - \exp(-k\,X/NC)$. Nas cult
 
 | Série | Equação ajustada (X = K no solo) | NC (teor de produção máxima) | K inicial | Y relativo ao máximo | k |
 |---|---|---:|---:|---:|---:|
-| Café, LV, safra alta (Silva et al., 2001) | $46{,}4 + 0{,}449X - 0{,}002035X^2$ | 110,4 mg/dm³ | 70 | 0,953 | 4,84 |
-| Café, LVA, safra alta (idem) | $39{,}5 + 0{,}292X - 0{,}000939X^2$ | 155,7 mg/dm³ | 63 | 0,870 | 5,05 |
+| Café, LV, safra alta (Silva et al., 2001) | $39{,}5 + 0{,}292X - 0{,}000939X^2$ | 155,7 mg/dm³ | 70 | 0,889 | 4,89 |
+| Café, LVA, safra alta (idem) | $46{,}4 + 0{,}449X - 0{,}002035X^2$ | 110,4 mg/dm³ | 63 | 0,936 | 4,81 |
 | Laranja Pêra, dose 0 (Quaggio et al., 2011) | produção a 0 kg/ha de K₂O: 40,9 t/ha; máximo 46,8 t/ha | 2,7 mmolc/dm³ | 0,94 | 0,874 | 5,96 |
 | Laranja Valência, dose 0 (idem) | produção a 0 kg/ha de K₂O: 35,9 t/ha; máximo 48,7 t/ha | 2,7 mmolc/dm³ | 0,83 | 0,737 | 4,35 |
 
-Os quatro k ficam entre 4,3 e 6,0, e a média é 5,05. O simulador usa **k = 5**, que dá 99,3% do máximo no nível crítico e é igual para café e laranja (Decisão P2). Uma curva com k = ln 10 no mesmo NC prevê, nesses pontos iniciais, produtividades relativas de 0,77 e 0,60 no café (observado, 0,95 e 0,87) e de 0,55 e 0,51 na laranja (observado, 0,87 e 0,74): usá-la inflaria a sensibilidade das perenes ao K, o que a Tabela P6 mostra.
+*Café:* o artigo dá os teores de produção máxima "155,7 e 110,4 mg dm⁻³ … em LV e LVA,
+respectivamente", e os teores iniciais de 70 (LV) e 63 mg/dm³ (LVA) na Tabela 1. As equações
+são as da Figura 2 (safra alta), cada uma com o vértice no teor do seu solo. Até a revisão de
+2026-11-30 esta tabela ligava cada equação ao solo errado (k de 4,84 e 5,05); a correção não
+muda o k adotado. *Laranja:* o "K inicial" não é o teor do começo do ensaio (0,6 e 0,7 mmolc/dm³
+de resina), e sim o K médio das parcelas sem adubo em 2001–2004, que é o intercepto das
+regressões K do solo × dose da Figura 1 (Pêra: K = 0,0065 × dose + 0,94; Valência:
+K = 0,0084 × dose + 0,83); as produções são as equações de produção × dose da mesma figura.
+O 2,7 mmolc/dm³ é o teor "aproximado" até o qual a produção acompanha o K, sem regressão
+própria. Na dose de produção máxima, o K do solo foi de 2,5 (Pêra) e 3,4 mmolc/dm³ (Valência);
+com esses valores como nível crítico, os k seriam 5,6 e 5,4.
+
+Os quatro k ficam entre 4,3 e 6,0, e a média é 5,0. O simulador usa **k = 5**, que dá 99,3% do máximo no nível crítico e é igual para café e laranja (Decisão P2). Uma curva com k = ln 10 no mesmo NC prevê, nesses pontos iniciais, produtividades relativas de 0,65 e 0,73 no café (observado, 0,89 e 0,94) e de 0,55 e 0,51 na laranja (observado, 0,87 e 0,74): usá-la inflaria a sensibilidade das perenes ao K, o que a Tabela P6 mostra.
 
 Para P não há série de campo; usa-se o mesmo k = 5 **por analogia**, e isso é uma decisão pendente. A literatura é consistente com a falta de resposta ao P em cafeeiros adultos de solo com P acumulado, mas não fornece a curva.
 
-*Verificação cruzada:* o teor de K em que a curva de k = 5 dá 90% é 46% do NC, ou seja, cerca de 60 mg/dm³ no café arábica (130) e 0,12 cmolc/dm³ na laranja (0,27); a Embrapa usa 0,18 cmolc/dm³ como teor acima do qual não se recomenda K em citros (a tabela não informa o extrator).
+*Verificação cruzada:* o teor de K em que a curva de k = 5 dá 90% é 46% do NC, ou seja, cerca de 60 mg/dm³ no café arábica (130) e 0,12 cmolc/dm³ na laranja (0,27); a Embrapa usa 0,18 cmolc/dm³ como teor acima do qual não se recomenda K em citros (Mehlich-1, Tabela 4 do capítulo de citros).
+
+*Alcance da curva.* Cada k sai de um único ponto por série: a produção no menor teor de K
+medido. Esse menor teor é 45% do nível crítico no café (LV) e 31% na laranja (Valência).
+Abaixo disso a curva não foi comparada a nenhum dado. A curva de Mitscherlich passa pela
+origem (produção zero com K zero), enquanto as quadráticas de Silva et al. (2001), estendidas
+até K zero, dão 63% e 65% da produção máxima, e a laranja sem adubo nenhum produziu 74% e 87%
+do máximo por quatro safras. A curva provavelmente exagera a perda quando o K cai muito.
+Com K a 50% por cinco anos, 89% da produção do café e 54% da laranja terminam abaixo do menor
+teor das séries; com K a 25%, 99% e 91% (`12_sensibilidades_revisao.js`). As perdas de K a 25%
+e a zero da Tabela P5 são, portanto, extrapolação, e a de K a 50% em cinco anos já está na borda.
+
+*Cortes fundos e equilíbrio de massa.* Quando a produção de um município desaba, a exportação
+de K desaba junto e a dose cortada volta a encher o estoque: a produção do ano seguinte sobe
+de novo. Com dose constante, a produção oscila em torno do equilíbrio em que a dose repõe a
+exportação, isto é, perto da fração da dose (com K a 25%, perto de 25% da produção). No total
+nacional a oscilação se dilui, mas a perda do ano 5 de um município pode ser menor que a do
+ano 3. Com K a 25%, há esse rebote em 5% da produção do café e 11% da laranja. O mesmo motor
+faz o mesmo nas culturas anuais (soja, 40% da produção; algodão, 86%), que já chegam a cerca de
+75% de perda no ano 3 ou 4; isso é do relatório e não foi alterado.
 
 ### 4.3 Defasagem de um ano
 
@@ -185,7 +230,7 @@ Balanço de P e K (Equações 10 e 11, CTP do CT33, 9,4 kg de K₂O/ha = 0,01 cm
 | Constante k de P e de K | 5 (99,3% no nível crítico) | Cálculo (K) e decisão (P) | Silva et al. (2001) e Quaggio et al. (2011), Tabela P3b; Decisão P2 |
 | Defasagem | w = 0,5 | Decisão | Decisão P3 |
 | **Exportação (kg/t colhida)** | | | |
-| Café arábica | 5,35 de P₂O₅ e 56,0 de K₂O, por t de beneficiado (grão + casca) | Pesquisa | Garcia, Carvalho e Garcia (Procafé), por saca de 60 kg: 0,14 kg de P e 2,79 kg de K; Decisão P4 |
+| Café arábica | 5,35 de P₂O₅ e 56,0 de K₂O, por t de beneficiado (grão + casca) | Pesquisa | Garcia, Carvalho e Garcia (Procafé), por saca de 60 kg: 0,14 kg de P e 2,79 kg de K (elementares, Tabela 2); três plantas por cultivar, lavoura de 3,5 anos, uma safra alta; Decisão P4 |
 | Café conilon | 6,53 de P₂O₅ e 31,2 de K₂O | Pesquisa | Covre et al. (2016), em Paye et al.: P 3,2 e 2,5 e K 26,0 e 25,8 kg/t (irrigado e sequeiro), média; Decisão P4 |
 | Laranja | 0,41 de P₂O₅ e 1,86 de K₂O, por t de fruta fresca | Pesquisa | Mattos Jr. et al. (2003): P 0,18 e K 1,54 kg/t; Decisão P4 |
 | Dose de referência de P e K | Exportação × rendimento observado | Cálculo | Equação 9 do relatório |
@@ -244,7 +289,7 @@ Mesma convenção da Seção 4 do relatório: variação da produção da cultur
 | | Sul | 820 | 1.055 | 24,05 | −7,2 | −14,4 | −1,8 | −21,8 | −55,4 | −18,6 |
 | | Sem região | 320 | 336 | 16,34 | −6,3 | −12,5 | 0,0 | −0,4 | −7,1 | −12,6 |
 
-*As regiões são as efetivas de cada linha, incluída a herdada por vizinhança; "Sem região" usa os parâmetros genéricos. A região do café de fronteira perde mais porque parte de r₀ de K de 0,7; o Nordeste da laranja perde menos que o Sul e a faixa paulista porque produz menos por hectare (13 t/ha, contra 24 e 32), exporta menos K por safra e o estoque dura mais, a mesma explicação que o relatório dá para a cana do Nordeste (Seção 4.5).*
+*As regiões são as efetivas de cada linha, incluída a herdada por vizinhança; "Sem região" usa os parâmetros genéricos. A região do café de fronteira perde mais porque parte de r₀ de K de 0,7 e tem o maior rendimento (exporta mais K por hectare). Ela é quase toda Bahia (219 mil t, 58% de canéfora, inclusive o café irrigado do Oeste) e Rondônia (165 mil t de conilon clonal a 3,6 t/ha); chamar essas lavouras de "expansão recente" é discutível, e com o r₀ do café capixaba a região perderia 16%, e não 35% (Tabela P6d). O café capixaba perde pouco porque o conilon tem o nível crítico mais alto (estoque maior) e a exportação de K menor (Covre et al., 2016); o Nordeste da laranja perde menos que o Sul e a faixa paulista porque produz menos por hectare (13 t/ha, contra 24 e 32), exporta menos K por safra e o estoque dura mais, a mesma explicação que o relatório dá para a cana do Nordeste (Seção 4.5).*
 
 ## 7 Sensibilidade
 
@@ -277,6 +322,23 @@ Mesma convenção da Seção 4 do relatório: variação da produção da cultur
 
 A dose de referência pesa tanto quanto o r₀. Se o produtor aplica de fato a dose oficial, que inclui correção do solo e passa de quatro vezes a manutenção em K₂O, um corte de 50% ainda deixa a dose acima da exportação e o estoque de K não cai: a perda do café com K a 50% em cinco anos vai de −19,5% a −1,4%. O corte só aparece quando fica abaixo da exportação (K a 25%: −16%) e a suspensão total do K dá o mesmo resultado nas três linhas (−84% no café), porque a dose zero não depende da referência. Os números do restante do documento supõem a manutenção (Equação 9 e Decisão 26 do relatório), a menor das duas leituras; não se sabe qual dose os produtores aplicam de fato.
 
+**Tabela P6d: Sensibilidades da revisão de 2026-11-30** (variação da produção, %, cinco anos; `12_sensibilidades_revisao.js`).
+
+| Premissa | Café: K 50% | Café: K 25% | Café: P 50% | Café: P 0% | Café: NPK 50% | Laranja: K 50% | Laranja: K 25% | Laranja: P 50% | Laranja: P 0% | Laranja: NPK 50% |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Referência** | −19,5 | −59,3 | 0,0 | −1,2 | −20,6 | −19,8 | −51,1 | 0,0 | −0,4 | −20,4 |
+| P com k = ln 10 (nível crítico de P como ponto de 90%; K com k = 5) | −19,4 | −59,5 | −2,1 | −5,5 | −20,6 | −19,5 | −50,8 | −1,2 | −6,7 | −20,0 |
+| Conilon com a exportação de Bragança et al. (2001): 5,96 de P₂O₅ e 60,7 de K₂O por t | −27,3 | −72,7 | 0,0 | −0,8 | −24,1 | | | | | |
+
+| Região do café (K a 50%, 5 anos) | Referência | Conilon com Bragança et al. | r₀ do café capixaba (1,0 e 0,9) | r₀ do consolidado (1,2 e 1,0) |
+|---|---:|---:|---:|---:|
+| Capixaba | −9,3 | −32,7 | | |
+| Fronteira | −34,8 | −48,9 | −16,4 | −9,8 |
+| Consolidado | −20,8 | −21,0 | | |
+| Brasil | −19,5 | −27,3 | −17,3 | −16,5 |
+
+*A troca de r₀ vale só para a região do café de fronteira. Com Bragança et al., o K a 25% do café de fronteira perde menos que na referência (−61% contra −75%): é o rebote descrito na §4.2, em que a produção desaba antes e o estoque volta a subir até o ano 5.*
+
 As premissas que mais mudam o resultado de K são o r₀ e o nível crítico, que vêm de faixas de literatura e de premissa regional, e a constante k, que foi ajustada a duas séries de campo e não a muitas. A ordem entre as culturas e entre os nutrientes (N antes, K depois, P quase nada) não muda em nenhuma linha da tabela.
 
 ## 8 Quão confiáveis são esses números
@@ -292,7 +354,12 @@ As premissas que mais mudam o resultado de K são o r₀ e o nível crítico, qu
 | Balanço de K sem liberação de K não trocável | Superestima a perda | Como no relatório (Decisão 18) |
 | Exportação inclui a casca do café, que muitas lavouras devolvem ao solo | Superestima a perda de K | A casca tem 59% do K exportado pela colheita (Garcia et al.) |
 | Exportação de uma cultivar de laranja (Hamlin) | Subestima a perda de K da Valência | A Valência exporta cerca de 30% mais K (2,0 kg/t, Bataglia et al., 1977, citado em Quaggio et al., 2011) |
-| Exportação de K do café: Bragança et al. (2001) dão o dobro do conilon (50 contra 26 kg de K/t) | Subestima a perda de K do conilon | Decisão P4, pendente |
+| Exportação de K do café: Bragança et al. (2001) dão o dobro do conilon (50 contra 26 kg de K/t) | Subestima a perda de K do conilon | Com Bragança, o K a 50% por cinco anos vai de −19,5% a −27,3% no café e de −9,3% a −32,7% no capixaba (Tabela P6d). Não se conferiu se a medida de Covre et al. inclui a casca, como a de Garcia et al. no arábica; Decisão P4, pendente |
+| Exportação do arábica de uma só medição (três plantas por cultivar, lavoura de 3,5 anos, uma safra alta) | Indeterminada | Malavolta dá 72 kg de K₂O/t, na mesma ordem dos 56 usados |
+| Curva calibrada só até 45% (café) e 31% (laranja) do nível crítico, passando pela origem | Superestima a perda nos cortes fundos | Com K a 50% por cinco anos, 89% da produção do café termina abaixo desse teor; K a 25% e a zero são extrapolação (§4.2) |
+| Rebote nos cortes fundos: a produção desaba, a exportação some e o estoque volta | Subestima a perda do último ano em alguns municípios | 5% da produção do café e 11% da laranja com K a 25% (§4.2); acontece também nas anuais |
+| Nível crítico de P como patamar, quando a convenção da CFSEMG pode ser de 90% | Subestima a perda de P | Com k = ln 10 no P, o P a zero por cinco anos vai a −5,5% no café e −6,7% na laranja (Tabela P6d) |
+| r₀ do café de fronteira (0,7 de K) para Bahia e Rondônia, de lavouras intensivas | Superestima a perda da região | Com o r₀ do capixaba, a região perde 16% com K a 50% por cinco anos, e não 35% |
 | Reserva de N no lenho e nas raízes, além da defasagem | Superestima a perda de N nos primeiros anos | A demanda de N é suprida em parte por reserva remobilizada (Carvalho et al., 2022) |
 | Tabela de N do arábica não conferida; N bruto sem eficiência | Superestima a perda de N | Dose do conilon usada nas duas espécies; Decisão P5, pendente |
 | Alternância de safra, poda, renovação, doenças (greening, ferrugem) e clima | Indeterminada | Fora do simulador; o ano-base de 2024 foi baixo para a laranja e a alternância do café pode deixar um município acima ou abaixo da média |
@@ -309,11 +376,11 @@ O índice de confiança do painel (0 a 100) ganhou os itens das perenes: bienali
 | # | Decisão | O que se escolheu | Por quê |
 |---|---|---|---|
 | P1 | Níveis críticos | P: classes da CFSEMG por argila (limite inferior de "alto"); K: café arábica 130 mg/dm³, conilon 200 mg/dm³, laranja 0,27 cmolc/dm³; todos de patamar **[pendente: extratores e faixa]** | São os valores das tabelas e dos trabalhos de campo de cada cultura. O K do arábica fica no meio de uma faixa de 110 a 156 mg/dm³; o do conilon é o teor acima do qual a tabela oficial não recomenda K; o da laranja vem da série de Quaggio et al. (2011). O P é o mesmo para as duas culturas, e o IAC usa resina em São Paulo, extrator não convertido |
-| P2 | Constante da curva | k = 5, para P e K, com o nível crítico de patamar **[pendente para P]** | Ajustado a quatro pontos de K (Tabela P3b), entre 4,3 e 6,0. Para P, não há série; vale por analogia. A alternativa é k = ln 10, que dá efeito muito maior (Tabela P6b) |
+| P2 | Constante da curva | k = 5, para P e K, com o nível crítico de patamar **[pendente para P]** | Ajustado a quatro pontos de K (Tabela P3b), entre 4,3 e 6,0, um por série, no menor teor medido. Para P, não há série; vale por analogia, e a classe da CFSEMG pode ser um ponto de 90%, e não um patamar (§4.1). A alternativa é k = ln 10, que dá efeito muito maior no K (Tabela P6b) e de 5% a 7% com P a zero (Tabela P6d) |
 | P3 | Defasagem | Peso 0,5 da safra do ano anterior **[pendente]** | A safra de um ano se forma em parte no ano anterior. Não há experimento que meça o peso; as alternativas são 0 (como nas anuais) e 1 |
 | P4 | Exportação | Fruto inteiro; café arábica de Garcia et al., conilon de Covre et al., laranja de Mattos Jr. et al. **[pendente]** | Uma fonte medida por cultura. As fontes divergem: K do conilon, 26 kg/t em Covre contra 50 em Bragança; K da laranja Valência, 2,0 contra 1,5 kg/t da Hamlin. Se a casca for devolvida, a exportação de K cai 59% no café |
 | P5 | Nitrogênio | Dose das tabelas oficiais por produtividade esperada, N bruto, $N_s = 20 \times MO$, $Y_{rel,N} = 0{,}90$ na referência; a tabela do conilon vale para o arábica **[pendente]** | A tabela do arábica não foi conferida. O $N_s$ é a fórmula do milho estendida às perenes, sem fonte própria |
-| P6 | Fertilidade inicial | r₀ da Tabela P3a, premissa regional | Mesmo critério do relatório (tempo de adubação acumulado), sem levantamento que calibre; é a principal fonte de incerteza |
+| P6 | Fertilidade inicial | r₀ da Tabela P3a, premissa regional **[pendente para o café de fronteira]** | Mesmo critério do relatório (tempo de adubação acumulado), sem levantamento que calibre; é a principal fonte de incerteza. O café de fronteira junta Bahia e Rondônia, com lavouras intensivas; o r₀ de 0,7 de K é o mais discutível (Tabela P6d) |
 | P7 | Regiões e espécie | Seis regiões (Tabela P2), por UFs × cultura × limiar; conilon quando a canéfora passa de 50% da produção do município | Mesma regra do relatório. Município com as duas espécies usa a dominante (entra no índice de confiança) |
 | P8 | Ano-base | Só 2024, como na Decisão 1 | 2024 foi baixo para a laranja (−9,5% de rendimento) e o café alterna; a sensibilidade à média de três anos está por fazer |
 | P9 | Investimento | O índice e o ranking nacional não mudam; municípios perenes sem índice ficam no meio da faixa | Manter os resultados do relatório (E6) idênticos; afeta 70 de 3.709 linhas |
@@ -333,6 +400,7 @@ python3 pipeline/scripts/03b_infill_regiao.py                 # herança por viz
 node pipeline/scripts/10_validar_perenes.js                   # base, calibração, propriedades, Tabela P5
 node pipeline/scripts/09_cenarios_relatorio.js                # as cinco anuais seguem batendo
 python3 pipeline/scripts/04c_paridade_js_py.py                # JS e Python iguais (inclui 250 cenários perenes)
+node pipeline/scripts/12_sensibilidades_revisao.js             # Tabela P6d, alcance da curva e rebote (revisão de 2026-11-30)
 ```
 
 *Nota sobre o `infill_regiao.json`:* o `03b` regerado reproduz o código das culturas anuais salvo uma linha na fronteira de 150 km e 122 distâncias com 1 km de diferença (já registrado em `docs/CORRECOES_2026-11.md`). O arquivo publicado mantém os códigos antigos das anuais, sem mudança, e acrescenta os das perenes (letras `f` e `l`). Depois de rodar o `03b`, restaure os códigos das anuais do commit anterior ou aceite a diferença.
@@ -358,8 +426,30 @@ O que **não foi lido** e fica como pendência para especialista: a tabela ofici
 
 **Evidência encontrada e não usada como número**, por ser de outro sistema: em citros da Flórida, a produtividade não respondeu à dose de N em anos de produção baixa e a aplicação tardia teve pouco efeito; em citros espanhóis, mais de 70% do N dos órgãos novos na primavera veio de reserva (Legaz et al., 1995, via Carvalho et al., 2022); no café, a literatura técnica sustenta que a falta de resposta ao P em lavoura adulta se deve ao P acumulado no solo (nota técnica, não artigo).
 
+## Apêndice V: revisão de 2026-11-30
+
+Uma revisão releu as fontes primárias que estavam acessíveis e refez as contas deste adendo.
+
+**Conferido, sem mudança.**
+- Garcia et al. (Procafé): 0,14 kg de P e 2,79 kg de K por saca (Tabela 2), em forma elementar. A conversão para 5,35 de P₂O₅ e 56,0 de K₂O por tonelada está certa.
+- Embrapa (2020), capítulo de citros: as classes de P por argila (Tabela 1, "Alto" a partir de 30,1, 20,1, 12,1 e 8,1 mg/dm³) e as doses de N, P₂O₅ e K₂O (Tabelas 3 e 4) são as usadas.
+- Quaggio et al. (2011): as equações de produção e de K do solo × dose da Figura 1 batem com a Tabela P3b. O efeito depressivo acima de 2,9 mmolc/dm³ é uma citação de Quaggio et al. (2008) no artigo, não um resultado dele.
+- Silva et al. (2001): as faixas de 112 a 150 (Guimarães, 1986) e de 117 a 156 mg/dm³ (Malavolta, 1986) e o teor médio de produção máxima de 133,1 mg/dm³, que sustentam o nível crítico de 130.
+- Doses de referência, Tabela P5 e calibração (testes 09, 10 e paridade JS/Python).
+
+**Corrigido.**
+- Tabela P3b: LV e LVA estavam trocados. O k do LV passa de 4,84 a 4,89, o do LVA de 5,05 a 4,81, e a média de 5,05 a 5,0. O k = 5 adotado continua.
+- Tabela P3b: os teores de K da laranja (0,94 e 0,83) agora dizem de onde vêm (K médio das parcelas sem adubo), e não contradizem mais os 0,6 e 0,7 da §3.
+
+**Documentado, sem correção no modelo** (pedem dado novo, decisão do projeto ou mudança que alteraria o relatório):
+- O alcance da curva de k = 5 e o rebote nos cortes fundos (§4.2, Tabela P7). Corrigir pediria outra forma de curva (com produção mínima sem K) e mudaria também as culturas anuais do relatório.
+- O nível crítico de P como patamar contra a convenção de 90% da CFSEMG (§4.1, Tabela P6d), pendente de conferir Alvarez V. et al. (1999).
+- O r₀ do café de fronteira e a exportação do conilon (Tabelas P6a, P6d e P7).
+- O tamanho da amostra de Garcia et al. (Tabela P4 e P7).
+
 ## Referências
 
+- Alvarez V., V. H. et al. (1999). Interpretação dos resultados das análises de solos. Em: Ribeiro, A. C.; Guimarães, P. T. G.; Alvarez V., V. H. (ed.). *Recomendações para o uso de corretivos e fertilizantes em Minas Gerais: 5.ª aproximação*. CFSEMG (não lido; ver §4.1).
 - Borges, A. L.; Girardi, E. A.; Souza, L. S. (2020). Calagem e adubação para os citros (laranjeiras, limeiras-ácidas e tangerineiras). Cap. 9. Em: *Recomendações de calagem e adubação para abacaxi, acerola, banana, citros, mamão, mandioca, manga e maracujá*. Embrapa. https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1134672/1/cap9-livro-RecomendacaoCalagemAdubacao-AnaLuciaBorges-AINFO-1.pdf.
 - Carvalho, L. M. et al. (2022). *Adubação nitrogenada em laranjeiras 'Pera' sobre três porta-enxertos no polo citrícola da Bahia e Sergipe*. Boletim de Pesquisa e Desenvolvimento 169. Embrapa Tabuleiros Costeiros. https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1150145/1/Adubacao-nitrogenada-em-laranjeiras.2022.BP169.22.pdf.
 - Garcia, A. L. A.; Carvalho, C. H. S.; Garcia, A. W. R. *Extração de nutrientes em cafeeiros da espécie Coffea arabica*. Fundação Procafé; Embrapa Café; MAPA. https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/923704/1/Extracaodenutrientes.pdf.

@@ -43,7 +43,7 @@
    "parcela_exportada": 0.7898,
    "fob_usd_por_t": 765.65,
    "fob_usd": 5154613031,
-   "conversao": "pluma ÷ 0,4121 (fração de pluma no algodão em caroço, Conab 2023/24: 3.654,0 mil t de pluma e 5.213,0 mil t de caroço)",
+   "conversao": "pluma ÷ 0,4121 (fração de pluma no algodão em caroço, Conab 2023/24: 3.654,0 mil t de pluma e 5.213,0 mil t de caroço, a semente; algodão em caroço = 8.867,0 mil t)",
    "fonte_export": "Comex Stat 2024",
    "obs": "O caroço (semente) que acompanha a pluma exportada fica no mercado interno; o equivalente usado conta a tonelada inteira de algodão em caroço."
   },
