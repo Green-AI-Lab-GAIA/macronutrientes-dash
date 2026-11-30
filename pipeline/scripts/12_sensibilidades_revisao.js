@@ -38,7 +38,7 @@ vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(DASH, "js/infill-regional.js"), "utf8") + "\n;this.__ok = true;", ctx);
 vm.runInContext(fs.readFileSync(path.join(DASH, "js/motor_npk.js"), "utf8")
   .replace(/if \(typeof module !== "undefined"\)[\s\S]*$/, "") +
-  "\n;this.rodarCenario = rodarCenario; this.ncK = ncK; this.LN10 = LN10;", ctx);
+  "\n;this.rodarCenario = rodarCenario; this.ncK = ncK; this.LN10 = LN10; this.PESOS = PESOS_DEFASAGEM_PERENE;", ctx);
 vm.runInContext(fs.readFileSync(path.join(DASH, "js/receita.js"), "utf8")
   .replace(/if \(typeof module !== "undefined"\)[\s\S]*$/, "") +
   "\n;this.receitaDoAno = receitaDoAno; this.receitaAcumulada = receitaAcumulada;", ctx);
@@ -56,7 +56,7 @@ for (const cd in ctx.PARAMS.municipios) {
       ymax_att: c.ymax_att, rend_kg_ha: c.rend_kg_ha, prod_t: c.prod_t, r0_p: c.r0_p, r0_k: c.r0_k,
       nc_k: c.nc_k, alvo_p_pct: c.alvo_p_pct, export_p2o5: c.export_p2o5, export_k2o: c.export_k2o,
       dose_p2o5_kg_ha: c.dose_p2o5, dose_k2o_kg_ha: c.dose_k2o, metodo_n: c.metodo_n, dose_n_kg_ha: c.dose_n,
-      regiao: c.regiao, tem_soja_no_pam: c.tem_soja, regua_p: c.regua_p, k_p: c.k_p, k_k: c.k_k, lag: c.lag}});
+      regiao: c.regiao, tem_soja_no_pam: c.tem_soja, regua_p: c.regua_p, k_p: c.k_p, k_k: c.k_k, lag: c.lag, especie: c.especie}});
   }
 }
 
@@ -76,6 +76,62 @@ function perda(cul, cen, muda = null, filtro = null) {
   return (a / w - 1) * 100;
 }
 const f1 = (x) => (Math.abs(x) < 0.05 ? 0 : x).toFixed(1).replace(".", ",").replace("-", "−");
+
+// ------------------------------------------------------------------ tabelas P5, P6a e P6b
+// (docs/METODOLOGIA_PERENES.md, versão com defasagem por nutriente)
+{
+  const ANOS = [1, 2, 3, 4, 5];
+  const LIN = [["N a 50%", {N: 0.5}], ["P a 50%", {P: 0.5}], ["K a 50%", {K: 0.5}], ["K a 25%", {K: 0.25}],
+    ["P a 0%", {P: 0}], ["K a 0%", {K: 0}], ["N, P e K a 50%", {N: 0.5, P: 0.5, K: 0.5}]];
+  console.log("== Tabela P5: variação da produção nacional (%) por corte e horizonte");
+  for (const cul of ["cafe", "laranja"]) for (const [nome, cfg] of LIN) {
+    console.log(`| ${cul} | ${nome} | ${ANOS.map(h => f1(perda(cul, cenario(h, cfg)))).join(" | ")} |`);
+  }
+  for (const cul of ["cafe", "laranja"]) {
+    const n = LINHAS[cul].filter(l => ctx.rodarCenario(l.p, cenario(5, {K: 0.5})).censuraMinimo).length;
+    console.log(`${cul}: K a 50% por 5 anos escondido pela regra do mínimo em ${n} de ${LINHAS[cul].length} municípios`);
+  }
+  console.log("\n== Tabela P6a: por região (N50 1a | N50 5a | K50 3a | K50 5a | K25 5a | NPK50 5a)");
+  for (const cul of ["cafe", "laranja"]) {
+    const regs = [...new Set(LINHAS[cul].map(l => l.c.regiao))];
+    for (const reg of regs) {
+      const fil = (l) => l.c.regiao === reg;
+      const v = [[1, {N: 0.5}], [5, {N: 0.5}], [3, {K: 0.5}], [5, {K: 0.5}], [5, {K: 0.25}], [5, {N: 0.5, P: 0.5, K: 0.5}]]
+        .map(([h, cfg]) => f1(perda(cul, cenario(h, cfg), null, fil)));
+      console.log(`| ${cul} | ${reg} | ${v.join(" | ")} |`);
+    }
+  }
+  console.log("\n== Tabela P6b: premissas (Café K50 5a | K25 3a | N50 1a | N50 2a | P0 5a || Laranja idem)");
+  const COLS = [[5, {K: 0.5}], [3, {K: 0.25}], [1, {N: 0.5}], [2, {N: 0.5}], [5, {P: 0}]];
+  const original = JSON.parse(JSON.stringify(ctx.PESOS));
+  const usarPesos = (f) => { for (const e in ctx.PESOS) for (const x of ["N", "P", "K"]) ctx.PESOS[e][x] = f(e, x); };
+  const restaurar = () => usarPesos((e, x) => original[e][x].slice());
+  const VARS = [
+    ["Referência", null, null],
+    ["Sem defasagem (todos os nutrientes só no ano)", () => usarPesos(() => [1, 0, 0]), null],
+    ["Defasagem de 0,5 igual nos três nutrientes (versão de 2026-11-28, aproximada)", () => usarPesos(() => [0.5, 0.5, 0]), null],
+    ["N com 50% / 50% em todas as culturas", () => usarPesos((e, x) => x === "N" ? [0.5, 0.5, 0] : original[e][x].slice()), null],
+    ["k = 3", null, (l) => Object.assign({}, l.p, {k_p: 3, k_k: 3})],
+    ["k = ln 10 (como nas anuais)", null, (l) => Object.assign({}, l.p, {k_p: ctx.LN10, k_k: ctx.LN10})],
+    ["r₀ de P e de K menores em 0,2", null, (l) => Object.assign({}, l.p, {r0_p: l.p.r0_p - 0.2, r0_k: l.p.r0_k - 0.2})],
+    ["r₀ de P e de K maiores em 0,2", null, (l) => Object.assign({}, l.p, {r0_p: l.p.r0_p + 0.2, r0_k: l.p.r0_k + 0.2})],
+    ["r₀ de K = 0,5 (solo abaixo do nível crítico, como nos ensaios de Silva et al., 2001)", null, (l) => Object.assign({}, l.p, {r0_k: 0.5})],
+    ["Nível crítico de K 25% menor", null, (l) => Object.assign({}, l.p, {nc_k: l.p.nc_k * 0.75})],
+    ["Nível crítico de K 25% maior", null, (l) => Object.assign({}, l.p, {nc_k: l.p.nc_k * 1.25})],
+    ["Sem lixiviação de K", null, (l) => Object.assign({}, l.p, {taxa_lixiviacao_k: 0})],
+  ];
+  for (const [nome, prep, muda] of VARS) {
+    if (prep) prep();
+    const v = ["cafe", "laranja"].flatMap(cul => COLS.map(([h, cfg]) => f1(perda(cul, cenario(h, cfg), muda))));
+    restaurar();
+    console.log(`| ${nome} | ${v.join(" | ")} |`);
+  }
+  console.log("\n== Ano a ano com r₀ de K = 0,5 (café | laranja; K a 50%)");
+  for (const cul of ["cafe", "laranja"]) {
+    console.log(`${cul}: ${ANOS.map(h => f1(perda(cul, cenario(h, {K: 0.5}), (l) => Object.assign({}, l.p, {r0_k: 0.5})))).join(" | ")}`);
+  }
+  console.log("");
+}
 
 // ------------------------------------------------------------------ perenes
 const CEN = [["K a 50%, 5 a", 5, {K: 0.5}], ["K a 25%, 5 a", 5, {K: 0.25}], ["P a 50%, 5 a", 5, {P: 0.5}],

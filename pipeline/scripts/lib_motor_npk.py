@@ -313,6 +313,23 @@ def passo_anual_solo(estado: EstadoSolo, params: ParametrosMunicipioCultura,
     return EstadoSolo(p_mg_dm3=novo_p, k_cmolc_dm3=novo_k)
 
 
+# Defasagem por nutriente nas perenes (porte de PESOS_DEFASAGEM_PERENE em motor_npk.js;
+# docs/METODOLOGIA_PERENES.md §4.3): pesos do ano, do anterior e do retrasado.
+PESOS_DEFASAGEM_PERENE = {
+    "arabica": {"N": (0.25, 0.5, 0.25), "P": (0.5, 0.5, 0.0), "K": (1.0, 0.0, 0.0)},
+    "conilon": {"N": (0.5, 0.5, 0.0), "P": (0.5, 0.5, 0.0), "K": (1.0, 0.0, 0.0)},
+    "laranja": {"N": (0.25, 0.5, 0.25), "P": (0.5, 0.5, 0.0), "K": (1.0, 0.0, 0.0)},
+}
+
+
+def pesos_defasagem(cultura: str, especie: str | None, lag: float) -> dict | None:
+    """Porte de pesosDefasagem (motor_npk.js). None nas culturas anuais (lag = 0)."""
+    if not lag or lag <= 0:
+        return None
+    chave = "laranja" if cultura == "laranja" else ("conilon" if especie == "conilon" else "arabica")
+    return PESOS_DEFASAGEM_PERENE[chave]
+
+
 def simular_trajetoria(estado0: EstadoSolo, params: ParametrosMunicipioCultura,
                         cN: float, cP: float, cK: float, modo: str, horizonte: int,
                         regra: str, rend_kg_ha: float, ns_kg_ha: float,
@@ -322,7 +339,7 @@ def simular_trajetoria(estado0: EstadoSolo, params: ParametrosMunicipioCultura,
                         nc_alvo_p_e_sul: bool = False,
                         baseline_por_ano: list[float] | None = None,
                         ln_p: float | None = None, ln_k: float = LN10,
-                        lag: float = 0.0,
+                        pesos_lag: dict | None = None,
                         ) -> tuple[float, float, float, list[float]]:
     """Porte de referência de simularTrajetoria (motor_npk.js) — mantido em
     paridade, não é chamado pelo dashboard (que roda em JS no navegador).
@@ -347,10 +364,11 @@ def simular_trajetoria(estado0: EstadoSolo, params: ParametrosMunicipioCultura,
     CQFS-RS/SC) ou LN5 (80%, CT33). K sempre usa LN10, nas 4 regiões.
 
     Culturas perenes (docs/METODOLOGIA_PERENES.md): ln_p e ln_k substituem as constantes
-    acima (k = 5, nível crítico de patamar) e lag > 0 liga a defasagem de um ano: a
-    produtividade do ano é (1 - lag) x a do ano + lag x a do ano anterior, com o "ano
-    0" calculado no estoque inicial e nas doses de 100%. Com lag = 0 (culturas anuais),
-    nada muda. por_ano devolve a produtividade já defasada."""
+    acima (k = 5, nível crítico de patamar) e pesos_lag (de pesos_defasagem) liga a
+    defasagem por nutriente: Y_X,t = w0 Y_X(t) + w1 Y_X(t-1) + w2 Y_X(t-2), com os anos
+    anteriores ao corte no estoque inicial e nas doses de 100%, e só depois a combinação.
+    Com pesos_lag = None (culturas anuais), nada muda. por_ano devolve a produtividade
+    combinada já defasada; os três Yrel devolvidos são os do último ano, sem defasagem."""
     yrel_n = 1.0 if efeito_fertilizante_ref_n_kg_ha is None else \
         yrel_n_do_cenario(cN, ns_kg_ha, efeito_fertilizante_ref_n_kg_ha)
 
@@ -365,12 +383,19 @@ def simular_trajetoria(estado0: EstadoSolo, params: ParametrosMunicipioCultura,
         return yrel_n, yrel_p, yrel_k, []
 
     estado = estado0
-    comb_anterior = None
-    if lag > 0:
+    hist = None
+    if pesos_lag:
         yrel_n_0 = 1.0 if efeito_fertilizante_ref_n_kg_ha is None else \
             yrel_n_do_cenario(1.0, ns_kg_ha, efeito_fertilizante_ref_n_kg_ha)
-        comb_anterior = combinar_yrel(yrel_n_0, yrel_mitscherlich(estado0.p_mg_dm3, nc_alvo_p, k_p),
-                                      yrel_mitscherlich(estado0.k_cmolc_dm3, nc_alvo_k, ln_k), regra)
+        y0 = {"N": yrel_n_0, "P": yrel_mitscherlich(estado0.p_mg_dm3, nc_alvo_p, k_p),
+              "K": yrel_mitscherlich(estado0.k_cmolc_dm3, nc_alvo_k, ln_k)}
+        hist = {x: [v, v] for x, v in y0.items()}  # [ano -1, ano 0]
+
+    def defasar(x: str, bruto: float) -> float:
+        w, h = pesos_lag[x], hist[x]
+        v = w[0] * bruto + w[1] * h[-1] + w[2] * h[-2]
+        h.append(bruto)
+        return v
     producao_anterior = rend_kg_ha / 1000.0
     yrel_p = yrel_k = None
     por_ano: list[float] = []
@@ -379,10 +404,11 @@ def simular_trajetoria(estado0: EstadoSolo, params: ParametrosMunicipioCultura,
                                    dose_k2o_kg_ha * cK, producao_anterior)
         yrel_p = yrel_mitscherlich(estado.p_mg_dm3, nc_alvo_p, k_p)
         yrel_k = yrel_mitscherlich(estado.k_cmolc_dm3, nc_alvo_k, ln_k)
-        comb_bruto = combinar_yrel(yrel_n, yrel_p, yrel_k, regra)
-        comb_ano = (1 - lag) * comb_bruto + lag * comb_anterior if lag > 0 else comb_bruto
-        if lag > 0:
-            comb_anterior = comb_bruto
+        if pesos_lag:
+            yn, yp, yk = defasar("N", yrel_n), defasar("P", yrel_p), defasar("K", yrel_k)
+            comb_ano = combinar_yrel(yn, yp, yk, regra)
+        else:
+            comb_ano = combinar_yrel(yrel_n, yrel_p, yrel_k, regra)
         por_ano.append(comb_ano)
         if baseline_por_ano is None:
             producao_anterior = rend_kg_ha / 1000.0

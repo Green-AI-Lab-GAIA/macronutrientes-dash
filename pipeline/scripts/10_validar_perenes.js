@@ -44,7 +44,7 @@ for (const cd in ctx.PARAMS.municipios) {
       ymax_att: c.ymax_att, rend_kg_ha: c.rend_kg_ha, prod_t: c.prod_t, r0_p: c.r0_p, r0_k: c.r0_k,
       nc_k: c.nc_k, alvo_p_pct: c.alvo_p_pct, export_p2o5: c.export_p2o5, export_k2o: c.export_k2o,
       dose_p2o5_kg_ha: c.dose_p2o5, dose_k2o_kg_ha: c.dose_k2o, metodo_n: c.metodo_n, dose_n_kg_ha: c.dose_n,
-      regiao: c.regiao, tem_soja_no_pam: c.tem_soja, regua_p: c.regua_p, k_p: c.k_p, k_k: c.k_k, lag: c.lag}});
+      regiao: c.regiao, tem_soja_no_pam: c.tem_soja, regua_p: c.regua_p, k_p: c.k_p, k_k: c.k_k, lag: c.lag, especie: c.especie}});
   }
 }
 
@@ -110,12 +110,19 @@ for (const cul of PERENES) {
   chk(`${cul}: a defasagem atenua o primeiro ano de um corte de N (${a1.toFixed(1)} contra ${a1s.toFixed(1)} sem ela)`, a1 > a1s && a1 < 0);
   const a5 = perda(cul, cenario(5, {N: 0.5})), a5s = perda(cul, cenario(5, {N: 0.5}), semLag);
   chk(`${cul}: no ano 5 de um corte de N constante a defasagem não muda o resultado`, Math.abs(a5 - a5s) < 1e-6, `${a5.toFixed(2)} e ${a5s.toFixed(2)}`);
+  // defasagem por nutriente (revisão de 2026-11-30): N cresce do ano 1 ao 3; o K, com o
+  // solo abaixo do nível crítico, já aparece no ano 1
+  const n123 = [1, 2, 3].map(a => perda(cul, cenario(a, {N: 0.5})));
+  chk(`${cul}: com N a 50%, a perda cresce do ano 1 ao ano 3`, n123[0] > n123[1] && n123[1] > n123[2] + 1e-9, n123.map(x => x.toFixed(1)).join(" "));
+  const kPobre = (p) => Object.assign({}, p, {r0_k: 0.5});
+  const k1 = perda(cul, cenario(1, {K: 0.5}), kPobre);
+  chk(`${cul}: com r0 de K = 0,5, o K a 50% já tira produção no ano 1`, k1 < -3, k1.toFixed(1));
 }
 
 // ---- 4. referência (Tabela P5 do METODOLOGIA_PERENES.md) ----
 const REF = {
-  cafe: {"N50 1a": -9.0, "N50 5a": -17.9, "P50 5a": 0.0, "K50 3a": -2.2, "K50 5a": -19.5, "K25 3a": -11.7, "K25 5a": -59.3, "K0 5a": -83.7, "NPK50 5a": -20.6},
-  laranja: {"N50 1a": -7.9, "N50 5a": -15.7, "P50 5a": 0.0, "K50 3a": -1.9, "K50 5a": -19.8, "K25 3a": -11.5, "K25 5a": -51.1, "K0 5a": -77.7, "NPK50 5a": -20.4},
+  cafe: {"N50 1a": -5.9, "N50 2a": -14.9, "N50 5a": -17.9, "P50 5a": 0.0, "K50 3a": -3.6, "K50 5a": -22.2, "K25 3a": -18.6, "K25 5a": -57.2, "K0 5a": -87.3, "NPK50 5a": -21.8},
+  laranja: {"N50 1a": -3.9, "N50 2a": -11.8, "N50 5a": -15.7, "P50 5a": 0.0, "K50 3a": -3.5, "K50 5a": -21.1, "K25 3a": -19.0, "K25 5a": -52.2, "K0 5a": -83.4, "NPK50 5a": -21.7},
 };
 const CFG = {N50: {N: 0.5}, P50: {P: 0.5}, K50: {K: 0.5}, K25: {K: 0.25}, K0: {K: 0}, NPK50: {N: 0.5, P: 0.5, K: 0.5}};
 for (const cul of PERENES) for (const [k, v] of Object.entries(REF[cul])) {

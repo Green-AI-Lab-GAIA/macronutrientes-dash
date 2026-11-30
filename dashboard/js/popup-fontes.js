@@ -423,14 +423,17 @@
       tabela: {cab: ["", "N", "P", "K", "Combinado"], linhas: [
         ["Baseline (100%)", soja ? "1 (FBN)" : f4(yb.N), f4(yb.P), f4(yb.K), f4(R.yrelBaseline)],
         ["Cenário", soja ? "1 (FBN)" : f4(yc.N), f4(yc.P), f4(yc.K), f4(R.yrelCenario)]]}, fontes: []}));
-    if (R.cen.lag > 0 && cen.modo === "dose") {
+    if (R.cen.lag > 0 && cen.modo === "dose" && R.cen.pesos) {
       const ult = R.cen.anos[R.cen.anos.length - 1], ub = R.base.anos[R.base.anos.length - 1];
-      out.push(item({rotulo: "Defasagem de um ano (cultura perene)", selo: "estimativa",
-        tex: "Y_{rel,t} = (1 - w)\\,Y^{\\text{ano}}_{rel,t} + w\\,Y^{\\text{ano}}_{rel,t-1}",
-        vars: [["w", "peso da safra do ano anterior", f2(R.cen.lag), ["est_lag_perene"]],
-          ["Y^{ano}_{rel,t}", "combinação dos nutrientes deste ano (cenário / baseline)", f4(ult.combBruto) + " / " + f4(ub.combBruto), []]],
+      const w = R.cen.pesos, fw = (v) => v.map(x => pct(x, 0)).join(" / ");
+      out.push(item({rotulo: "Defasagem por nutriente (cultura perene)", selo: "estimativa",
+        tex: "Y_{rel,X,t} = w_0\\,Y^{\\text{ano}}_{rel,X,t} + w_1\\,Y^{\\text{ano}}_{rel,X,t-1} + w_2\\,Y^{\\text{ano}}_{rel,X,t-2}",
+        tabela: {cab: ["", "ano", "ano anterior", "dois anos antes", "Y_rel do último ano, sem defasagem (cenário / baseline)"], linhas: [
+          ["N", ...w.N.map(x => pct(x, 0)), f4(ult.brutoN) + " / " + f4(ub.brutoN)],
+          ["P", ...w.P.map(x => pct(x, 0)), f4(ult.brutoP) + " / " + f4(ub.brutoP)],
+          ["K", ...w.K.map(x => pct(x, 0)), f4(ult.brutoK) + " / " + f4(ub.brutoK)]]},
         fontes: ["est_lag_perene"],
-        nota: "No ano 1, o ano anterior é o estado antes do corte (estoque inicial, doses em 100%). Por isso o primeiro ano mostra só parte do efeito de um corte, e a calibração continua exata: com 100% em tudo, cenário e baseline têm a mesma defasagem."}));
+        nota: `Pesos N ${fw(w.N)}, P ${fw(w.P)}, K ${fw(w.K)}. Cada nutriente é defasado antes da combinação. Os anos anteriores ao corte são o estado inicial com doses em 100%: o N mostra só parte do efeito nos primeiros anos, o K aparece no próprio ano em que o solo cai, e a calibração continua exata (cenário e baseline têm a mesma defasagem).`}));
     }
     out.push(item({rotulo: "Número exibido", valor: `${pctDelta(r.razao)}: ${f0(c.rend_kg_ha)} → ${f0(r.rendKgHaCenario)} kg/ha; ${f0(c.prod_t)} → ${f0(r.prodTCenario)} t`,
       selo: "estimativa", tex: "\\text{razão} = \\frac{Y_{rel}^{cen}}{Y_{rel}^{base}},\\quad Y_{cen} = Y_{obs} \\cdot \\text{razão}",
@@ -455,8 +458,8 @@
     if (usaP) cab.push("P (mg/dm³)");
     if (usaK) cab.push("K (cmolc/dm³)");
     const comLag = R.cen.lag > 0;
-    cab.push("Yrel N", "Yrel P", "Yrel K");
-    if (comLag) cab.push("Comb. do ano (sem defasagem)");
+    cab.push(comLag ? "Yrel N (defasado)" : "Yrel N", comLag ? "Yrel P (defasado)" : "Yrel P", comLag ? "Yrel K (defasado)" : "Yrel K");
+    if (comLag) cab.push("Comb. sem defasagem");
     cab.push(comLag ? "Comb. cenário (com defasagem)" : "Comb. cenário", "Comb. baseline", "Razão do ano");
     const linhas = R.cen.anos.map((a, i) => {
       const l = [String(i + 1), pct(a.cN, 0), pct(a.cP, 0), pct(a.cK, 0), f3(a.producaoAnteriorTHa)];

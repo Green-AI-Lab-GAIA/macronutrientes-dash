@@ -53,7 +53,7 @@ for (const [cd, cul] of g.linhas) {
     ymax_att: c.ymax_att, rend_kg_ha: c.rend_kg_ha, prod_t: c.prod_t, r0_p: c.r0_p, r0_k: c.r0_k,
     nc_k: c.nc_k, alvo_p_pct: c.alvo_p_pct, export_p2o5: c.export_p2o5, export_k2o: c.export_k2o,
     dose_p2o5_kg_ha: c.dose_p2o5, dose_k2o_kg_ha: c.dose_k2o, metodo_n: c.metodo_n, dose_n_kg_ha: c.dose_n,
-    regiao: c.regiao, tem_soja_no_pam: c.tem_soja, regua_p: c.regua_p, k_p: c.k_p, k_k: c.k_k, lag: c.lag};
+    regiao: c.regiao, tem_soja_no_pam: c.tem_soja, regua_p: c.regua_p, k_p: c.k_p, k_k: c.k_k, lag: c.lag, especie: c.especie};
   for (const [h, cN, cP, cK, regra] of g.cenarios) {
     out.perenes.push(m.rodarCenario(p, {cN, cP, cK, modo: "dose", regra, horizonte: h}).razao);
   }
@@ -66,7 +66,7 @@ CENARIOS_PERENES = [(1, 0.5, 1, 1, "minimo"), (3, 1, 0.5, 0.5, "minimo"), (5, 1,
 LINHAS_PERENES = []  # preenchido em main() com linhas reais
 
 
-def razao_perene_py(c: dict, cen: tuple) -> float:
+def razao_perene_py(c: dict, cen: tuple, cultura: str) -> float:
     """Mesma conta de rodarCenario (motor_npk.js) para uma linha de café ou laranja,
     montada só com lib_motor_npk.py."""
     h, cN, cP, cK, regra = cen
@@ -82,7 +82,8 @@ def razao_perene_py(c: dict, cen: tuple) -> float:
     comum = dict(modo="dose", horizonte=h, regra=regra, rend_kg_ha=c["rend_kg_ha"], ns_kg_ha=ns,
                  efeito_fertilizante_ref_n_kg_ha=efeito, dose_p2o5_kg_ha=c["dose_p2o5"] or 0.0,
                  dose_k2o_kg_ha=c["dose_k2o"] or 0.0, nc_alvo_p=nc_p, nc_alvo_k=nc_k,
-                 ln_p=c["k_p"], ln_k=c["k_k"], lag=c["lag"])
+                 ln_p=c["k_p"], ln_k=c["k_k"],
+                 pesos_lag=py.pesos_defasagem(cultura, c.get("especie"), c["lag"]))
     bn, bp, bk, base_ano = py.simular_trajetoria(estado0, params, 1, 1, 1, **comum)
     cn, cp, ck, cen_ano = py.simular_trajetoria(estado0, params, cN, cP, cK, baseline_por_ano=base_ano, **comum)
     comb = (lambda a, b_, c_: py.combinar_yrel(a, b_, c_, regra))
@@ -121,7 +122,7 @@ def main() -> int:
         "ncKCerrado": [py.nc_k_cerrado(c) for c in CTCS],
         "credito": credito_py,
         "ncPPerene": [py.nc_p_perene(a) for a in ARGILAS],
-        "perenes": [razao_perene_py(municipios[cd]["culturas"][cul], cen)
+        "perenes": [razao_perene_py(municipios[cd]["culturas"][cul], cen, cul)
                     for cd, cul in linhas for cen in CENARIOS_PERENES],
     }
     falhas = 0

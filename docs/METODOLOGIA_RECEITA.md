@@ -10,7 +10,11 @@ Tabelas R1 a R5, Decisões R1 a R7.
 
 Teste de aceite: `node pipeline/scripts/11_validar_receita.js` (83 verificações). As culturas
 anuais continuam batendo com o relatório (`09_cenarios_relatorio.js`, 210 de 210) e as perenes
-com o seu adendo (`10_validar_perenes.js`, 35 de 35).
+com o seu adendo (`10_validar_perenes.js`, 41 de 41).
+
+**Café e laranja com defasagem por nutriente (2026-11-30).** As linhas de café e laranja das
+Tabelas R3, R5 e R6 foram refeitas depois que o motor das perenes passou a ter defasagem própria
+para N, P e K (`docs/METODOLOGIA_PERENES.md` §4.3). As outras culturas não mudaram.
 
 **Revisão de 2026-11-30.** Uma revisão conferiu as contas e as fontes deste adendo. As contas
 batem. O ponto principal é de premissa: a exportação de 2024 não mede o excedente, porque parte
@@ -51,7 +55,7 @@ produtor. A parcela exportada também é dada em US$ FOB, as divisas que deixam 
   2024). Com N, P e K a 50%, a perda passa da exportação no ano 2 (17%) e, em cinco anos, mais
   da metade da receita perdida (R$ 16,4 de 30,5 bilhões) é do mercado interno.
 - **A ordem de grandeza.** Com N, P e K a 50% por cinco anos, a receita perdida acumulada vai
-  de R$ 22 bilhões (laranja) a R$ 431 bilhões (soja), quase toda de exportação (US$ 104 bilhões
+  de R$ 21 bilhões (laranja) a R$ 431 bilhões (soja), quase toda de exportação (US$ 104 bilhões
   FOB na soja).
 
 **Principal ressalva.** O volume exportado em 2024 não é o excedente do consumo interno: em
@@ -217,10 +221,10 @@ ao preço ao produtor de 2024; a última coluna é a perda de produção do ano 
 | Cana | 0% | 38,32 | 100,92 | 328,93 | 120,37 | 94,26 | 96,0% |
 | Algodão | 50% | 3,80 | 15,99 | 57,16 | 0,00 | 11,91 | 51,0% |
 | Algodão | 0% | 14,72 | 31,32 | 133,78 | 20,07 | 23,68 | 100,0% |
-| Café | 50% | 6,20 | 14,25 | 58,39 | 0,00 | 11,63 | 20,6% |
-| Café | 0% | 22,45 | 48,13 | 207,15 | 0,00 | 41,25 | 69,6% |
-| Laranja | 50% | 2,25 | 5,83 | 21,96 | 0,00 | 2,60 | 20,4% |
-| Laranja | 0% | 7,72 | 18,77 | 75,12 | 0,00 | 8,89 | 65,7% |
+| Café | 50% | 4,07 | 15,09 | 55,57 | 0,00 | 11,07 | 21,8% |
+| Café | 0% | 14,79 | 53,10 | 201,24 | 0,00 | 40,08 | 76,8% |
+| Laranja | 50% | 1,12 | 6,20 | 20,61 | 0,00 | 2,44 | 21,7% |
+| Laranja | 0% | 3,86 | 20,82 | 72,79 | 0,00 | 8,61 | 72,9% |
 
 A acumulada em cinco anos pode passar do valor da produção de um ano (R$ 260 bilhões na
 soja), porque soma cinco safras. O corte total é um limite, não um cenário plausível: está na
@@ -253,8 +257,8 @@ painel e com duas alternativas.
 | Arroz | 30,5 | 31,0 | 26,5 | 1,04 |
 | Cana | 112,8 | 274,9 | 66,1 | 2,44 |
 | Algodão | 57,2 | 64,2 | 12,0 | 1,12 |
-| Café | 58,4 | 62,7 | 6,1 | 1,07 |
-| Laranja | 22,0 | 14,0 | 5,6 | 0,64 |
+| Café | 55,6 | 59,7 | 5,8 | 1,07 |
+| Laranja | 20,6 | 13,2 | 5,3 | 0,64 |
 
 - **Exportação a preço FOB.** Se a parcela exportada for valorada ao FOB (em reais, câmbio de
   2024) e a interna ao preço ao produtor, a perda sobe 30% na soja, 45% no milho e mais que
@@ -286,10 +290,10 @@ exportação de 2024 não passa da produção menos o consumo.
 | Milho | 34,7 | 26,6 | 0% | 135,78 | 5,39 | 19,41 | 5 → 2 |
 | Arroz | 13,2 | 0,0 | 50% | 30,52 | 16,44 | 30,52 | 2 → 1 |
 | Arroz | 13,2 | 0,0 | 0% | 81,16 | 66,48 | 81,16 | 1 → 1 |
-| Café | 89,6 | 61,2 | 50% | 58,39 | 0,00 | 0,00 | nenhum → nenhum |
-| Café | 89,6 | 61,2 | 0% | 207,15 | 0,00 | 15,61 | nenhum → 2 |
-| Laranja | 74,3 | 69,5 | 50% | 21,96 | 0,00 | 0,00 | nenhum → nenhum |
-| Laranja | 74,3 | 69,5 | 0% | 75,12 | 0,00 | 0,00 | nenhum → nenhum |
+| Café | 89,6 | 61,2 | 50% | 55,57 | 0,00 | 0,00 | nenhum → nenhum |
+| Café | 89,6 | 61,2 | 0% | 201,24 | 0,00 | 21,57 | nenhum → 3 |
+| Laranja | 74,3 | 69,5 | 50% | 20,61 | 0,00 | 0,00 | nenhum → nenhum |
+| Laranja | 74,3 | 69,5 | 0% | 72,79 | 0,00 | 0,98 | nenhum → 5 |
 
 *Consumo interno: soja, cerca de 56,9 Mt em 2023/24 (tabela do Ipea com dados da Conab; o quadro
 oficial da Conab não foi aberto); milho, 84,14 Mt em 2023/24 (Conab, conjuntura do milho); café,
@@ -300,7 +304,7 @@ divisão entre exportação e mercado interno.*
 
 Com cortes de 50%, a conclusão do painel se mantém: só o arroz perde no mercado interno, e com o
 excedente nulo a perda dele é toda interna. Com corte total, o mercado interno do milho perde a
-partir do ano 2 (e não só no 5), e o do café passa a perder (R$ 15,6 bilhões, e não zero).
+partir do ano 2 (e não só no 5), o do café passa a perder a partir do ano 3 (R$ 21,6 bilhões, e não zero) e o da laranja, pouco, no ano 5 (R$ 1,0 bilhão).
 
 ## 5 Limitações
 

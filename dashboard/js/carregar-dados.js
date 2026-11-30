@@ -43,7 +43,7 @@
     RECEITA: "data/receita.json",                           // gerar_param_receita.py (perda de receita)
   };
   // Muda a cada versão publicada: força o navegador a baixar JS/JSON novos.
-  const VERSAO = "2026-11-30a";
+  const VERSAO = "2026-11-30b";
   const SCRIPTS_APP = ["js/infill-regional.js", "js/motor_npk.js", "js/receita.js", "js/app.js", "js/fontes.js", "js/popup-fontes.js"];
 
   function mostrarErro(msg) {

@@ -46,7 +46,7 @@ function paramsDaLinha(cultura, c) {
     nc_k: c.nc_k, alvo_p_pct: c.alvo_p_pct, export_p2o5: c.export_p2o5, export_k2o: c.export_k2o,
     dose_p2o5_kg_ha: c.dose_p2o5, dose_k2o_kg_ha: c.dose_k2o, metodo_n: c.metodo_n, dose_n_kg_ha: c.dose_n,
     regiao: c.regiao, tem_soja_no_pam: c.tem_soja,
-    regua_p: c.regua_p, k_p: c.k_p, k_k: c.k_k, lag: c.lag, // só as perenes
+    regua_p: c.regua_p, k_p: c.k_p, k_k: c.k_k, lag: c.lag, especie: c.especie, // só as perenes
   };
 }
 

@@ -50,7 +50,7 @@ for (const cd in ctx.PARAMS.municipios) {
       ymax_att: c.ymax_att, rend_kg_ha: c.rend_kg_ha, prod_t: c.prod_t, r0_p: c.r0_p, r0_k: c.r0_k,
       nc_k: c.nc_k, alvo_p_pct: c.alvo_p_pct, export_p2o5: c.export_p2o5, export_k2o: c.export_k2o,
       dose_p2o5_kg_ha: c.dose_p2o5, dose_k2o_kg_ha: c.dose_k2o, metodo_n: c.metodo_n, dose_n_kg_ha: c.dose_n,
-      regiao: c.regiao, tem_soja_no_pam: c.tem_soja, regua_p: c.regua_p, k_p: c.k_p, k_k: c.k_k, lag: c.lag}});
+      regiao: c.regiao, tem_soja_no_pam: c.tem_soja, regua_p: c.regua_p, k_p: c.k_p, k_k: c.k_k, lag: c.lag, especie: c.especie}});
   }
 }
 
@@ -149,8 +149,8 @@ const TABELA_R3 = {
   arroz:   {m50: [2.33, 9.31, 30.52, 16.44, 2.71], m0: [8.32, 20.59, 81.16, 66.48, 2.82]},
   cana:    {m50: [10.33, 40.69, 112.82, 0.00, 50.99], m0: [38.32, 100.92, 328.93, 120.37, 94.26]},
   algodao: {m50: [3.80, 15.99, 57.16, 0.00, 11.91], m0: [14.72, 31.32, 133.78, 20.07, 23.68]},
-  cafe:    {m50: [6.20, 14.25, 58.39, 0.00, 11.63], m0: [22.45, 48.13, 207.15, 0.00, 41.25]},
-  laranja: {m50: [2.25, 5.83, 21.96, 0.00, 2.60], m0: [7.72, 18.77, 75.12, 0.00, 8.89]},
+  cafe:    {m50: [4.07, 15.09, 55.57, 0.00, 11.07], m0: [14.79, 53.10, 201.24, 0.00, 40.08]},
+  laranja: {m50: [1.12, 6.20, 20.61, 0.00, 2.44], m0: [3.86, 20.82, 72.79, 0.00, 8.61]},
 };
 const tabela = [];
 for (const cul of CULTURAS) {

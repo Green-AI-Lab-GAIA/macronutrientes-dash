@@ -733,7 +733,7 @@ function montarParamsLinha(cultura, mun, c) {
       tem_soja_no_pam: c.tem_soja, // item 8 (3ª rodada): só credita N se o
                                    // município tem soja de verdade no PAM
       // só café e laranja (undefined nas outras culturas, que seguem o caminho de sempre)
-      regua_p: c.regua_p, k_p: c.k_p, k_k: c.k_k, lag: c.lag,
+      regua_p: c.regua_p, k_p: c.k_p, k_k: c.k_k, lag: c.lag, especie: c.especie,
   };
 }
 
